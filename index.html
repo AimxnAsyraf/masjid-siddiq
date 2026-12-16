@@ -6,20 +6,24 @@
 <title>Masjid As-Siddiq portal</title>
 <meta name="claude:search" content="A high-fidelity, bilingual (Bahasa Melayu and English) prototype of a mosque's public website in olive green: prayer times with a next-prayer countdown, announcements, weekly activities, e-Khairat membership info, a donation section with a QR code, a complaints and feedback form, and a social media hub for WhatsApp, TikTok, Facebook, Instagram and YouTube. Includes an AJK admin portal behind a sign-in button: dashboard, qariah records, complaints, payment claims and a financial ledger with charts. Similar to a community or masjid landing page with a back office.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Amiri:wght@700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Inter:wght@400;500;600;700&family=Amiri:wght@700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#2c3a14">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#10140b);--soft:light-dark(#f3f5ec,#181f10);--card:light-dark(#ffffff,#1d2514);
 --ink:light-dark(#1b2110,#eef1e4);--mute:light-dark(#4d5642,#b4bca5);--line:light-dark(#dfe4d2,#2e3a20);
 --olive:#536B2B;--olive2:light-dark(#536B2B,#8fa85a);--deep:light-dark(#2c3a14,#0b0f07);--gold:#D4A62A;--goldink:#2a2104;
---wa:#1f9d55}
+--wa:#1f9d55;
+--fh:"Outfit",system-ui,sans-serif;--fb:"Inter",system-ui,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.08;margin:0}
-h2{font-size:clamp(32px,4.4vw,48px);color:var(--ink)}
-h3{font-size:22px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--fb);overflow-x:clip;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-feature-settings:"cv11"}
+::selection{background:color-mix(in srgb,var(--gold) 40%,transparent)}
+h1,h2,h3{font-family:var(--fh);font-weight:600;line-height:1.1;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,46px);color:var(--ink)}
+h3{font-size:21px;letter-spacing:-.01em}
 p{margin:0}
 a{color:inherit}
 img,svg{max-width:100%}
@@ -27,14 +31,18 @@ button,input,select,textarea{font:inherit;font-size:16px}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
 .wrap{max-width:1240px;margin:0 auto}
 .band{padding-block:clamp(48px,7vw,96px);padding-inline:max(5vw,16px)}
+.eyebrow{display:flex;align-items:center;gap:10px;width:max-content;max-width:100%;margin:0 0 14px;font:600 13px/1.3 var(--fb);letter-spacing:.18em;text-transform:uppercase;color:var(--olive2)}
+.eyebrow::before{content:"";width:28px;height:1.5px;background:currentColor;opacity:.7;flex:none}
+.kh .eyebrow,.hero .eyebrow{color:var(--gold)}
 .lede{color:var(--mute);max-width:62ch;margin-top:14px;font-size:17px}
-.ar{font-family:Amiri,serif;direction:rtl}
+.ar{font-family:Amiri,serif;font-weight:700;direction:rtl;letter-spacing:0}
 .note{font-size:13px;color:var(--mute)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:0;font-weight:600;text-decoration:none;cursor:pointer;transition:background .2s,color .2s,box-shadow .2s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:0;font-weight:600;text-decoration:none;cursor:pointer;transition:background .2s,color .2s,box-shadow .2s,translate .2s;letter-spacing:-.005em}
+@media(hover:hover){.btn.pri:hover,.btn.ol:hover{translate:0 -2px}}
 .btn svg{width:20px;height:20px;flex:none}
-.pri{background:var(--gold);color:var(--goldink)}.pri:hover{background:#e6b838}
-.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px #ffffff88}.ghost:hover{background:#ffffff1a}
-.ol{background:var(--olive);color:#fff}.ol:hover{background:#45591f}
+.pri{background:var(--gold);color:var(--goldink);box-shadow:0 8px 28px -10px #D4A62Ab3}.pri:hover{background:#e6b838;box-shadow:0 12px 32px -10px #D4A62Acc}
+.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px #ffffff59}.ghost:hover{background:#ffffff12;box-shadow:inset 0 0 0 1.5px #D4A62Acc}
+.ol{background:var(--olive);color:#fff;box-shadow:0 8px 26px -12px #536B2Bcc}.ol:hover{background:#45591f}
 .line{background:transparent;color:var(--olive2);box-shadow:inset 0 0 0 1.5px var(--olive2)}.line:hover{background:color-mix(in srgb,var(--olive) 10%,transparent)}
 
 /* nav */
@@ -44,7 +52,7 @@ header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--deep)
 .plate{display:inline-grid;place-items:center;background:#fff;border-radius:12px;padding:4px 7px;flex:none;box-shadow:0 0 0 2px #D4A62A55}
 .plate img{display:block;height:44px;width:auto}
 .plate.big{padding:10px 14px;border-radius:16px}.plate.big img{height:84px}
-.brand b{white-space:nowrap;font-family:Marcellus,serif;font-weight:400;font-size:21px;display:block;line-height:1}
+.brand b{white-space:nowrap;font-family:var(--fh);font-weight:600;font-size:20px;letter-spacing:-.01em;display:block;line-height:1}
 .brand small{font-size:12px;opacity:.75}
 .links{display:flex;gap:4px}
 .links a{white-space:nowrap;padding:10px 10px;border-radius:8px;text-decoration:none;font-size:15px;font-weight:500;opacity:.88}
@@ -61,13 +69,15 @@ header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--deep)
 @media(max-width:440px){.brand>span:last-child{display:none}.plate img{height:42px}}
 
 /* hero */
-.hero{position:relative;background:linear-gradient(160deg,#3c4f1c 0%,#2a3812 70%);color:#fff;overflow:hidden}
+.hero{position:relative;isolation:isolate;background:radial-gradient(52rem 30rem at 88% -8%,#D4A62A2e,transparent 62%),radial-gradient(40rem 28rem at -6% 104%,#8fa85a33,transparent 60%),linear-gradient(160deg,#3c4f1c 0%,#2a3812 70%);color:#fff;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23fff' stroke-width='1.2'%3E%3Cpath d='M32 6l7.6 18.4L58 32l-18.4 7.6L32 58l-7.6-18.4L6 32l18.4-7.6z'/%3E%3Crect x='17' y='17' width='30' height='30' transform='rotate(45 32 32)'/%3E%3Crect x='17' y='17' width='30' height='30'/%3E%3C/g%3E%3C/svg%3E");-webkit-mask-image:linear-gradient(180deg,#000,transparent 75%);mask-image:linear-gradient(180deg,#000,transparent 75%)}
 .hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center;max-width:1240px;margin:0 auto;padding:clamp(40px,6vw,80px) max(5vw,16px) clamp(28px,4vw,48px)}
 .hero .ar{font-size:clamp(26px,3vw,34px);color:var(--gold);margin-bottom:14px;text-align:left}
-.hero h1{font-size:clamp(44px,6.4vw,80px);letter-spacing:-.01em}
+.hero h1{font-size:clamp(44px,6.2vw,78px);font-weight:700;letter-spacing:-.035em;line-height:1.02}
 .hero p.l{font-size:18px;color:#e5ebd6;margin:18px 0 28px;max-width:46ch}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
-.art{border-radius:28px;overflow:hidden;box-shadow:0 30px 60px -20px #0008;aspect-ratio:6/5}
+.art{border-radius:28px;overflow:hidden;box-shadow:0 0 0 1px #D4A62A40,0 30px 70px -24px #000a,0 0 80px -30px #D4A62A80;aspect-ratio:6/5;animation:float-y 7s ease-in-out infinite}
+@keyframes float-y{0%,100%{translate:0 0}50%{translate:0 -10px}}
 .art svg{display:block;width:100%;height:100%}
 @media(max-width:820px){.hgrid{grid-template-columns:1fr}.art{aspect-ratio:16/10}}
 
@@ -76,7 +86,7 @@ header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--deep)
 .pbox{background:#fff;color:#1b2110;border-radius:22px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,3fr);overflow:hidden;box-shadow:0 20px 40px -24px #000a}
 .next{background:var(--gold);color:var(--goldink);padding:22px 24px}
 .next small{font-weight:600;font-size:13px}
-.next b{display:block;font-family:Marcellus,serif;font-weight:400;font-size:34px;line-height:1.1;margin-top:4px}
+.next b{display:block;font-family:var(--fh);font-weight:600;letter-spacing:-.02em;font-size:32px;line-height:1.1;margin-top:4px}
 .next span{font-variant-numeric:tabular-nums;font-weight:700;font-size:20px}
 .times{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
 .times div{padding:20px 10px;text-align:center}
@@ -93,7 +103,7 @@ header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--deep)
 .ann{display:grid;gap:0;border-top:2px solid var(--ink)}
 .ann article{display:grid;grid-template-columns:86px minmax(0,1fr);gap:18px;padding:20px 0;border-bottom:1px solid var(--line)}
 .date{background:var(--soft);border-radius:14px;text-align:center;padding:10px 4px;height:max-content}
-.date b{display:block;font-family:Marcellus,serif;font-weight:400;font-size:30px;line-height:1;color:var(--olive2)}
+.date b{display:block;font-family:var(--fh);font-weight:700;font-size:30px;line-height:1;color:var(--olive2)}
 .date small{font-size:13px;color:var(--mute);font-weight:600}
 .tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:99px;background:color-mix(in srgb,var(--olive) 14%,transparent);color:var(--olive2);margin-bottom:6px}
 .tag.hot{background:color-mix(in srgb,var(--gold) 26%,transparent);color:light-dark(#6b4f00,#f0cd6a)}
@@ -146,7 +156,7 @@ header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--deep)
 .qr .card .dn{display:flex;justify-content:space-between;align-items:center;color:#c1185b;font-weight:800;font-size:15px;margin-bottom:10px}
 .qr .card .dn span{color:#1b2110;font-weight:600;font-size:13px}
 .acct{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin-top:6px}
-.acct code{font:600 18px/1 "Plus Jakarta Sans",sans-serif;letter-spacing:.04em;background:#ffffff1a;padding:12px 14px;border-radius:12px}
+.acct code{font:600 18px/1 var(--fb);font-variant-numeric:tabular-nums;letter-spacing:.04em;background:#ffffff1a;padding:12px 14px;border-radius:12px}
 .camps{display:grid;gap:16px}
 .camp{border:1px solid var(--line);border-radius:20px;padding:22px;background:var(--card)}
 .camp .top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
@@ -182,7 +192,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--olive2);
 .chips input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
 .done{text-align:center;padding:20px 6px;display:grid;gap:12px;justify-items:center}
 .done svg{width:64px;height:64px;color:var(--olive2)}
-.done code{font:700 20px "Plus Jakarta Sans";background:var(--soft);padding:8px 14px;border-radius:10px}
+.done code{font:700 20px var(--fb);background:var(--soft);padding:8px 14px;border-radius:10px}
 
 /* social */
 .soc{background:linear-gradient(180deg,var(--bg),var(--soft))}
@@ -192,6 +202,9 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--olive2);
 @media(max-width:400px){.sgrid{grid-template-columns:1fr}}
 .sc{display:flex;flex-direction:column;gap:10px;padding:22px;border-radius:22px;text-decoration:none;color:#fff;min-height:220px;transition:box-shadow .2s,filter .2s;position:relative}
 .sc:hover{box-shadow:0 18px 30px -16px #000a;filter:brightness(1.07)}
+@media(hover:hover){.sc:hover,.clip:hover{translate:0 -3px}}
+.sc,.clip{transition:box-shadow .2s,filter .2s,translate .2s}
+@media(hover:hover) and (pointer:fine){.sc{isolation:isolate;overflow:hidden}.sc::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:radial-gradient(16rem circle at var(--sx,50%) var(--sy,0%),#ffffff38,transparent 70%);opacity:0;transition:opacity .3s;pointer-events:none}.sc:hover::before{opacity:1}}
 .sc svg{width:40px;height:40px;fill:currentColor}
 .sc b{font-size:20px;margin-top:auto}
 .sc p{font-size:14px;opacity:.9}
@@ -221,7 +234,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--olive2);
 @media(max-width:860px){.agrid{grid-template-columns:1fr}}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:28px 0}
 .facts div{border-top:2px solid var(--olive2);padding-top:10px}
-.facts b{display:block;font-family:Marcellus,serif;font-weight:400;font-size:36px;color:var(--olive2);line-height:1.1}
+.facts b{display:block;font-family:var(--fh);font-weight:700;letter-spacing:-.03em;font-size:clamp(36px,3.6vw,46px);color:var(--olive2);line-height:1.1}
 .facts small{color:var(--mute);font-size:14px}
 .ajk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 @media(max-width:1000px){.ajk{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -249,6 +262,8 @@ footer a:hover{color:#fff}
 /* floating WA */
 .fab{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:40;display:flex;align-items:center;gap:10px;background:var(--wa);color:#fff;text-decoration:none;border-radius:99px;padding:0 20px 0 14px;height:58px;font-weight:700;box-shadow:0 12px 28px -8px #0009;transition:background .2s}
 .fab:hover{background:#178a48}
+.fab::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 0 #1f9d5599;animation:pulse-ring 2.6s ease-out infinite;pointer-events:none}
+@keyframes pulse-ring{0%{box-shadow:0 0 0 0 #1f9d5580}80%,100%{box-shadow:0 0 0 16px #1f9d5500}}
 .fab svg{width:30px;height:30px;fill:#fff}
 .fab .dot{position:absolute;top:-2px;right:-2px;width:14px;height:14px;border-radius:50%;background:var(--gold);border:2px solid #fff}
 @media(max-width:600px){.fab span{display:none}.fab{padding:0;width:58px;justify-content:center}}
@@ -266,7 +281,7 @@ body.is-admin>.proto,body.is-admin>header,body.is-admin>main,body.is-admin>foote
 body.is-admin{background:var(--abg)}
 #adm[hidden],#adm [hidden]{display:none!important}
 #adm h1{font-size:clamp(28px,3vw,36px)}
-#adm h2{font-family:"Plus Jakarta Sans",sans-serif;font-weight:700;font-size:17px;line-height:1.3}
+#adm h2{font-family:var(--fh);font-weight:600;letter-spacing:-.01em;font-size:17px;line-height:1.3}
 .num{font-variant-numeric:tabular-nums}
 /* login */
 .login{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:100vh}
@@ -281,7 +296,7 @@ body.is-admin{background:var(--abg)}
 .lart .deco{position:absolute;right:-60px;bottom:-60px;width:300px;height:300px;opacity:.12}
 .lform{display:grid;place-items:center;padding:clamp(24px,5vw,64px) max(5vw,16px);background:var(--bg)}
 .lform form{width:100%;max-width:420px;box-shadow:0 24px 50px -30px #0006}
-.lform h2{font-size:24px!important;font-family:Marcellus,serif!important;font-weight:400!important}
+.lform h2{font-size:24px!important;font-family:var(--fh)!important;font-weight:600!important}
 .pw{position:relative}
 .pw input{padding-right:52px}
 .pw button{position:absolute;right:4px;top:50%;translate:0 -50%;width:44px;height:44px;border:0;background:none;color:var(--mute);cursor:pointer;border-radius:10px}
@@ -296,7 +311,7 @@ body.is-admin{background:var(--abg)}
 .shell{display:grid;grid-template-columns:264px minmax(0,1fr);min-height:100vh}
 .side{background:var(--deep);color:#dfe6cf;display:flex;flex-direction:column;gap:6px;padding:18px 14px;position:sticky;top:0;height:100vh;overflow-y:auto}
 .side .sb{display:flex;align-items:center;gap:10px;padding:4px 6px 18px;border-bottom:1px solid #ffffff1a;margin-bottom:10px}
-.side .sb b{font-family:Marcellus,serif;font-weight:400;font-size:18px;color:#fff;display:block;line-height:1.1}
+.side .sb b{font-family:var(--fh);font-weight:600;font-size:18px;color:#fff;display:block;line-height:1.1}
 .side .sb small{font-size:13px;color:#b9c4a3}
 .side .plate img{height:40px}
 .snav{display:grid;gap:4px}
@@ -462,7 +477,7 @@ dialog.dr::backdrop{background:#0b0f0799}
 .formg{display:grid;gap:14px}
 
 dialog.dr[open]{display:flex;flex-direction:column}.db{flex:1}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
@@ -488,6 +503,7 @@ dialog.dr[open]{display:flex;flex-direction:column}.db{flex:1}
  <div class="hgrid">
   <div>
    <p class="ar" lang="ar">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>
+   <p class="eyebrow" data-ms="Solat · Ilmu · Khidmat">Prayer · Learning · Service</p>
    <h1>Masjid <span style="white-space:nowrap">As-Siddiq</span></h1>
    <p class="l" data-ms="Tempat solat, ilmu dan khidmat untuk qariah kita. Semak waktu solat, kelas mingguan, e-Khairat, derma dan semua saluran rasmi masjid di satu tempat.">A place of prayer, learning and service for our qariah. Find prayer times, weekly classes, e-Khairat, donations and every official channel in one place.</p>
    <div class="cta">
@@ -545,6 +561,7 @@ dialog.dr[open]{display:flex;flex-direction:column}.db{flex:1}
 <section class="band" aria-labelledby="ann-h">
  <div class="wrap split">
   <div>
+   <p class="eyebrow" data-ms="Notis">Notices</p>
    <h2 id="ann-h" data-ms="Pengumuman terkini">Latest announcements</h2>
    <p class="lede" data-ms="Notis rasmi daripada jawatankuasa masjid. Notis segera turut dihantar ke saluran WhatsApp kami.">Official notices from the mosque committee. Urgent notices are also posted to our WhatsApp channel.</p>
    <p style="margin-top:24px"><a class="btn line" href="#social" data-ms="Ikuti saluran WhatsApp">Follow the WhatsApp channel</a></p>
@@ -556,7 +573,7 @@ dialog.dr[open]{display:flex;flex-direction:column}.db{flex:1}
 <section class="band acts" id="activities" aria-labelledby="act-h">
  <div class="wrap">
   <div class="head">
-   <div><h2 id="act-h" data-ms="Aktiviti &amp; kelas">Activities &amp; classes</h2><p class="lede" data-ms="Kuliah mingguan, kelas al-Quran dan program khas. Semua dialu-alukan; tiada pendaftaran diperlukan.">Weekly kuliah, Quran classes and special programmes. Everyone is welcome; no registration needed.</p></div>
+   <div><p class="eyebrow" data-ms="Program">Programmes</p><h2 id="act-h" data-ms="Aktiviti &amp; kelas">Activities &amp; classes</h2><p class="lede" data-ms="Kuliah mingguan, kelas al-Quran dan program khas. Semua dialu-alukan; tiada pendaftaran diperlukan.">Weekly kuliah, Quran classes and special programmes. Everyone is welcome; no registration needed.</p></div>
    <div class="tabs" id="tabs" role="group" aria-label="Filter activities"></div>
   </div>
   <div class="grid" id="acts"></div>
@@ -566,6 +583,7 @@ dialog.dr[open]{display:flex;flex-direction:column}.db{flex:1}
 
 <section class="band kh" id="khairat" aria-labelledby="kh-h">
  <div class="wrap">
+  <p class="eyebrow" data-ms="Kebajikan qariah">Qariah welfare</p>
   <h2 id="kh-h">e-Khairat</h2>
   <p class="lede" data-ms="Khairat kematian ialah tabung bersama qariah untuk urusan jenazah. Ahli dan tanggungan berdaftar dilindungi apabila berlaku kematian dalam keluarga.">Khairat kematian is the qariah's shared fund for funeral arrangements. Members and their registered dependants are covered when a death occurs in the family.</p>
   <div class="kgrid">
@@ -588,6 +606,7 @@ dialog.dr[open]{display:flex;flex-direction:column}.db{flex:1}
 
 <section class="band" id="donate" aria-labelledby="d-h">
  <div class="wrap">
+  <p class="eyebrow" data-ms="Infaq">Give</p>
   <h2 id="d-h" data-ms="Derma &amp; infaq">Donation &amp; infaq</h2>
   <p class="lede" data-ms="Imbas dengan mana-mana aplikasi perbankan atau e-dompet di Malaysia. Setiap sumbangan disalurkan untuk penyelenggaraan masjid, program dan golongan yang kami bantu.">Scan with any Malaysian banking or e-wallet app. Every contribution goes to mosque upkeep, programmes and the people we serve.</p>
   <div class="dgrid">
@@ -608,6 +627,7 @@ dialog.dr[open]{display:flex;flex-direction:column}.db{flex:1}
 <section class="band fb" id="feedback" aria-labelledby="fb-h">
  <div class="wrap fgrid">
   <div>
+   <p class="eyebrow" data-ms="Suara anda">Your voice</p>
    <h2 id="fb-h" data-ms="Aduan &amp; maklum balas">Complaints &amp; feedback</h2>
    <p class="lede" data-ms="Beritahu kami perkara yang perlu dibaiki, perkara yang sudah baik, atau ajukan soalan. Jawatankuasa menyemak setiap mesej.">Tell us what needs fixing, what we are doing well, or ask a question. The committee reviews every message.</p>
    <div class="types">
@@ -640,6 +660,7 @@ dialog.dr[open]{display:flex;flex-direction:column}.db{flex:1}
 
 <section class="band soc" id="social" aria-labelledby="s-h">
  <div class="wrap">
+  <p class="eyebrow" data-ms="Kekal berhubung">Stay connected</p>
   <h2 id="s-h" data-ms="Berhubung dengan komuniti kami">Connect with our community</h2>
   <p class="lede" data-ms="Ikuti saluran rasmi masjid untuk pengumuman, rakaman kuliah dan sorotan program kami.">Follow the mosque's official channels for announcements, kuliah recordings and highlights from our programmes.</p>
   <div class="sgrid" id="sgrid"></div>
@@ -655,6 +676,7 @@ dialog.dr[open]{display:flex;flex-direction:column}.db{flex:1}
 <section class="band" id="contact" aria-labelledby="c-h">
  <div class="wrap agrid">
   <div>
+   <p class="eyebrow" data-ms="Tentang kami">About us</p>
    <h2 id="c-h" data-ms="Tentang masjid">About the mosque</h2>
    <p class="lede" data-ms="Masjid As-Siddiq berkhidmat kepada qariah sekitar melalui solat lima waktu, solat Jumaat, pendidikan agama untuk semua peringkat umur, dan bantuan kebajikan kepada keluarga yang memerlukan.">Masjid As-Siddiq serves the surrounding qariah with the five daily prayers, Friday prayers, religious education for all ages, and welfare support for families in need.</p>
    <div class="facts"><div><b>1,500</b><small data-ms="Kapasiti jemaah">Jemaah capacity</small></div><div><b>12</b><small data-ms="Kelas mingguan">Weekly classes</small></div><div><b>5</b><small data-ms="Saluran rasmi">Official channels</small></div></div>
@@ -817,6 +839,7 @@ const setLang=l=>{lang=l;MAS.lang=l;try{localStorage.setItem('mas-lang',l)}catch
 MAS.setLang=setLang;
 document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.l!==lang)setLang(b.dataset.l)});
 setLang(lang);
+$('#sgrid').addEventListener('pointermove',e=>{const c=e.target.closest('.sc');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--sx',e.clientX-r.left+'px');c.style.setProperty('--sy',e.clientY-r.top+'px')});
 setInterval(tick,1000);
 }
 </script>
