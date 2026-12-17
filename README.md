@@ -6,19 +6,37 @@ Open `index.html` in a browser to view it. Fonts load from Google Fonts. The log
 
 ## Public portal
 
-- Prayer times with a next-prayer countdown, Gregorian and Hijri dates
-- Announcements
-- Activities & classes, filterable by type
-- e-Khairat membership info (enquiries go to WhatsApp, no online registration)
-- Donation section with a DuitNow QR card and campaign progress
-- Complaints & feedback form
-- Social media hub (WhatsApp, TikTok, Facebook, Instagram, YouTube) and share buttons
-- About, committee and contact details
-- Floating WhatsApp button
+The layout follows an official mosque portal: a utility bar (date in Gregorian and Hijri, social links, AJK sign-in, BM/EN), a masthead with the logo and the next prayer, a sticky main menu, and white panels with a sidebar. Colours stay with the mosque's olive and gold.
+
+| Route | Page |
+|---|---|
+| `#utama` | Home: prayer times, quick-access tiles, news, activities, e-Khairat, donation QR, Hubungi Kami, map, social media, about |
+| `#aktiviti` | Activities list with filters, featuring the Tadarus Challenge |
+| `#tadarus` | Tadarus Challenge: rules, schedule, how to join, registration link, and a 30-juz reading tracker saved on the device |
+| `#aduan` | Cadangan/Aduan: link to the official form (opens in a new tab) and an in-page form that feeds the admin complaints list |
+
+Home sections can be linked directly: `#derma`, `#hubungi`, `#peta`, `#berita`, `#khairat`, `#sosial`, `#tentang`.
+
+### Updating content
+
+Phone numbers, WhatsApp, email, address, map location, form links, the QR image and social links are in the `SITE` object at the top of the first `<script>` in `index.html`. Change a value there; nothing else needs editing. Put the official QR image URL in `qrImage` to replace the sample pattern.
+
+### Requirements covered
+
+The FR/NFR document's items are covered as follows:
+
+- **FR-01 to FR-05:** Aktiviti, QR, Hubungi Kami, Peta and Cadangan/Aduan are reachable from the menu and the quick-access tiles on every page.
+- **FR-06 to FR-08:** the Aktiviti page features the Tadarus Challenge, opens its details, and has a breadcrumb and a back button.
+- **FR-09 and FR-10:** the official form opens in a new tab.
+- **NFR-02 and NFR-03:**
+  - Tap targets are at least 44 px.
+  - No horizontal scrolling at 360 px.
+- **NFR-05:** external links use HTTPS with `rel="noopener noreferrer"`.
+- **NFR-06:** content lives in the `SITE` object.
 
 ## Admin portal (AJK)
 
-Open it with the **AJK** button in the header, or go to `index.html#admin`.
+Open it with the **AJK** button in the top bar, or go to `index.html#admin`.
 
 | Route | Module |
 |---|---|
@@ -33,4 +51,5 @@ Open it with the **AJK** button in the header, or go to `index.html#admin`.
 - All names, numbers, prayer times, the QR code, links and financial figures are **sample data**. Replace them with the mosque's official details before launch.
 - The admin sign-in is front end only: it accepts any non-empty input and checks nothing. A real deployment needs a server with proper authentication (hashed passwords, two-factor sign-in) and role-based access.
 - Admin changes live in memory and reset on reload. Feedback sent from the public form shows up in the admin complaints list in the same browser tab only.
+- Form links point to a placeholder Google Forms address until the mosque supplies its own.
 - Prayer times are static samples. The live site should take them from JAKIM e-Solat for the mosque's zone.
