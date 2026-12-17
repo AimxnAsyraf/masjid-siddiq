@@ -6,11 +6,11 @@ Open `index.html` in a browser to view it. Fonts load from Google Fonts. The log
 
 ## Public portal
 
-The layout follows an official mosque portal: a utility bar (date in Gregorian and Hijri, social links, AJK sign-in, BM/EN), a masthead with the logo and the next prayer, a sticky main menu, and white panels with a sidebar. Colours stay with the mosque's olive and gold.
+The layout is a plain official mosque portal: a white masthead (logo, date in Gregorian and Hijri, AJK sign-in, BM/EN), one sticky menu bar, a prayer-time strip, then two columns with plain section headings and a sidebar of boxes. One typeface (Source Sans 3), one olive accent from the logo, and no decoration; the next prayer is the only highlighted element on the page.
 
 | Route | Page |
 |---|---|
-| `#utama` | Home: prayer times, quick-access tiles, news, activities, e-Khairat, donation QR, Hubungi Kami, map, social media, about |
+| `#utama` | Home: prayer times, news, activities, e-Khairat, donation QR, Hubungi Kami, map, Cadangan/Aduan, social media, about |
 | `#aktiviti` | Activities list with filters, featuring the Tadarus Challenge |
 | `#tadarus` | Tadarus Challenge: rules, schedule, how to join, registration link, and a 30-juz reading tracker saved on the device |
 | `#aduan` | Cadangan/Aduan: link to the official form (opens in a new tab) and an in-page form that feeds the admin complaints list |
@@ -25,7 +25,7 @@ Phone numbers, WhatsApp, email, address, map location, form links, the QR image 
 
 The FR/NFR document's items are covered as follows:
 
-- **FR-01 to FR-05:** Aktiviti, QR, Hubungi Kami, Peta and Cadangan/Aduan are reachable from the menu and the quick-access tiles on every page.
+- **FR-01 to FR-05:** Aktiviti, QR, Hubungi Kami, Peta and Cadangan/Aduan are reachable from the menu on every page; the home page also links to the Aktiviti page from its activities section.
 - **FR-06 to FR-08:** the Aktiviti page features the Tadarus Challenge, opens its details, and has a breadcrumb and a back button.
 - **FR-09 and FR-10:** the official form opens in a new tab.
 - **NFR-02 and NFR-03:**
@@ -36,7 +36,7 @@ The FR/NFR document's items are covered as follows:
 
 ## Admin portal (AJK)
 
-Open it with the **AJK** button in the top bar, or go to `index.html#admin`.
+Open it with **Log masuk AJK** in the masthead, or go to `index.html#admin`.
 
 | Route | Module |
 |---|---|
