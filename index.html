@@ -358,6 +358,13 @@ body.is-admin{background:var(--abg)}
 .lfeat li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:center}
 .lfeat svg{width:40px;height:40px;padding:9px;border-radius:12px;background:#ffffff14;color:var(--gold)}
 .lart .deco{position:absolute;right:-60px;bottom:-60px;width:300px;height:300px;opacity:.12}
+:where(#adm) form{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3vw,32px);display:grid;gap:18px;align-content:start}
+:where(#adm) label{display:grid;align-content:start;gap:6px;font-weight:600;font-size:15px}
+:where(#adm) label small{font-weight:400;color:var(--mute)}
+:where(#adm) :is(input,select,textarea){width:100%;min-height:48px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+:where(#adm) textarea{min-height:130px;resize:vertical}
+:where(#adm) :is(input,select,textarea):focus{outline:none;border-color:var(--olive2);box-shadow:0 0 0 3px color-mix(in srgb,var(--olive) 25%,transparent)}
+:where(#adm) [aria-invalid=true]{border-color:light-dark(#b3261e,#ff8a80)}
 .lform{display:grid;place-items:center;padding:clamp(24px,5vw,64px) max(5vw,16px);background:var(--bg)}
 .lform form{width:100%;max-width:420px;box-shadow:0 24px 50px -30px #0006}
 .lform h2{font-size:24px!important;font-family:var(--fh)!important;font-weight:600!important}
@@ -396,6 +403,7 @@ body.is-admin{background:var(--abg)}
 .alang button{color:var(--ink)}
 .alang button[aria-pressed=true]{background:var(--olive);color:#fff}
 .lform{position:relative}.llang{position:absolute;top:16px;right:16px}
+@media(max-width:860px){.lform{gap:16px}.llang{position:static;justify-self:end}}
 .amenu{display:none;width:44px;height:44px;border:0;border-radius:12px;background:var(--card);color:var(--ink);cursor:pointer;box-shadow:inset 0 0 0 1px var(--line)}
 .amenu svg{width:22px;height:22px}
 .scrim{display:none}
@@ -521,14 +529,14 @@ table.dt{width:100%;border-collapse:collapse;font-size:14px}
 .sum small{color:var(--mute);font-size:13px}
 /* dialog */
 dialog.dr{margin:0 0 0 auto;height:100%;max-height:100%;width:min(520px,100%);max-width:100%;border:0;padding:0;background:var(--card);color:var(--ink);box-shadow:-20px 0 40px -20px #0008}
-dialog.dr.mid{margin:auto;height:auto;max-height:92vh;border-radius:22px;width:min(560px,calc(100% - 32px))}
+dialog.dr.mid{margin:auto;height:fit-content;max-height:92vh;border-radius:22px;width:min(560px,calc(100% - 32px))}
 dialog.dr::backdrop{background:#0b0f0799}
 .dh{display:flex;justify-content:space-between;align-items:start;gap:12px;padding:20px 22px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--card);z-index:1}
 .dh h2{font-size:20px!important}
 .dh p{color:var(--mute);font-size:14px;margin-top:2px}
 .xbtn{width:44px;height:44px;border-radius:12px;border:0;background:var(--soft);color:var(--ink);cursor:pointer;display:grid;place-items:center;flex:none}
 .xbtn svg{width:20px;height:20px}
-.db{padding:20px 22px;display:grid;gap:18px}
+.db{padding:20px 22px;display:grid;gap:18px;align-content:start}
 .db form{border:0;padding:0;border-radius:0;background:none}
 .kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px}
 .kv div small{display:block;color:var(--mute);font-size:13px;font-weight:600}
