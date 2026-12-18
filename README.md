@@ -4,6 +4,8 @@ High-fidelity prototype of the Masjid As-Siddiq website: a public portal for the
 
 Open `index.html` in a browser to view it. Fonts load from Google Fonts. The logo and icons are embedded in the file.
 
+`package.json` lists [three.js](https://threejs.org/) 0.187.0 for upcoming 3D work; run `npm install` to fetch it. The page does not use it yet, and a bundler (such as Vite) will be needed before three.js can reach the browser.
+
 ## Public portal
 
 The layout is a plain official mosque portal: a white masthead (logo, date in Gregorian and Hijri, AJK sign-in, BM/EN), one sticky menu bar, a prayer-time strip, then two columns with plain section headings and a sidebar of boxes. One typeface (Source Sans 3), one olive accent from the logo, and no decoration; the next prayer is the only highlighted element on the page.

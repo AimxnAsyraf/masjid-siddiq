@@ -1,0 +1,9 @@
+{
+  "name": "masjid-siddiq",
+  "private": true,
+  "description": "Portal Masjid As-Siddiq",
+  "type": "module",
+  "dependencies": {
+    "three": "0.187.0"
+  }
+}
