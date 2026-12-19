@@ -1,0 +1,12 @@
+{
+  "name": "masjid-siddiq-tools",
+  "private": true,
+  "description": "Developer tools for the Masjid As-Siddiq site (not deployed, not needed to view the site)",
+  "type": "module",
+  "scripts": {
+    "images": "node images.mjs"
+  },
+  "devDependencies": {
+    "sharp": "^0.34.0"
+  }
+}
