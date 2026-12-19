@@ -24,7 +24,7 @@ Motion respects `prefers-reduced-motion`: with it on, the slideshow does not aut
 
 ### Updating content
 
-Phone numbers, WhatsApp, email, address, map location, form links, the QR image, social links and the committee are in the `SITE` object at the top of the first `<script>` in `index.html`. Change a value there; nothing else needs editing. Put the official QR image URL in `qrImage` to replace the sample pattern.
+Phone numbers, WhatsApp, email, address, map coordinates (`lat`, `lng`), prayer zone (`prayerZone`), form links, the QR image, social links and the committee are in the `SITE` object at the top of the first `<script>` in `index.html`. Change a value there; nothing else needs editing. Put the official QR image URL in `qrImage` to replace the sample pattern.
 
 - **Committee (`SITE.ajk`, `SITE.officers`, `SITE.session`):** each person has a name `n`, a post `r` in English and Malay, `g` (`m` or `f`, which picks the stand-in portrait) and `photo`. Put an `https://` image URL in `photo` to show a real photo; a square, head-and-shoulders crop works best. `c` lists the posts under that person, and a `group` entry draws a boxed set of members.
 - **Activities (`ACT`, just below the announcements in the same script):** `hero: 1` puts an activity in the slideshow, with its `badge`, two-line heading `h`, `desc`, buttons and the `stat` card. `sky` picks the background scene (`night`, `dusk`, `dawn`, `gold`, `deep`); an `img` URL replaces it with a photo.
@@ -54,10 +54,27 @@ Open it with **Log masuk AJK** in the masthead, or go to `index.html#admin`.
 | `#admin-tuntutan` | Payment claims: approve, reject with reason, mark paid (posts to the ledger) |
 | `#admin-kewangan` | Fund ledger with running balance, filters, category breakdowns, add transaction |
 
+## Real vs sample content
+
+Checked on 19 December 2026:
+
+| Detail | Value | Source |
+|---|---|---|
+| Address | Taman Iskandar Perdana, Bandar Seri Iskandar, 32610 Seri Iskandar, Perak | [Portal Masjid JAKIM (SISMIM), code 0809127](https://masjid.islam.gov.my/maklumatDetailMS/1/0809127) |
+| Phone | 019-292 9524 | same |
+| History & facilities | built 17 May 2005; first Friday prayer 21 Jan 2011 (16 Safar 1432H) after the 183rd Perak Fatwa Committee meeting (6–8 Apr 2010); now being upgraded and expanded | same |
+| Map coordinates | 4.352916, 100.9654364 | [Jejak Masjid](https://jejakmasjid.my/masjid/masjid-as-siddiq-perak-tengah) |
+| Prayer times | zone PRK05 (Kg Gajah, Teluk Intan, Bagan Datuk, Seri Iskandar, …), fetched live from the e-Solat API each visit; stored 19 Dec 2026 times are the fallback | [JAKIM e-Solat](https://www.e-solat.gov.my/) |
+| Facebook | facebook.com/masjidassiddiq.seriiskandar | given by the mosque |
+
+Postcodes differ between sources: JAKIM lists 32610, map sites list 32600. The site uses JAKIM's.
+
+Still samples, because no public source was found: WhatsApp number, email, office hours, committee and officer names, activities and their schedule, news, e-Khairat rates, bank account and QR.
+
 ## Prototype limits
 
 - All names, committee portraits, numbers, prayer times, the QR code, links and financial figures are **sample data**. Replace them with the mosque's official details before launch.
 - The admin sign-in is front end only: it accepts any non-empty input and checks nothing. A real deployment needs a server with proper authentication (hashed passwords, two-factor sign-in) and role-based access.
 - Admin changes live in memory and reset on reload. Feedback sent from the public form shows up in the admin complaints list in the same browser tab only.
 - Form links point to a placeholder Google Forms address until the mosque supplies its own.
-- Prayer times are static samples. The live site should take them from JAKIM e-Solat for the mosque's zone.
+- Prayer times come live from JAKIM e-Solat (zone PRK05); if the API cannot be reached the page shows the stored 19 Dec 2026 times and says so.
