@@ -64,7 +64,24 @@ Every piece of text has an English and a Malay version, written as `[en, ms]` in
 
 ## Images
 
-All photos on the site are **labelled placeholders** until the mosque supplies real ones. To replace them:
+The hero, the three photo bands and the gallery use real photos from the mosque's own Facebook account ([facebook.com/masjidassiddiq.seriiskandar](https://www.facebook.com/masjidassiddiq.seriiskandar/)), taken in 2024. No high-resolution photo of the outside of the building was found there, so the hero shows the mosque at dusk during Ramadan iftar. Swap in a dedicated exterior photo when the mosque has one.
+
+| Slot | Photo | Posted |
+|---|---|---|
+| `hero-exterior` | The mosque at dusk, qariah queueing for iftar | 19 Mar 2024 |
+| `band-roof` | Grounds at dusk, iftar tent in front of the mosque | 17 Mar 2024 |
+| `band-night` | Qariah gathering for iftar | 20 Mar 2024 |
+| `band-interior` | Congregation in the main prayer hall | 3 May 2024 |
+| `gallery-01` | Main entrance | 23 Jun 2024 |
+| `gallery-02` | Congregation in the prayer hall | 3 May 2024 |
+| `gallery-03` | Talk at the minbar after Friday prayer | 3 May 2024 |
+| `gallery-04` | Friday congregation | 3 May 2024 |
+| `gallery-05` | Children's class in the prayer hall | 29 Apr 2024 |
+| `gallery-06` | Simulasi Haji Cilik | 23 Jun 2024 |
+| `gallery-07` | Community iftar | 22 Mar 2024 |
+| `gallery-08` | Volunteers serving iftar | 19 Mar 2024 |
+
+Ask the committee to confirm the photos may be used on the website, in particular those that show children. To replace a photo:
 
 1. Put the original photo in `assets/images/raw/`, named after its slot, for example `raw/hero-exterior.jpg` (JPG, PNG, WebP, TIFF or AVIF).
 2. Run the optimiser once (it needs Node.js 18+):
@@ -108,7 +125,7 @@ Checked on 20 December 2026 with Chrome, served by `tools/serve.mjs`:
   | Best Practices | 100 |
   | SEO | 100 |
 
-  The placeholder photos are small files, so expect performance to drop slightly once real photos are in. Re-check after adding them.
+  These scores were measured with the earlier placeholder photos. Re-check now that real photos are in.
 
 - **Trackers:** none. The only outside requests are Google Fonts, JAKIM e-Solat (prayer times) and the Google Maps embed.
 
@@ -156,7 +173,7 @@ Still samples, because no public source was found: WhatsApp number, email, offic
 
 ## Prototype limits
 
-- All photos (hero, bands, gallery) are labelled placeholders; see [Images](#images).
+- Photos come from the mosque's Facebook and still need the committee's go-ahead; see [Images](#images).
 - All names, committee portraits, numbers, prayer times, the QR code, links and financial figures are **sample data**. Replace them with the mosque's official details before launch.
 - The admin sign-in is front end only: it accepts any non-empty input and checks nothing. A real deployment needs a server with proper authentication (hashed passwords, two-factor sign-in) and role-based access.
 - Admin changes live in memory and reset on reload. Feedback sent from the public form shows up in the admin complaints list in the same browser tab only.

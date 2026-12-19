@@ -39,14 +39,14 @@ const SITE={
     assets/images/<img>-600.webp dan -1200.webp. alt = [penerangan EN, penerangan BM]: tukar apabila foto sebenar dimasukkan.
     Photo gallery: replace the photo files (see README), then update each alt text to describe the real photo. */
  gallery:[
-  {img:'gallery-01',alt:['The front of Masjid As-Siddiq by day (placeholder)','Hadapan Masjid As-Siddiq pada waktu siang (gambar contoh)']},
-  {img:'gallery-02',alt:['The main prayer hall (placeholder)','Dewan solat utama (gambar contoh)']},
-  {img:'gallery-03',alt:['The mihrab and minbar (placeholder)','Mihrab dan mimbar (gambar contoh)']},
-  {img:'gallery-04',alt:['Friday congregation, wide shot (placeholder)','Jemaah solat Jumaat, gambar luas (gambar contoh)']},
-  {img:'gallery-05',alt:['A Quran class in progress (placeholder)','Kelas al-Quran sedang berlangsung (gambar contoh)']},
-  {img:'gallery-06',alt:['Gotong-royong cleaning day (placeholder)','Hari gotong-royong membersihkan masjid (gambar contoh)']},
-  {img:'gallery-07',alt:['Community iftar (placeholder)','Iftar bersama qariah (gambar contoh)']},
-  {img:'gallery-08',alt:['The mosque lit up at night (placeholder)','Masjid bercahaya pada waktu malam (gambar contoh)']}],
+  {img:'gallery-01',alt:['The main entrance of Masjid As-Siddiq','Pintu masuk utama Masjid As-Siddiq']},
+  {img:'gallery-02',alt:['The congregation in the main prayer hall','Jemaah di dewan solat utama']},
+  {img:'gallery-03',alt:['A talk at the minbar after Friday prayer','Tazkirah di mimbar selepas solat Jumaat']},
+  {img:'gallery-04',alt:['Friday congregation in the prayer hall','Jemaah solat Jumaat di dewan solat']},
+  {img:'gallery-05',alt:['A children\'s class in the prayer hall','Kelas kanak-kanak di dewan solat']},
+  {img:'gallery-06',alt:['Simulasi Haji Cilik: children practise the hajj rites','Simulasi Haji Cilik: kanak-kanak berlatih manasik haji']},
+  {img:'gallery-07',alt:['Community iftar in Ramadan','Iftar bersama qariah pada bulan Ramadan']},
+  {img:'gallery-08',alt:['Volunteers serving food for iftar','Sukarelawan mengagihkan juadah berbuka puasa']}],
  /* Carta organisasi AJK. n = nama, r = [jawatan EN, jawatan BM], g = 'm' lelaki / 'f' perempuan (untuk gambar ganti),
     photo = gambar: 'assets/images/ajk/nama.webp' (600×600) atau URL https:// (kosong = gambar ganti),
     c = jawatan di bawahnya, group = kotak kumpulan ahli. */
