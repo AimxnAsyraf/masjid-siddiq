@@ -1,33 +1,116 @@
 # Masjid As-Siddiq portal
 
-High-fidelity prototype of the Masjid As-Siddiq website: a public portal for the qariah and an admin portal for the mosque committee (AJK). It is a single self-contained HTML file with no build step, bilingual in Bahasa Melayu (default) and English.
+High-fidelity prototype of the Masjid As-Siddiq website: a public portal for the qariah and an admin portal for the mosque committee (AJK). It is a static site with no build step, served by Cloudflare Pages, and bilingual in Bahasa Melayu (default) and English.
 
-Open `index.html` in a browser to view it. Fonts load from Google Fonts. The logo and icons are embedded in the file.
+## Preview locally
 
-`package.json` lists [three.js](https://threejs.org/) 0.187.0 for upcoming 3D work; run `npm install` to fetch it. The page does not use it yet, and a bundler (such as Vite) will be needed before three.js can reach the browser.
+```sh
+node tools/serve.mjs          # then open http://localhost:8080
+```
+
+The server is a small, dependency-free script that serves the site as Cloudflare Pages would, with gzip. Opening `index.html` directly from disk also works, but the live prayer times and some browsers' image loading need a real server.
+
+## Files
+
+| Path | What it is |
+|---|---|
+| `index.html` | All public pages and the admin shell (one page, hash routes) |
+| `assets/css/site.css` | Public design: colour tokens, glass cards, hero, parallax bands, gallery, lightbox |
+| `assets/css/admin.css` | Admin portal styles (loaded without blocking the public page) |
+| `assets/js/site.js` | Content (`SITE`, `ACT`) and the public pages: language toggle, prayer times, routing, gallery |
+| `assets/js/effects.js` | Parallax and the navbar that turns to glass on scroll |
+| `assets/js/admin.js` | Admin portal; `site.js` loads it once the page is idle, or at once for `#admin…` routes |
+| `assets/images/` | Optimised WebP images (see [Images](#images)) |
+| `assets/images/raw/` | Original photos you supply (not committed) |
+| `tools/` | Developer scripts: image optimiser, local server. Never deployed or installed by Cloudflare |
+| `_headers` | Cloudflare Pages security and cache headers |
+
+`package.json` lists [three.js](https://threejs.org/) 0.187.0 for possible 3D work. The page does not use it.
 
 ## Public portal
 
-The design pairs a dark "night at the mosque" hero on every page (deep green-black, lamp-gold accents, a mosque silhouette drawn after the logo's two-tier roof and minaret) with light content sections below. Headings use Plus Jakarta Sans, body text Source Sans 3, Arabic Amiri. A floating dark navigation bar carries four items: **Utama, Aktiviti, AJK Masjid, Aduan**, plus BM/EN and AJK sign-in.
+Design:
+
+- **Colours:** emerald `#0F3D2E`, night green `#082A20`, gold `#C9A24A` and cream `#F7F3EA`, as CSS variables at the top of `site.css`.
+- **Fonts** (Google Fonts, `display=swap`): Plus Jakarta Sans for text, Playfair Display for large headings, Amiri for Arabic only.
+- **Pattern:** a hand-drawn eight-point-star geometric SVG on dark sections, at low opacity.
+- **Glass cards** on the next-prayer widget, prayer times, quick links, activity cards, donation card and scrolled navbar. Browsers without `backdrop-filter` get solid cards instead.
+- **Parallax:** a full-screen photo hero and three full-width photo bands use slow parallax. It is weaker on phones and off with `prefers-reduced-motion`.
+- **Reveal:** sections fade in as they scroll into view.
+
+The navigation bar carries four items, **Utama, Aktiviti, AJK Masjid, Aduan**, plus BM/EN and AJK sign-in.
 
 | Route | Page |
 |---|---|
-| `#utama` | Home: hero with next-prayer countdown, prayer times, quick access (Derma & QR, Hubungi Kami, Arah & peta, e-Khairat), news, this week's activities, e-Khairat, donation QR, contact, map, feedback call-out, social media, about |
+| `#utama` | Home: hero with next-prayer countdown, prayer times, quick access (Derma & QR, Hubungi Kami, Arah & peta, e-Khairat), news, this week's activities, e-Khairat, donation QR, contact, map, feedback call-out, photo gallery with lightbox, social media, about |
 | `#aktiviti` | Activities: an animated featured-activities slideshow (autoplay with progress bar, pause button, arrows, dots, swipe and arrow keys), then every activity as a card with category filters |
 | `#tadarus` | Tadarus Challenge: rules, schedule, how to join, registration link, and a 30-juz reading tracker saved on the device |
 | `#ajk` | AJK Masjid: the committee as an organisation tree (photo, name, post), with the mosque officers below it. On phones the tree becomes a vertical outline |
 | `#aduan` | Cadangan/Aduan: link to the official form (opens in a new tab) and an in-page form that feeds the admin complaints list |
 
-Derma & QR, Hubungi Kami and Arah & peta are not in the menu. They sit on the home page (`#derma`, `#hubungi`, `#peta`), in the home quick-access row and in the footer. Other home sections can be linked directly too: `#berita`, `#khairat`, `#sosial`, `#tentang`; and `#jadual` opens the activity list.
+Derma & QR, Hubungi Kami and Arah & peta are not in the menu. They sit on the home page (`#derma`, `#hubungi`, `#peta`), in the home quick-access row and in the footer. Other home sections can be linked directly too: `#berita`, `#khairat`, `#galeri`, `#sosial`, `#tentang`; and `#jadual` opens the activity list.
 
-Motion respects `prefers-reduced-motion`: with it on, the slideshow does not autoplay and the page shows everything without entrance animations.
+Motion respects `prefers-reduced-motion`: with it on, there is no parallax, the slideshow does not autoplay and the page shows everything without entrance animations.
 
 ### Updating content
 
-Phone numbers, WhatsApp, email, address, map coordinates (`lat`, `lng`), prayer zone (`prayerZone`), form links, the QR image, social links and the committee are in the `SITE` object at the top of the first `<script>` in `index.html`. Change a value there; nothing else needs editing. Put the official QR image URL in `qrImage` to replace the sample pattern.
+Phone numbers, WhatsApp, email, address, map coordinates (`lat`, `lng`), prayer zone (`prayerZone`), form links, the QR image, social links, gallery and the committee are in the `SITE` object at the top of `assets/js/site.js`. Change a value there; nothing else needs editing. Put the official QR image URL in `qrImage` to replace the sample pattern.
 
-- **Committee (`SITE.ajk`, `SITE.officers`, `SITE.session`):** each person has a name `n`, a post `r` in English and Malay, `g` (`m` or `f`, which picks the stand-in portrait) and `photo`. Put an `https://` image URL in `photo` to show a real photo; a square, head-and-shoulders crop works best. `c` lists the posts under that person, and a `group` entry draws a boxed set of members.
-- **Activities (`ACT`, just below the announcements in the same script):** `hero: 1` puts an activity in the slideshow, with its `badge`, two-line heading `h`, `desc`, buttons and the `stat` card. `sky` picks the background scene (`night`, `dusk`, `dawn`, `gold`, `deep`); an `img` URL replaces it with a photo.
+Every piece of text has an English and a Malay version, written as `[en, ms]` in the script. In `index.html`, the English is in the element and the Malay in `data-ms`; image alt text and button labels use `data-msalt` and `data-msaria`.
+
+- **Gallery (`SITE.gallery`):** each entry is `{img:'gallery-01', alt:[en, ms]}`, where `img` names a file pair `assets/images/gallery-01-600.webp` and `-1200.webp`. Update the alt text to describe the real photo.
+- **Committee (`SITE.ajk`, `SITE.officers`, `SITE.session`):** each person has a name `n`, a post `r` in English and Malay, `g` (`m` or `f`, which picks the stand-in portrait) and `photo`. Put an `https://` URL or a path such as `assets/images/ajk/ahmad.webp` in `photo` to show a real photo; a square, head-and-shoulders crop works best. `c` lists the posts under that person, and a `group` entry draws a boxed set of members.
+- **Activities (`ACT`, just below the announcements in the same script):** `hero: 1` puts an activity in the slideshow, with its `badge`, two-line heading `h`, `desc`, buttons and the `stat` card. `sky` picks the background scene (`night`, `dusk`, `dawn`, `gold`, `deep`); an `img` URL or `assets/images/...` path replaces it with a photo.
+
+## Images
+
+All photos on the site are **labelled placeholders** until the mosque supplies real ones. To replace them:
+
+1. Put the original photo in `assets/images/raw/`, named after its slot, for example `raw/hero-exterior.jpg` (JPG, PNG, WebP, TIFF or AVIF).
+2. Run the optimiser once (it needs Node.js 18+):
+
+   ```sh
+   cd tools
+   npm install           # first time only; installs sharp for this folder only
+   npm run images        # all slots, or e.g. npm run images hero-exterior band-roof
+   ```
+
+   It crops each photo to its slot and writes resized WebP files, each under about 300 KB, into `assets/images/`. A slot with no photo in `raw/` gets a labelled placeholder.
+3. Update the alt text (English and Malay) in `index.html` (`alt` and `data-msalt`) or, for the gallery, in `SITE.gallery`.
+
+| Slot (file name in `raw/`) | Where it appears | Output size | Supply at least |
+|---|---|---|---|
+| `hero-exterior` | Home hero, full screen. A 3:4 crop is made for phones and tablets held upright | 2400×1350, plus 1200×1600 upright | 3000 px wide, landscape, subject centred |
+| `band-roof` | Photo band before e-Khairat | 2400×1350 | 2400 px wide |
+| `band-night` | Photo band before Derma / contact / map | 2400×1350 | 2400 px wide |
+| `band-interior` | Photo band before About | 2400×1350 | 2400 px wide |
+| `gallery-01` … `gallery-08` | Gallery grid and lightbox (01 shows largest) | 1200×900 | 1200 px wide, 4:3 |
+| Activity photos (optional) | Activity cards and slideshow, via `ACT[].img` | 1200×900 | 1200 px wide |
+| Committee portraits (optional) | AJK tree, via `photo`, saved as `assets/images/ajk/<name>.webp` | 600×600 | 600 px square |
+| `logo.webp`, `logo-nav.webp` | Footer and navbar logo (already from the real logo) | 341×200, 164×96 | |
+
+The optimiser does not handle activity photos or committee portraits: save those as WebP at the size shown.
+
+## Quality checks
+
+Checked on 20 December 2026 with Chrome, served by `tools/serve.mjs`:
+
+- **Layout:** no horizontal scrolling at 360, 768 and 1280 px on any page, in both languages.
+- **Language:** no untranslated text when switching BM and EN, and every image has alt text.
+- **Browser console:** no errors.
+- **Keyboard:** works throughout, with a visible focus ring. The gallery lightbox takes arrow keys and closes with Esc.
+- **Lighthouse mobile:**
+
+  | Score | Result |
+  |---|---|
+  | Performance | 88–90 on every page |
+  | Accessibility | 100 |
+  | Best Practices | 100 |
+  | SEO | 100 |
+
+  The placeholder photos are small files, so expect performance to drop slightly once real photos are in. Re-check after adding them.
+
+- **Trackers:** none. The only outside requests are Google Fonts, JAKIM e-Solat (prayer times) and the Google Maps embed.
 
 ### Requirements covered
 
@@ -73,6 +156,7 @@ Still samples, because no public source was found: WhatsApp number, email, offic
 
 ## Prototype limits
 
+- All photos (hero, bands, gallery) are labelled placeholders; see [Images](#images).
 - All names, committee portraits, numbers, prayer times, the QR code, links and financial figures are **sample data**. Replace them with the mosque's official details before launch.
 - The admin sign-in is front end only: it accepts any non-empty input and checks nothing. A real deployment needs a server with proper authentication (hashed passwords, two-factor sign-in) and role-based access.
 - Admin changes live in memory and reset on reload. Feedback sent from the public form shows up in the admin complaints list in the same browser tab only.
