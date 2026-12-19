@@ -28,23 +28,22 @@
 <script src="assets/js/effects.js" defer></script>
 </head>
 <body>
-<a class="skip" href="#kandungan" data-ms="Langkau ke kandungan">Skip to content</a>
-<div class="proto" data-ms="Prototaip: alamat, telefon, Facebook, sejarah, waktu solat dan foto masjid adalah sebenar; nama AJK, aktiviti, berita, akaun bank dan QR masih contoh">Prototype: address, phone, Facebook, history, prayer times and mosque photos are real; committee names, activities, news, bank account and QR are still samples</div>
+<a class="skip" href="#kandungan">Langkau ke kandungan</a>
+<div class="proto">Prototaip: alamat, telefon, Facebook, sejarah, waktu solat dan foto masjid adalah sebenar; nama AJK, aktiviti, berita, akaun bank dan QR masih contoh</div>
 <header class="mast at-top">
  <nav class="nbar" aria-label="Main menu">
-  <a class="brand" href="#utama" aria-label="Masjid As-Siddiq, laman utama / home">
+  <a class="brand" href="#utama" aria-label="Masjid As-Siddiq, laman utama">
    <span class="plate"><img src="assets/images/logo-nav.webp" alt="" width="68" height="40"></span>
    <span><b>Masjid As-Siddiq</b><small>Seri Iskandar, Perak</small></span>
   </a>
   <div class="links" id="links">
-   <a href="#utama" data-r="utama" data-ms="Utama">Home</a>
-   <a href="#aktiviti" data-r="aktiviti" data-ms="Aktiviti">Activities</a>
-   <a href="#ajk" data-r="ajk" data-ms="AJK Masjid">Committee</a>
-   <a href="#aduan" data-r="aduan" data-ms="Aduan">Feedback</a>
+   <a href="#utama" data-r="utama">Utama</a>
+   <a href="#aktiviti" data-r="aktiviti">Aktiviti</a>
+   <a href="#ajk" data-r="ajk">AJK Masjid</a>
+   <a href="#aduan" data-r="aduan">Aduan</a>
   </div>
   <div class="ntools">
-   <div class="lang" role="group" aria-label="Language / Bahasa"><button type="button" data-l="ms" aria-pressed="true" lang="ms">BM</button><button type="button" data-l="en" aria-pressed="false" lang="en">EN</button></div>
-   <a class="mlogin" href="#admin" aria-label="Log masuk AJK / AJK sign in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span data-ms="Log masuk AJK">AJK sign in</span></a>
+   <a class="mlogin" href="#admin" aria-label="Log masuk AJK"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span>Log masuk AJK</span></a>
    <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="links" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
  </nav>
@@ -61,7 +60,7 @@
    <picture>
     <source media="(max-width: 1023px) and (orientation: portrait)" srcset="assets/images/hero-exterior-portrait-600.webp 600w, assets/images/hero-exterior-portrait-1200.webp 1200w" sizes="100vw" width="1200" height="1600">
     <img src="assets/images/hero-exterior-1600.webp" srcset="assets/images/hero-exterior-800.webp 800w, assets/images/hero-exterior-1280.webp 1280w, assets/images/hero-exterior-1600.webp 1600w, assets/images/hero-exterior-2400.webp 2400w" sizes="(orientation: portrait) 178vh, 100vw" width="2400" height="1350" fetchpriority="high" decoding="async" data-parallax-scroll="0.35"
-     alt="Masjid As-Siddiq at dusk, with the qariah queueing for iftar in Ramadan 1445" data-msalt="Masjid As-Siddiq ketika senja, qariah beratur untuk juadah berbuka puasa pada Ramadan 1445">
+     alt="Masjid As-Siddiq ketika senja, qariah beratur untuk juadah berbuka puasa pada Ramadan 1445">
    </picture>
   </div>
   <div class="hero-shade" aria-hidden="true"></div>
@@ -70,24 +69,24 @@
   <p class="hero-watermark ar" lang="ar" dir="rtl" aria-hidden="true" data-parallax-scroll="0.5">الصديق</p>
   <div class="wrap hgrid">
    <div>
-    <p class="bism ar"><span lang="ar" dir="rtl" aria-hidden="true">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</span><span class="sr" data-ms="Bismillah: Dengan nama Allah Yang Maha Pemurah lagi Maha Penyayang">Bismillah: In the name of Allah, the Most Gracious, the Most Merciful</span></p>
+    <p class="bism ar"><span lang="ar" dir="rtl" aria-hidden="true">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</span><span class="sr">Bismillah: Dengan nama Allah Yang Maha Pemurah lagi Maha Penyayang</span></p>
     <h1 class="mega" id="home-h" tabindex="-1" data-v-title><span class="pre">Masjid</span> As-Siddiq</h1>
-    <p class="tagline" data-ms="Taman Iskandar Perdana · Seri Iskandar, Perak">Taman Iskandar Perdana · Seri Iskandar, Perak</p>
-    <p class="hhead"><span data-ms="Tempat Solat.">A Place of Prayer.</span><span class="acc" data-ms="Ilmu &amp; Khidmat.">Learning &amp; Service.</span></p>
-    <p class="hdesc" data-ms="Waktu solat, aktiviti mingguan, derma dan e-Khairat untuk qariah Masjid As-Siddiq, semuanya di satu tempat.">Prayer times, weekly activities, donations and e-Khairat for the qariah of Masjid As-Siddiq, all in one place.</p>
+    <p class="tagline">Taman Iskandar Perdana · Seri Iskandar, Perak</p>
+    <p class="hhead"><span>Tempat Solat.</span><span class="acc">Ilmu & Khidmat.</span></p>
+    <p class="hdesc">Waktu solat, aktiviti mingguan, derma dan e-Khairat untuk qariah Masjid As-Siddiq, semuanya di satu tempat.</p>
     <div class="hcta">
-     <a class="btn pill amb" href="#aktiviti"><span data-ms="Lihat aktiviti">See activities</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-     <a class="btn pill gho" href="#derma" data-ms="Derma &amp; QR">Donate &amp; QR</a>
+     <a class="btn pill amb" href="#aktiviti"><span>Lihat aktiviti</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+     <a class="btn pill gho" href="#derma">Derma & QR</a>
     </div>
    </div>
    <!-- Next prayer: filled every second by tick() in site.js from today's prayer times -->
    <div class="gcard" role="group" aria-labelledby="np-k">
-    <p class="gk" id="np-k" data-ms="Solat seterusnya">Next prayer</p>
+    <p class="gk" id="np-k">Solat seterusnya</p>
     <p class="gbig"><span id="nname">—</span><small id="ntime"></small></p>
     <div class="cd" aria-hidden="true">
-     <span><b id="ch">--</b><small data-ms="jam">hrs</small></span><span class="sep">:</span>
-     <span><b id="cm">--</b><small data-ms="min">min</small></span><span class="sep">:</span>
-     <span><b id="cs">--</b><small data-ms="saat">sec</small></span>
+     <span><b id="ch">--</b><small>jam</small></span><span class="sep">:</span>
+     <span><b id="cm">--</b><small>min</small></span><span class="sep">:</span>
+     <span><b id="cs">--</b><small>saat</small></span>
     </div>
     <p class="sr" id="nsr"></p>
     <div class="npbar" aria-hidden="true"><i id="nprog"></i></div>
@@ -101,14 +100,14 @@
   <div class="patbox" aria-hidden="true"><div class="pat" data-parallax="0.1"></div></div>
   <div class="wrap">
    <section class="solat glass" aria-labelledby="ptitle">
-    <div class="sh"><h2 id="ptitle" data-ms="Waktu solat hari ini">Prayer times today</h2><p class="note" id="ptnote"></p></div>
+    <div class="sh"><h2 id="ptitle">Waktu solat hari ini</h2><p class="note" id="ptnote"></p></div>
     <ol class="times" id="times"></ol>
    </section>
    <nav class="quick" aria-label="Quick access">
-    <a class="glass" href="#derma"><span class="qi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg></span><b data-ms="Derma &amp; QR">Donate &amp; QR</b><small data-ms="Imbas DuitNow QR">Scan the DuitNow QR</small></a>
-    <a class="glass" href="#hubungi"><span class="qi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><b data-ms="Hubungi Kami">Contact us</b><small data-ms="Telefon, WhatsApp, e-mel">Phone, WhatsApp, email</small></a>
-    <a class="glass" href="#peta"><span class="qi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></span><b data-ms="Arah &amp; peta">Directions &amp; map</b><small>Google Maps · Waze</small></a>
-    <a class="glass" href="#khairat"><span class="qi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><b>e-Khairat</b><small data-ms="Keahlian &amp; caruman">Membership &amp; fees</small></a>
+    <a class="glass" href="#derma"><span class="qi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg></span><b>Derma & QR</b><small>Imbas DuitNow QR</small></a>
+    <a class="glass" href="#hubungi"><span class="qi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><b>Hubungi Kami</b><small>Telefon, WhatsApp, e-mel</small></a>
+    <a class="glass" href="#peta"><span class="qi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></span><b>Arah & peta</b><small>Google Maps · Waze</small></a>
+    <a class="glass" href="#khairat"><span class="qi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><b>e-Khairat</b><small>Keahlian & caruman</small></a>
    </nav>
   </div>
  </div>
@@ -117,11 +116,11 @@
  <div class="sec">
   <div class="wrap two-col">
    <section id="berita" aria-labelledby="ann-h" class="rv">
-    <div class="shd"><div><p class="eyebrow" data-ms="Terkini">Latest</p><h2 id="ann-h" data-ms="Berita &amp; pengumuman">News &amp; announcements</h2></div><a class="more" href="#sosial" data-ms="Saluran WhatsApp">WhatsApp channel</a></div>
+    <div class="shd"><div><p class="eyebrow">Terkini</p><h2 id="ann-h">Berita & pengumuman</h2></div><a class="more" href="#sosial">Saluran WhatsApp</a></div>
     <div class="panel2 ann" id="ann"></div>
    </section>
    <section aria-labelledby="act-h" class="rv" style="--i:1">
-    <div class="shd"><div><p class="eyebrow" data-ms="Minggu ini">This week</p><h2 id="act-h" data-ms="Aktiviti masjid">Mosque activities</h2></div><a class="more" href="#aktiviti"><span data-ms="Semua aktiviti">All activities</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    <div class="shd"><div><p class="eyebrow">Minggu ini</p><h2 id="act-h">Aktiviti masjid</h2></div><a class="more" href="#aktiviti"><span>Semua aktiviti</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
     <div class="panel2"><ul class="agrid" id="actmini"></ul></div>
    </section>
   </div>
@@ -130,31 +129,31 @@
  <!-- Parallax band 1 · photo slot: band-roof -->
  <div class="pband">
   <div class="pb-media"><img src="assets/images/band-roof-1280.webp" srcset="assets/images/band-roof-800.webp 800w, assets/images/band-roof-1280.webp 1280w, assets/images/band-roof-1600.webp 1600w, assets/images/band-roof-2400.webp 2400w" sizes="(max-width: 767px) 160vw, 110vw" width="2400" height="1350" loading="lazy" decoding="async" data-parallax="0.12"
-   alt="The mosque grounds at dusk, with an iftar tent in front of the mosque" data-msalt="Perkarangan masjid ketika senja, dengan khemah iftar di hadapan masjid"></div>
-  <div class="wrap pb-line rv"><p data-ms="Datanglah ke rumah Allah. Pintu kami sentiasa terbuka.">Come to the house of Allah. Our doors are always open.</p></div>
+   alt="Perkarangan masjid ketika senja, dengan khemah iftar di hadapan masjid"></div>
+  <div class="wrap pb-line rv"><p>Datanglah ke rumah Allah. Pintu kami sentiasa terbuka.</p></div>
  </div>
 
  <!-- e-Khairat -->
  <section class="sec" id="khairat" aria-labelledby="kh-h">
   <div class="wrap">
-   <div class="shd rv"><div><p class="eyebrow" data-ms="Khairat kematian">Funeral fund</p><h2 id="kh-h">e-Khairat</h2><p data-ms="Khairat kematian ialah tabung bersama qariah untuk urusan jenazah. Ahli dan tanggungan berdaftar dilindungi apabila berlaku kematian dalam keluarga.">Khairat kematian is the qariah's shared fund for funeral arrangements. Members and their registered dependants are covered when a death occurs in the family.</p></div></div>
+   <div class="shd rv"><div><p class="eyebrow">Khairat kematian</p><h2 id="kh-h">e-Khairat</h2><p>Khairat kematian ialah tabung bersama qariah untuk urusan jenazah. Ahli dan tanggungan berdaftar dilindungi apabila berlaku kematian dalam keluarga.</p></div></div>
    <div class="two-col">
     <ul class="covers rv" id="covers" style="margin:0"></ul>
     <div class="panel2 fee rv" style="--i:1">
      <div>
-      <h3 data-ms="Keahlian &amp; caruman">Membership &amp; contribution</h3>
-      <div class="row"><span data-ms="Caruman tahunan setiap isi rumah">Yearly contribution per household</span><b>RM 50</b></div>
-      <div class="row"><span data-ms="Pendaftaran (sekali sahaja)">Registration (one time)</span><b>RM 10</b></div>
-      <p class="note" style="margin-top:8px" data-ms="Kadar contoh. Jawatankuasa masjid menetapkan jumlah rasmi.">Sample rates. The committee sets the official amounts.</p>
+      <h3>Keahlian & caruman</h3>
+      <div class="row"><span>Caruman tahunan setiap isi rumah</span><b>RM 50</b></div>
+      <div class="row"><span>Pendaftaran (sekali sahaja)</span><b>RM 10</b></div>
+      <p class="note" style="margin-top:8px">Kadar contoh. Jawatankuasa masjid menetapkan jumlah rasmi.</p>
      </div>
      <div>
-      <h3 data-ms="Cara mendaftar">How to register</h3>
+      <h3>Cara mendaftar</h3>
       <ol class="steps">
-       <li data-ms="Dapatkan borang di pejabat masjid atau minta melalui WhatsApp.">Collect the form at the mosque office or ask for it on WhatsApp.</li>
-       <li data-ms="Hantar bersama salinan kad pengenalan dan senarai tanggungan.">Submit it with a copy of your IC and the list of dependants.</li>
-       <li data-ms="Bayar di kaunter atau melalui DuitNow dan simpan resit.">Pay at the counter or by DuitNow and keep the receipt.</li>
+       <li>Dapatkan borang di pejabat masjid atau minta melalui WhatsApp.</li>
+       <li>Hantar bersama salinan kad pengenalan dan senarai tanggungan.</li>
+       <li>Bayar di kaunter atau melalui DuitNow dan simpan resit.</li>
       </ol>
-      <a class="btn line" id="khwa" target="_blank" rel="noopener noreferrer" style="margin-top:16px" data-ms="Tanya di WhatsApp">Ask on WhatsApp</a>
+      <a class="btn line" id="khwa" target="_blank" rel="noopener noreferrer" style="margin-top:16px">Tanya di WhatsApp</a>
      </div>
     </div>
    </div>
@@ -164,44 +163,44 @@
  <!-- Parallax band 2 · photo slot: band-night -->
  <div class="pband">
   <div class="pb-media"><img src="assets/images/band-night-1280.webp" srcset="assets/images/band-night-800.webp 800w, assets/images/band-night-1280.webp 1280w, assets/images/band-night-1600.webp 1600w, assets/images/band-night-2400.webp 2400w" sizes="(max-width: 767px) 160vw, 110vw" width="2400" height="1350" loading="lazy" decoding="async" data-parallax="0.12"
-   alt="The qariah gathering at the mosque for iftar in Ramadan" data-msalt="Qariah berkumpul di masjid untuk berbuka puasa pada bulan Ramadan"></div>
-  <div class="wrap pb-line rv"><p data-ms="Bersama membina rumah Allah.">Building the house of Allah, together.</p></div>
+   alt="Qariah berkumpul di masjid untuk berbuka puasa pada bulan Ramadan"></div>
+  <div class="wrap pb-line rv"><p>Bersama membina rumah Allah.</p></div>
  </div>
 
  <!-- Donate · contact · map: glass cards on dark green -->
  <div class="sec dark">
   <div class="patbox" aria-hidden="true"><div class="pat" data-parallax="0.1"></div><div class="glowy"></div></div>
   <div class="wrap">
-   <div class="shd rv"><div><p class="eyebrow" data-ms="Sumbang &amp; kunjungi">Give &amp; visit</p><h2 data-ms="Derma, hubungi &amp; arah">Donate, contact &amp; directions</h2><p data-ms="Masjid kini dalam proses naik taraf dan pembesaran. Setiap sumbangan, kecil atau besar, amat dihargai.">The mosque is being upgraded and expanded. Every contribution, large or small, is appreciated.</p></div></div>
+   <div class="shd rv"><div><p class="eyebrow">Sumbang & kunjungi</p><h2>Derma, hubungi & arah</h2><p>Masjid kini dalam proses naik taraf dan pembesaran. Setiap sumbangan, kecil atau besar, amat dihargai.</p></div></div>
    <div class="info3">
     <section class="glass rv" id="derma" aria-labelledby="d-h">
-     <div class="ih"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></svg></i><h2 id="d-h" data-ms="Derma &amp; infaq">Donation &amp; infaq</h2></div>
+     <div class="ih"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></svg></i><h2 id="d-h">Derma & infaq</h2></div>
      <div class="qrbox">
-      <div class="qrcard" id="qrslot"><div class="pdn" data-ms="DuitNow QR · contoh">DuitNow QR · sample</div><svg id="qr" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 29 29" shape-rendering="crispEdges" role="img" aria-label="Sample QR code, not a real payment code"></svg></div>
-      <p data-ms="Imbas dengan mana-mana aplikasi bank atau e-dompet di Malaysia.">Scan with any Malaysian banking or e-wallet app.</p>
+      <div class="qrcard" id="qrslot"><div class="pdn">DuitNow QR · contoh</div><svg id="qr" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 29 29" shape-rendering="crispEdges" role="img" aria-label="Sample QR code, not a real payment code"></svg></div>
+      <p>Imbas dengan mana-mana aplikasi bank atau e-dompet di Malaysia.</p>
       <div class="qract">
-       <button class="btn line" type="button" id="qrbig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg><span data-ms="Besarkan">Enlarge</span></button>
-       <button class="btn line" type="button" id="qrdl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg><span data-ms="Muat turun">Download</span></button>
+       <button class="btn line" type="button" id="qrbig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg><span>Besarkan</span></button>
+       <button class="btn line" type="button" id="qrdl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg><span>Muat turun</span></button>
       </div>
-      <div class="acct"><div><small id="bank"></small><code id="acct"></code></div><button class="btn line" id="copyacct" type="button" data-ms="Salin">Copy</button></div>
+      <div class="acct"><div><small id="bank"></small><code id="acct"></code></div><button class="btn line" id="copyacct" type="button">Salin</button></div>
      </div>
-     <p class="note" style="margin-top:12px" data-ms="Akaun dan QR contoh.">Sample account and QR.</p>
+     <p class="note" style="margin-top:12px">Akaun dan QR contoh.</p>
     </section>
 
     <section class="glass rv" style="--i:1" id="hubungi" aria-labelledby="c-h">
-     <div class="ih"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></i><h2 id="c-h" data-ms="Hubungi Kami">Contact us</h2></div>
+     <div class="ih"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></i><h2 id="c-h">Hubungi Kami</h2></div>
      <dl class="cl">
-      <div><dt data-ms="Telefon">Phone</dt><dd><a id="cphone"></a></dd></div>
+      <div><dt>Telefon</dt><dd><a id="cphone"></a></dd></div>
       <div><dt>WhatsApp</dt><dd><a id="cwa" target="_blank" rel="noopener noreferrer"></a></dd></div>
-      <div><dt data-ms="E-mel">Email</dt><dd><a id="cmail"></a></dd></div>
-      <div class="hrow"><dt data-ms="Waktu pejabat">Office hours</dt><dd><div class="hours"><span data-ms="Isnin – Khamis">Mon – Thu</span><span data-ms="9:00 pagi – 5:00 ptg">9:00 am – 5:00 pm</span><span data-ms="Jumaat">Friday</span><span data-ms="9:00 pagi – 12:15 tgh">9:00 am – 12:15 pm</span><span data-ms="Sabtu – Ahad">Sat – Sun</span><span data-ms="Tutup">Closed</span></div></dd></div>
+      <div><dt>E-mel</dt><dd><a id="cmail"></a></dd></div>
+      <div class="hrow"><dt>Waktu pejabat</dt><dd><div class="hours"><span>Isnin – Khamis</span><span>9:00 pagi – 5:00 ptg</span><span>Jumaat</span><span>9:00 pagi – 12:15 tgh</span><span>Sabtu – Ahad</span><span>Tutup</span></div></dd></div>
      </dl>
-     <p class="note" style="margin-top:8px" data-ms="Telefon daripada Portal Masjid JAKIM. WhatsApp, e-mel dan waktu pejabat masih contoh.">Phone from the JAKIM mosque portal. WhatsApp, email and office hours are still samples.</p>
+     <p class="note" style="margin-top:8px">Telefon daripada Portal Masjid JAKIM. WhatsApp, e-mel dan waktu pejabat masih contoh.</p>
     </section>
 
     <section class="glass rv" style="--i:2" id="peta" aria-labelledby="m-h">
-     <div class="ih"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></i><h2 id="m-h" data-ms="Arah &amp; peta">Directions &amp; map</h2></div>
-     <div class="map"><span class="ld" data-ms="Memuatkan peta…">Loading map…</span><iframe id="mapf" title="Peta lokasi Masjid As-Siddiq" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+     <div class="ih"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></i><h2 id="m-h">Arah & peta</h2></div>
+     <div class="map"><span class="ld">Memuatkan peta…</span><iframe id="mapf" title="Peta lokasi Masjid As-Siddiq" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
      <p class="addr" id="addr"></p>
      <div class="cbtns">
       <a class="btn ol" id="gmaps" target="_blank" rel="noopener noreferrer">Google Maps</a>
@@ -216,19 +215,19 @@
  <div class="sec">
   <div class="wrap secs">
    <section class="band rv" aria-labelledby="fbq-h">
-    <div><h2 id="fbq-h" data-ms="Ada cadangan atau aduan?">Have a suggestion or complaint?</h2><p data-ms="Jawatankuasa menyemak setiap mesej dan membalas dalam 3 hari bekerja.">The committee reviews every message and replies within 3 working days.</p></div>
-    <a class="btn pill amb" href="#aduan"><span data-ms="Hantar aduan">Send feedback</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <div><h2 id="fbq-h">Ada cadangan atau aduan?</h2><p>Jawatankuasa menyemak setiap mesej dan membalas dalam 3 hari bekerja.</p></div>
+    <a class="btn pill amb" href="#aduan"><span>Hantar aduan</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
    </section>
 
    <!-- Gallery: photos and alt text come from SITE.gallery in assets/js/site.js -->
    <section id="galeri" aria-labelledby="g-h">
-    <div class="shd rv"><div><p class="eyebrow" data-ms="Galeri">Gallery</p><h2 id="g-h" data-ms="Suasana di As-Siddiq">Life at As-Siddiq</h2><p data-ms="Detik-detik ibadah, ilmu dan ukhuwah di masjid kita. Tekan foto untuk paparan besar.">Moments of worship, learning and community at our mosque. Select a photo to see it larger.</p></div></div>
+    <div class="shd rv"><div><p class="eyebrow">Galeri</p><h2 id="g-h">Suasana di As-Siddiq</h2><p>Detik-detik ibadah, ilmu dan ukhuwah di masjid kita. Tekan foto untuk paparan besar.</p></div></div>
     <ul class="gal" id="gal"></ul>
-    <p class="note" style="margin-top:14px" data-ms="Foto daripada Facebook rasmi Masjid As-Siddiq, 2024.">Photos from the official Masjid As-Siddiq Facebook, 2024.</p>
+    <p class="note" style="margin-top:14px">Foto daripada Facebook rasmi Masjid As-Siddiq, 2024.</p>
    </section>
 
    <section id="sosial" aria-labelledby="s-h">
-    <div class="shd rv"><div><p class="eyebrow" data-ms="Ikuti kami">Follow us</p><h2 id="s-h" data-ms="Media sosial rasmi">Official social media</h2></div></div>
+    <div class="shd rv"><div><p class="eyebrow">Ikuti kami</p><h2 id="s-h">Media sosial rasmi</h2></div></div>
     <ul class="slist rv" id="sgrid"></ul>
    </section>
   </div>
@@ -237,26 +236,26 @@
  <!-- Parallax band 3 · photo slot: band-interior -->
  <div class="pband">
   <div class="pb-media"><img src="assets/images/band-interior-1280.webp" srcset="assets/images/band-interior-800.webp 800w, assets/images/band-interior-1280.webp 1280w, assets/images/band-interior-1600.webp 1600w, assets/images/band-interior-2400.webp 2400w" sizes="(max-width: 767px) 160vw, 110vw" width="2400" height="1350" loading="lazy" decoding="async" data-parallax="0.12"
-   alt="The congregation in the main prayer hall of Masjid As-Siddiq" data-msalt="Jemaah di dewan solat utama Masjid As-Siddiq"></div>
-  <div class="wrap pb-line rv"><p data-ms="Tempat solat, ilmu dan khidmat sejak 2005.">A place of prayer, learning and service since 2005.</p></div>
+   alt="Jemaah di dewan solat utama Masjid As-Siddiq"></div>
+  <div class="wrap pb-line rv"><p>Tempat solat, ilmu dan khidmat sejak 2005.</p></div>
  </div>
 
  <!-- About -->
  <section class="sec" id="tentang" aria-labelledby="ab-h">
   <div class="wrap">
-   <div class="shd rv"><div><p class="eyebrow" data-ms="Tentang">About</p><h2 id="ab-h" data-ms="Tentang masjid">About the mosque</h2></div></div>
+   <div class="shd rv"><div><p class="eyebrow">Tentang</p><h2 id="ab-h">Tentang masjid</h2></div></div>
    <div class="about">
     <div class="abt rv">
-     <p class="lede" data-ms="Masjid As-Siddiq terletak di Taman Iskandar Perdana, Bandar Seri Iskandar, Perak. Ia bermula sebagai surau taman perumahan di atas tanah yang diserahkan oleh pemaju, dan bangunannya dicatat dibina pada 17 Mei 2005. Selepas kelulusan Mesyuarat Jawatankuasa Fatwa Negeri Perak kali ke-183 (6–8 April 2010), solat Jumaat pertama diadakan pada 21 Januari 2011 (16 Safar 1432H). Masjid kini dalam proses naik taraf dan pembesaran.">Masjid As-Siddiq is in Taman Iskandar Perdana, Bandar Seri Iskandar, Perak. It began as a housing-estate surau on land handed over by the developer, and the building is recorded as built on 17 May 2005. After approval at the 183rd meeting of the Perak State Fatwa Committee (6–8 April 2010), the first Friday prayer was held on 21 January 2011 (16 Safar 1432H). The mosque is now being upgraded and expanded.</p>
-     <h3 data-ms="Kemudahan">Facilities</h3>
+     <p class="lede">Masjid As-Siddiq terletak di Taman Iskandar Perdana, Bandar Seri Iskandar, Perak. Ia bermula sebagai surau taman perumahan di atas tanah yang diserahkan oleh pemaju, dan bangunannya dicatat dibina pada 17 Mei 2005. Selepas kelulusan Mesyuarat Jawatankuasa Fatwa Negeri Perak kali ke-183 (6–8 April 2010), solat Jumaat pertama diadakan pada 21 Januari 2011 (16 Safar 1432H). Masjid kini dalam proses naik taraf dan pembesaran.</p>
+     <h3>Kemudahan</h3>
      <ul class="fac">
-      <li data-ms="Auditorium">Auditorium</li><li data-ms="Dewan makan">Dining hall</li><li data-ms="Bilik kuliah">Lecture room</li><li data-ms="Pejabat pentadbiran">Administration office</li><li data-ms="Asrama / bilik musafir">Hostel / travellers' room</li><li data-ms="Pondok / wakaf rehat">Rest shelters</li><li data-ms="Tandas &amp; bilik air awam">Public toilets &amp; washrooms</li><li data-ms="Laluan ramp kerusi roda">Wheelchair ramp</li><li data-ms="Tandas OKU">Accessible toilet</li><li data-ms="Tempat wuduk OKU">Accessible wudhu area</li><li data-ms="Kerusi solat OKU">Prayer chairs</li>
+      <li>Auditorium</li><li>Dewan makan</li><li>Bilik kuliah</li><li>Pejabat pentadbiran</li><li>Asrama / bilik musafir</li><li>Pondok / wakaf rehat</li><li>Tandas & bilik air awam</li><li>Laluan ramp kerusi roda</li><li>Tandas OKU</li><li>Tempat wuduk OKU</li><li>Kerusi solat OKU</li>
      </ul>
-     <p class="note"><span data-ms="Sumber:">Source:</span> <a href="https://masjid.islam.gov.my/maklumatDetailMS/1/0809127" target="_blank" rel="noopener noreferrer" data-ms="Portal Masjid JAKIM (SISMIM), kod 0809127">JAKIM mosque portal (SISMIM), code 0809127</a></p>
+     <p class="note"><span>Sumber:</span> <a href="https://masjid.islam.gov.my/maklumatDetailMS/1/0809127" target="_blank" rel="noopener noreferrer">Portal Masjid JAKIM (SISMIM), kod 0809127</a></p>
     </div>
     <div class="rv" style="--i:1">
-     <div class="since"><b>2005</b><span data-ms="Bangunan dibina 17 Mei 2005 · Solat Jumaat pertama 21 Januari 2011">Building completed 17 May 2005 · First Friday prayer 21 January 2011</span></div>
-     <a class="ajkteaser" href="#ajk"><span class="faces" id="faces" aria-hidden="true"></span><span><b data-ms="Kenali AJK Masjid">Meet the committee</b><small data-ms="Carta organisasi jawatankuasa dan pegawai masjid">Committee and mosque officers chart</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+     <div class="since"><b>2005</b><span>Bangunan dibina 17 Mei 2005 · Solat Jumaat pertama 21 Januari 2011</span></div>
+     <a class="ajkteaser" href="#ajk"><span class="faces" id="faces" aria-hidden="true"></span><span><b>Kenali AJK Masjid</b><small>Carta organisasi jawatankuasa dan pegawai masjid</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
    </div>
   </div>
@@ -268,9 +267,9 @@
  <section class="hero ahero" aria-labelledby="akt-h">
   <div class="hbg" aria-hidden="true"><div id="slidebgs"></div><div class="shade"></div></div>
   <div class="wrap">
-   <div class="crumbrow"><nav class="pcrumb" aria-label="Breadcrumb"><ol><li><a href="#utama" data-ms="Utama">Home</a></li><li aria-current="page" data-ms="Aktiviti">Activities</li></ol></nav></div>
-   <h1 class="mega m2" id="akt-h" tabindex="-1" data-v-title data-ms="Aktiviti">Activities</h1>
-   <p class="tagline" data-ms="Masjid As-Siddiq · Ilmu, ibadah &amp; ukhuwah">Masjid As-Siddiq · Learning, worship &amp; community</p>
+   <div class="crumbrow"><nav class="pcrumb" aria-label="Breadcrumb"><ol><li><a href="#utama">Utama</a></li><li aria-current="page">Aktiviti</li></ol></nav></div>
+   <h1 class="mega m2" id="akt-h" tabindex="-1" data-v-title>Aktiviti</h1>
+   <p class="tagline">Masjid As-Siddiq · Ilmu, ibadah & ukhuwah</p>
    <div class="car" id="car" aria-roledescription="carousel" aria-label="Featured activities" role="region">
     <div class="slides" id="slides" aria-live="off"></div>
     <div class="cbar">
@@ -288,10 +287,10 @@
  <section class="sec dark" id="jadual" aria-labelledby="all-h">
   <div class="patbox" aria-hidden="true"><div class="pat" data-parallax="0.1"></div><div class="glowy"></div></div>
   <div class="wrap">
-   <div class="shd rv"><div><p class="eyebrow" data-ms="Jadual">Schedule</p><h2 id="all-h" data-ms="Semua aktiviti">All activities</h2><p data-ms="Kuliah mingguan, kelas al-Quran dan program khas. Semua dialu-alukan.">Weekly kuliah, Quran classes and special programmes. Everyone is welcome.</p></div></div>
+   <div class="shd rv"><div><p class="eyebrow">Jadual</p><h2 id="all-h">Semua aktiviti</h2><p>Kuliah mingguan, kelas al-Quran dan program khas. Semua dialu-alukan.</p></div></div>
    <div class="tabs rv" id="tabs" role="group" aria-label="Filter activities"></div>
    <ul class="acards" id="acts"></ul>
-   <p class="note" style="margin-top:18px" data-ms="Jadual contoh.">Sample schedule.</p>
+   <p class="note" style="margin-top:18px">Jadual contoh.</p>
   </div>
  </section>
 </div>
@@ -301,67 +300,67 @@
  <section class="hero phero" aria-labelledby="td-h">
   <div class="hbg" aria-hidden="true"><div class="glow" data-parallax-scroll="0.15"></div><div class="pat" data-parallax-scroll="0.3"></div></div>
   <div class="wrap">
-   <nav class="pcrumb" aria-label="Breadcrumb"><ol><li><a href="#utama" data-ms="Utama">Home</a></li><li><a href="#aktiviti" data-ms="Aktiviti">Activities</a></li><li aria-current="page">Tadarus Challenge</li></ol></nav>
-   <span class="badge"><i></i><span data-ms="Program utama · Ramadan">Featured programme · Ramadan</span></span>
+   <nav class="pcrumb" aria-label="Breadcrumb"><ol><li><a href="#utama">Utama</a></li><li><a href="#aktiviti">Aktiviti</a></li><li aria-current="page">Tadarus Challenge</li></ol></nav>
+   <span class="badge"><i></i><span>Program utama · Ramadan</span></span>
    <h1 class="hhead" id="td-h" tabindex="-1" data-v-title>Tadarus <span class="acc" style="display:inline">Challenge</span></h1>
-   <p class="hdesc" data-ms="Cabaran mengkhatamkan 30 juzuk al-Quran sepanjang Ramadan, secara individu atau berkumpulan, dengan tadarus berjemaah setiap malam di masjid.">A challenge to complete all 30 juz of the Quran through Ramadan, alone or in a group, with congregational tadarus at the mosque every night.</p>
+   <p class="hdesc">Cabaran mengkhatamkan 30 juzuk al-Quran sepanjang Ramadan, secara individu atau berkumpulan, dengan tadarus berjemaah setiap malam di masjid.</p>
    <div class="hcta">
-    <a class="btn pill amb" id="tdreg" target="_blank" rel="noopener noreferrer"><span data-ms="Daftar sekarang">Register now</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
-    <a class="btn pill gho" href="#jejak" data-ms="Jejak bacaan saya">Track my reading</a>
-    <a class="btn pill gho" href="#aktiviti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg><span data-ms="Kembali ke Aktiviti">Back to Activities</span></a>
+    <a class="btn pill amb" id="tdreg" target="_blank" rel="noopener noreferrer"><span>Daftar sekarang</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
+    <a class="btn pill gho" href="#jejak">Jejak bacaan saya</a>
+    <a class="btn pill gho" href="#aktiviti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg><span>Kembali ke Aktiviti</span></a>
    </div>
-   <p class="hdesc" style="font-size:14px" data-ms="Borang pendaftaran dibuka di tab baharu.">The registration form opens in a new tab.</p>
+   <p class="hdesc" style="font-size:14px">Borang pendaftaran dibuka di tab baharu.</p>
   </div>
  </section>
  <div class="pbody">
   <div class="tgrid">
    <div>
     <section class="ppanel rv" aria-labelledby="rl-h">
-     <div class="ph"><h2 id="rl-h" data-ms="Peraturan">Rules</h2></div>
+     <div class="ph"><h2 id="rl-h">Peraturan</h2></div>
      <ol class="rules">
-      <li data-ms="Terbuka kepada semua qariah: lelaki, wanita, remaja dan kanak-kanak bersama penjaga.">Open to the whole qariah: men, women, teenagers, and children with a guardian.</li>
-      <li data-ms="Sertai secara individu atau dalam kumpulan 3 hingga 10 orang.">Join on your own or in a group of 3 to 10 people.</li>
-      <li data-ms="Sasaran: khatam 30 juzuk sebelum malam 27 Ramadan, iaitu kira-kira 1 juzuk sehari.">Target: finish all 30 juz before the 27th night of Ramadan, about 1 juz a day.</li>
-      <li data-ms="Rekod setiap juzuk yang selesai dalam penjejak bacaan di bawah.">Record each juz you finish in the reading tracker below.</li>
-      <li data-ms="Peserta yang khatam menerima sijil penghargaan pada majlis khatam berjemaah.">Everyone who finishes receives a certificate at the khatam ceremony.</li>
+      <li>Terbuka kepada semua qariah: lelaki, wanita, remaja dan kanak-kanak bersama penjaga.</li>
+      <li>Sertai secara individu atau dalam kumpulan 3 hingga 10 orang.</li>
+      <li>Sasaran: khatam 30 juzuk sebelum malam 27 Ramadan, iaitu kira-kira 1 juzuk sehari.</li>
+      <li>Rekod setiap juzuk yang selesai dalam penjejak bacaan di bawah.</li>
+      <li>Peserta yang khatam menerima sijil penghargaan pada majlis khatam berjemaah.</li>
      </ol>
     </section>
     <section class="ppanel rv" aria-labelledby="sc-h">
-     <div class="ph"><h2 id="sc-h" data-ms="Jadual">Schedule</h2><span class="note" data-ms="Jadual contoh">Sample schedule</span></div>
+     <div class="ph"><h2 id="sc-h">Jadual</h2><span class="note">Jadual contoh</span></div>
      <div class="tscroll"><table class="sched">
-      <thead><tr><th data-ms="Bila">When</th><th data-ms="Masa">Time</th><th data-ms="Sesi">Session</th><th data-ms="Tempat">Place</th></tr></thead>
+      <thead><tr><th>Bila</th><th>Masa</th><th>Sesi</th><th>Tempat</th></tr></thead>
       <tbody>
-       <tr><td data-ms="Setiap malam Ramadan">Every night of Ramadan</td><td data-ms="Selepas Tarawih">After Tarawih</td><td data-ms="Tadarus berjemaah, 1 juzuk">Congregational tadarus, 1 juz</td><td data-ms="Dewan solat utama">Main hall</td></tr>
-       <tr><td data-ms="Setiap Sabtu">Every Saturday</td><td data-ms="9:00 pagi">9:00 am</td><td data-ms="Kelas tahsin &amp; semakan bacaan">Tahsin class &amp; reading check</td><td data-ms="Bilik kelas 1">Classroom 1</td></tr>
-       <tr><td data-ms="Malam 27 Ramadan">27th night of Ramadan</td><td data-ms="Selepas Tarawih">After Tarawih</td><td data-ms="Majlis khatam berjemaah &amp; doa">Khatam ceremony &amp; doa</td><td data-ms="Dewan solat utama">Main hall</td></tr>
+       <tr><td>Setiap malam Ramadan</td><td>Selepas Tarawih</td><td>Tadarus berjemaah, 1 juzuk</td><td>Dewan solat utama</td></tr>
+       <tr><td>Setiap Sabtu</td><td>9:00 pagi</td><td>Kelas tahsin & semakan bacaan</td><td>Bilik kelas 1</td></tr>
+       <tr><td>Malam 27 Ramadan</td><td>Selepas Tarawih</td><td>Majlis khatam berjemaah & doa</td><td>Dewan solat utama</td></tr>
       </tbody>
      </table></div>
     </section>
     <section class="ppanel rv" aria-labelledby="hw-h">
-     <div class="ph"><h2 id="hw-h" data-ms="Cara menyertai">How to take part</h2></div>
+     <div class="ph"><h2 id="hw-h">Cara menyertai</h2></div>
      <ol class="howto">
-      <li><div><b data-ms="Daftar">Register</b><span data-ms="Isi borang pendaftaran dalam talian, sebagai individu atau ketua kumpulan.">Fill in the online registration form, as an individual or a group leader.</span></div></li>
-      <li><div><b data-ms="Sertai kumpulan WhatsApp">Join the WhatsApp group</b><span data-ms="Terima jadual, peringatan harian dan pengumuman daripada urus setia.">Get the schedule, daily reminders and notices from the organisers.</span></div></li>
-      <li><div><b data-ms="Baca dan rekod">Read and record</b><span data-ms="Baca sendiri atau bersama di masjid, kemudian tandakan juzuk yang selesai.">Read alone or together at the mosque, then mark each juz you finish.</span></div></li>
+      <li><div><b>Daftar</b><span>Isi borang pendaftaran dalam talian, sebagai individu atau ketua kumpulan.</span></div></li>
+      <li><div><b>Sertai kumpulan WhatsApp</b><span>Terima jadual, peringatan harian dan pengumuman daripada urus setia.</span></div></li>
+      <li><div><b>Baca dan rekod</b><span>Baca sendiri atau bersama di masjid, kemudian tandakan juzuk yang selesai.</span></div></li>
      </ol>
-     <a class="btn line" id="tdgroup" target="_blank" rel="noopener noreferrer" style="margin-top:18px" data-ms="Sertai kumpulan WhatsApp">Join the WhatsApp group</a>
+     <a class="btn line" id="tdgroup" target="_blank" rel="noopener noreferrer" style="margin-top:18px">Sertai kumpulan WhatsApp</a>
     </section>
    </div>
    <div>
     <section class="ppanel" id="jejak" aria-labelledby="jk-h">
-     <div class="ph"><h2 id="jk-h" data-ms="Jejak bacaan saya">My reading tracker</h2></div>
-     <div class="prog"><span data-ms="Juzuk selesai">Juz finished</span><b><span id="jn">0</span>/30</b></div>
+     <div class="ph"><h2 id="jk-h">Jejak bacaan saya</h2></div>
+     <div class="prog"><span>Juzuk selesai</span><b><span id="jn">0</span>/30</b></div>
      <div class="bar" id="jbarw" role="progressbar" aria-valuemin="0" aria-valuemax="30" aria-valuenow="0" aria-labelledby="jk-h"><i id="jbar" style="width:0"></i></div>
      <div class="juz" id="juz" role="group" aria-labelledby="jk-h"></div>
      <div class="pstack" style="margin-top:14px">
-      <button class="btn line" type="button" id="jreset" data-ms="Set semula penjejak">Reset tracker</button>
-      <p class="note" data-ms="Tekan nombor juzuk apabila selesai. Rekod disimpan dalam peranti ini sahaja.">Tap a juz number when you finish it. Your record stays on this device only.</p>
+      <button class="btn line" type="button" id="jreset">Set semula penjejak</button>
+      <p class="note">Tekan nombor juzuk apabila selesai. Rekod disimpan dalam peranti ini sahaja.</p>
      </div>
     </section>
     <section class="ppanel fbbox" aria-labelledby="tq-h">
-     <div class="ph"><h2 id="tq-h" data-ms="Ada soalan?">Questions?</h2></div>
-     <p data-ms="Hubungi urus setia Tadarus Challenge melalui WhatsApp pejabat masjid.">Contact the Tadarus Challenge organisers through the mosque office WhatsApp.</p>
-     <a class="btn line" id="tdwa" target="_blank" rel="noopener noreferrer" style="width:100%" data-ms="WhatsApp urus setia">WhatsApp the organisers</a>
+     <div class="ph"><h2 id="tq-h">Ada soalan?</h2></div>
+     <p>Hubungi urus setia Tadarus Challenge melalui WhatsApp pejabat masjid.</p>
+     <a class="btn line" id="tdwa" target="_blank" rel="noopener noreferrer" style="width:100%">WhatsApp urus setia</a>
     </section>
    </div>
   </div>
@@ -373,26 +372,26 @@
  <section class="hero ajkhero" aria-labelledby="ajk-h">
   <div class="hbg" aria-hidden="true"><div class="glow" data-parallax-scroll="0.15"></div><div class="pat" data-parallax-scroll="0.3"></div><span class="wmark l">AS-SIDDIQ</span><span class="wmark r">AS-SIDDIQ</span></div>
   <div class="wrap">
-   <nav class="pcrumb" aria-label="Breadcrumb"><ol><li><a href="#utama" data-ms="Utama">Home</a></li><li aria-current="page" data-ms="AJK Masjid">Committee</li></ol></nav>
+   <nav class="pcrumb" aria-label="Breadcrumb"><ol><li><a href="#utama">Utama</a></li><li aria-current="page">AJK Masjid</li></ol></nav>
    <div class="ajktop">
-    <p class="script" aria-hidden="true" data-ms="Kenali">Meet the</p>
-    <h1 class="mega m2" id="ajk-h" tabindex="-1" data-v-title data-ms="AJK Masjid">Committee</h1>
-    <p class="sess"><span data-ms="Jawatankuasa Masjid As-Siddiq">Masjid As-Siddiq committee</span><b id="sessyr"></b></p>
-    <p class="hdesc" data-ms="Barisan jawatankuasa yang mentadbir masjid, mengurus kewangan dan menggerakkan program untuk qariah.">The committee that runs the mosque, manages its funds and organises programmes for the qariah.</p>
+    <p class="script" aria-hidden="true">Kenali</p>
+    <h1 class="mega m2" id="ajk-h" tabindex="-1" data-v-title>AJK Masjid</h1>
+    <p class="sess"><span>Jawatankuasa Masjid As-Siddiq</span><b id="sessyr"></b></p>
+    <p class="hdesc">Barisan jawatankuasa yang mentadbir masjid, mengurus kewangan dan menggerakkan program untuk qariah.</p>
    </div>
    <div class="tree" id="tree" role="group" aria-label="Organisation chart"></div>
    <section class="offs" aria-labelledby="off-h">
-    <h2 id="off-h" data-ms="Pegawai masjid">Mosque officers</h2>
-    <p data-ms="Imam, bilal dan siak yang bertugas setiap hari.">The imams, bilal and siak on duty every day.</p>
+    <h2 id="off-h">Pegawai masjid</h2>
+    <p>Imam, bilal dan siak yang bertugas setiap hari.</p>
     <ul id="offs"></ul>
    </section>
-   <p class="ajknote" data-ms="Nama dan gambar contoh. Kemas kini dalam objek SITE.ajk.">Sample names and photos. Update them in the SITE.ajk object.</p>
+   <p class="ajknote">Nama dan gambar contoh. Kemas kini dalam objek SITE.ajk.</p>
   </div>
  </section>
  <div class="pbody">
   <section class="band rv" aria-labelledby="ajkc-h">
-   <div><h2 id="ajkc-h" data-ms="Ada urusan dengan jawatankuasa?">Need to reach the committee?</h2><p data-ms="Hubungi pejabat masjid pada waktu pejabat, atau hantar cadangan dan aduan dalam talian.">Call the mosque office during office hours, or send a suggestion or complaint online.</p></div>
-   <div class="hcta" style="margin:0"><a class="btn pill amb" href="#hubungi" data-ms="Hubungi Kami">Contact us</a><a class="btn pill gho" href="#aduan" data-ms="Hantar aduan">Send feedback</a></div>
+   <div><h2 id="ajkc-h">Ada urusan dengan jawatankuasa?</h2><p>Hubungi pejabat masjid pada waktu pejabat, atau hantar cadangan dan aduan dalam talian.</p></div>
+   <div class="hcta" style="margin:0"><a class="btn pill amb" href="#hubungi">Hubungi Kami</a><a class="btn pill gho" href="#aduan">Hantar aduan</a></div>
   </section>
  </div>
 </div>
@@ -402,49 +401,49 @@
  <section class="hero phero" aria-labelledby="adu-h">
   <div class="hbg" aria-hidden="true"><div class="glow" data-parallax-scroll="0.15"></div><div class="pat" data-parallax-scroll="0.3"></div></div>
   <div class="wrap">
-   <nav class="pcrumb" aria-label="Breadcrumb"><ol><li><a href="#utama" data-ms="Utama">Home</a></li><li aria-current="page" data-ms="Cadangan/Aduan">Suggestions/Complaints</li></ol></nav>
-   <span class="badge"><i></i><span data-ms="Dibalas dalam 3 hari bekerja">Replies within 3 working days</span></span>
-   <h1 class="hhead" id="adu-h" tabindex="-1" data-v-title><span data-ms="Cadangan">Suggestions</span><span class="acc" data-ms="&amp; Aduan.">&amp; Complaints.</span></h1>
-   <p class="hdesc" data-ms="Beritahu kami perkara yang perlu dibaiki, perkara yang sudah baik, atau ajukan soalan. Jawatankuasa menyemak setiap mesej.">Tell us what needs fixing, what we are doing well, or ask a question. The committee reviews every message.</p>
+   <nav class="pcrumb" aria-label="Breadcrumb"><ol><li><a href="#utama">Utama</a></li><li aria-current="page">Cadangan/Aduan</li></ol></nav>
+   <span class="badge"><i></i><span>Dibalas dalam 3 hari bekerja</span></span>
+   <h1 class="hhead" id="adu-h" tabindex="-1" data-v-title><span>Cadangan</span><span class="acc">& Aduan.</span></h1>
+   <p class="hdesc">Beritahu kami perkara yang perlu dibaiki, perkara yang sudah baik, atau ajukan soalan. Jawatankuasa menyemak setiap mesej.</p>
   </div>
  </section>
  <div class="pbody">
   <div class="tgrid">
    <section class="ppanel" aria-labelledby="fb-h">
-    <div class="ph"><h2 id="fb-h" data-ms="Hantar terus di sini">Send it here</h2></div>
+    <div class="ph"><h2 id="fb-h">Hantar terus di sini</h2></div>
     <div id="fwrap">
      <form id="form" novalidate>
-      <fieldset style="border:0;padding:0;margin:0;display:grid;gap:8px"><legend style="font-weight:600;font-size:16px;margin-bottom:8px" data-ms="Jenis">Type</legend>
+      <fieldset style="border:0;padding:0;margin:0;display:grid;gap:8px"><legend style="font-weight:600;font-size:16px;margin-bottom:8px">Jenis</legend>
        <div class="chips">
-        <label><input type="radio" name="type" value="Complaint" checked><span data-ms="Aduan">Complaint</span></label>
-        <label><input type="radio" name="type" value="Suggestion"><span data-ms="Cadangan">Suggestion</span></label>
-        <label><input type="radio" name="type" value="Enquiry"><span data-ms="Pertanyaan">Enquiry</span></label>
+        <label><input type="radio" name="type" value="Complaint" checked><span>Aduan</span></label>
+        <label><input type="radio" name="type" value="Suggestion"><span>Cadangan</span></label>
+        <label><input type="radio" name="type" value="Enquiry"><span>Pertanyaan</span></label>
        </div>
       </fieldset>
       <div class="two">
-       <label for="fname"><span data-ms="Nama <small>(pilihan)</small>">Name <small>(optional)</small></span><input id="fname" autocomplete="name" placeholder="Your name" data-msph="Nama anda"></label>
-       <label for="fphone"><span data-ms="Telefon <small>(untuk tindakan susulan)</small>">Phone <small>(for follow-up)</small></span><input id="fphone" type="tel" autocomplete="tel" inputmode="tel" placeholder="012-345 6789"></label>
+       <label for="fname"><span>Nama <small>(pilihan)</small></span><input id="fname" autocomplete="name" placeholder="Nama anda"></label>
+       <label for="fphone"><span>Telefon <small>(untuk tindakan susulan)</small></span><input id="fphone" type="tel" autocomplete="tel" inputmode="tel" placeholder="012-345 6789"></label>
       </div>
-      <label for="fcat"><span data-ms="Perkara">Area</span><select id="fcat"><option data-ms="Kemudahan &amp; kebersihan">Facilities &amp; cleanliness</option><option data-ms="Parkir &amp; trafik">Parking &amp; traffic</option><option data-ms="Program &amp; kelas">Programmes &amp; classes</option><option>e-Khairat</option><option data-ms="Kewangan &amp; derma">Finance &amp; donations</option><option data-ms="Lain-lain">Other</option></select></label>
-      <label for="fmsg"><span data-ms="Mesej">Message</span><textarea id="fmsg" placeholder="Describe the issue or idea. Include the location and time if relevant." data-msph="Terangkan masalah atau cadangan anda. Nyatakan lokasi dan masa jika berkaitan." aria-describedby="fmsg-e"></textarea><span class="err" id="fmsg-e" role="alert"></span></label>
-      <button class="btn ol" id="fsend" type="submit" data-ms="Hantar maklum balas">Send feedback</button>
-      <p class="note" data-ms="Borang prototaip: mesej dihantar ke Portal admin dalam pelayar ini sahaja, tidak disimpan di pelayan.">Prototype form: messages go to the Admin portal in this browser only and are not stored on a server.</p>
+      <label for="fcat"><span>Perkara</span><select id="fcat"><option>Kemudahan & kebersihan</option><option>Parkir & trafik</option><option>Program & kelas</option><option>e-Khairat</option><option>Kewangan & derma</option><option>Lain-lain</option></select></label>
+      <label for="fmsg"><span>Mesej</span><textarea id="fmsg" placeholder="Terangkan masalah atau cadangan anda. Nyatakan lokasi dan masa jika berkaitan." aria-describedby="fmsg-e"></textarea><span class="err" id="fmsg-e" role="alert"></span></label>
+      <button class="btn ol" id="fsend" type="submit">Hantar maklum balas</button>
+      <p class="note">Borang prototaip: mesej dihantar ke Portal admin dalam pelayar ini sahaja, tidak disimpan di pelayan.</p>
      </form>
     </div>
    </section>
    <div>
     <section class="ppanel fbbox" aria-labelledby="gf-h">
-     <div class="ph"><h2 id="gf-h" data-ms="Borang rasmi Cadangan/Aduan">Official suggestions/complaints form</h2></div>
-     <p data-ms="Lebih suka borang dalam talian? Buka borang rasmi masjid. Laman ini kekal terbuka di tab asal.">Prefer the online form? Open the mosque's official form. This page stays open in the original tab.</p>
-     <a class="btn ol" id="gform" target="_blank" rel="noopener noreferrer" style="width:100%"><span data-ms="Buka borang Cadangan/Aduan">Open the suggestions/complaints form</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
-     <p class="note" style="margin-top:8px" data-ms="Dibuka di tab baharu.">Opens in a new tab.</p>
+     <div class="ph"><h2 id="gf-h">Borang rasmi Cadangan/Aduan</h2></div>
+     <p>Lebih suka borang dalam talian? Buka borang rasmi masjid. Laman ini kekal terbuka di tab asal.</p>
+     <a class="btn ol" id="gform" target="_blank" rel="noopener noreferrer" style="width:100%"><span>Buka borang Cadangan/Aduan</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
+     <p class="note" style="margin-top:8px">Dibuka di tab baharu.</p>
     </section>
     <section class="ppanel" aria-labelledby="ty-h">
-     <div class="ph"><h2 id="ty-h" data-ms="Apa yang boleh dihantar">What you can send</h2></div>
+     <div class="ph"><h2 id="ty-h">Apa yang boleh dihantar</h2></div>
      <ul class="types">
-      <li><b data-ms="Aduan">Complaint</b><span data-ms="Kemudahan, kebersihan, parkir, bunyi bising">Facilities, cleanliness, parking, noise</span></li>
-      <li><b data-ms="Cadangan">Suggestion</b><span data-ms="Idea untuk program dan perkhidmatan">Ideas for programmes and services</span></li>
-      <li><b data-ms="Pertanyaan">Enquiry</b><span data-ms="Nikah, tempahan dewan, soalan umum">Nikah, facility booking, general questions</span></li>
+      <li><b>Aduan</b><span>Kemudahan, kebersihan, parkir, bunyi bising</span></li>
+      <li><b>Cadangan</b><span>Idea untuk program dan perkhidmatan</span></li>
+      <li><b>Pertanyaan</b><span>Nikah, tempahan dewan, soalan umum</span></li>
      </ul>
     </section>
    </div>
@@ -458,31 +457,31 @@
   <div class="fabout">
    <span class="plate big" style="justify-self:start"><img src="assets/images/logo.webp" alt="Logo Masjid As-Siddiq" width="109" height="64" loading="lazy"></span>
    <p class="ar" lang="ar" dir="rtl" style="text-align:left">مسجد الصديق</p>
-   <p data-ms="Tempat solat, ilmu dan khidmat untuk qariah Masjid As-Siddiq, Bandar Seri Iskandar, Perak.">A place of prayer, learning and service for the qariah of Masjid As-Siddiq, Bandar Seri Iskandar, Perak.</p>
+   <p>Tempat solat, ilmu dan khidmat untuk qariah Masjid As-Siddiq, Bandar Seri Iskandar, Perak.</p>
   </div>
-  <div><h3 data-ms="Laman">Pages</h3><a href="#utama" data-ms="Utama">Home</a><a href="#aktiviti" data-ms="Aktiviti">Activities</a><a href="#ajk" data-ms="AJK Masjid">Committee</a><a href="#aduan" data-ms="Cadangan/Aduan">Suggestions/Complaints</a></div>
-  <div><h3 data-ms="Maklumat">Information</h3><a href="#derma" data-ms="Derma &amp; QR">Donate &amp; QR</a><a href="#khairat">e-Khairat</a><a href="#tadarus">Tadarus Challenge</a><a href="#berita" data-ms="Berita">News</a><a href="#galeri" data-ms="Galeri">Gallery</a></div>
-  <div><h3 data-ms="Hubungi">Contact</h3><a href="#hubungi" data-ms="Hubungi Kami">Contact us</a><a href="#peta" data-ms="Arah &amp; peta">Directions &amp; map</a><a href="#sosial" data-ms="Media sosial">Social media</a><a href="#admin" data-ms="Log masuk AJK">AJK sign in</a></div>
+  <div><h3>Laman</h3><a href="#utama">Utama</a><a href="#aktiviti">Aktiviti</a><a href="#ajk">AJK Masjid</a><a href="#aduan">Cadangan/Aduan</a></div>
+  <div><h3>Maklumat</h3><a href="#derma">Derma & QR</a><a href="#khairat">e-Khairat</a><a href="#tadarus">Tadarus Challenge</a><a href="#berita">Berita</a><a href="#galeri">Galeri</a></div>
+  <div><h3>Hubungi</h3><a href="#hubungi">Hubungi Kami</a><a href="#peta">Arah & peta</a><a href="#sosial">Media sosial</a><a href="#admin">Log masuk AJK</a></div>
  </div>
- <div class="agency"><div class="agin" id="agin"><h3 data-ms="Pautan berkaitan">Related links</h3></div></div>
- <div class="copy"><span>© 2026 Masjid As-Siddiq</span><span data-ms="Prototaip">Prototype</span></div>
+ <div class="agency"><div class="agin" id="agin"><h3>Pautan berkaitan</h3></div></div>
+ <div class="copy"><span>© 2026 Masjid As-Siddiq</span><span>Prototaip</span></div>
 </footer>
 
 <dialog class="qrdlg" id="qrdlg" aria-labelledby="qd-h">
- <button class="x" type="button" id="qrx" aria-label="Close" data-msaria="Tutup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
- <h2 id="qd-h" data-ms="QR Derma Masjid As-Siddiq">Masjid As-Siddiq donation QR</h2>
+ <button class="x" type="button" id="qrx" aria-label="Tutup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+ <h2 id="qd-h">QR Derma Masjid As-Siddiq</h2>
  <div class="qrcard" id="qrbigslot"></div>
- <p class="note" data-ms="Imbas dengan aplikasi bank atau e-dompet anda.">Scan with your banking or e-wallet app.</p>
- <button class="btn ol" type="button" id="qrdl2" style="width:100%;margin-top:14px" data-ms="Muat turun QR">Download QR</button>
+ <p class="note">Imbas dengan aplikasi bank atau e-dompet anda.</p>
+ <button class="btn ol" type="button" id="qrdl2" style="width:100%;margin-top:14px">Muat turun QR</button>
 </dialog>
 
 <!-- Gallery lightbox: Esc closes, ←/→ change photo, swipe on touch screens -->
-<dialog class="lb" id="lb" aria-label="Photo gallery" data-msaria="Galeri foto">
- <div class="lbtop"><span class="lbcount" id="lbcount"></span><button class="lbbtn" type="button" id="lbx" aria-label="Close" data-msaria="Tutup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+<dialog class="lb" id="lb" aria-label="Galeri foto">
+ <div class="lbtop"><span class="lbcount" id="lbcount"></span><button class="lbbtn" type="button" id="lbx" aria-label="Tutup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
  <figure class="lbfig"><img id="lbimg" src="assets/images/gallery-01-1200.webp" alt="" width="1200" height="900" loading="lazy" decoding="async"></figure>
  <p class="lbcap" id="lbcap" aria-live="polite"></p>
- <button class="lbbtn lbnav prev" type="button" id="lbprev" aria-label="Previous photo" data-msaria="Foto sebelum"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
- <button class="lbbtn lbnav next" type="button" id="lbnext" aria-label="Next photo" data-msaria="Foto seterusnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+ <button class="lbbtn lbnav prev" type="button" id="lbprev" aria-label="Foto sebelum"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+ <button class="lbbtn lbnav next" type="button" id="lbnext" aria-label="Foto seterusnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
 </dialog>
 
 <div id="adm" hidden><section id="login" class="login" hidden></section><div id="shell" class="shell" hidden><aside class="side" id="side"></aside><div class="scrim" id="scrim"></div><div><div class="atop" id="atop"></div><main id="av"></main></div></div><dialog id="adlg" class="dr"></dialog><div class="tip" id="tip" hidden></div></div>

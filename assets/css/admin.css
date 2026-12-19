@@ -66,11 +66,8 @@ body.is-admin{background:var(--abg)}
 .atop{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:12px max(3vw,16px);background:color-mix(in srgb,var(--abg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .atop .crumb{margin-right:auto;font-size:14px;color:var(--mute)}
 .atop .crumb b{display:block;color:var(--ink);font-size:16px}
-.alang{background:color-mix(in srgb,var(--olive) 14%,transparent)}
-.alang button{color:var(--ink)}
-.alang button[aria-pressed=true]{background:var(--olive);color:#fff}
-.lform{position:relative}.llang{position:absolute;top:16px;right:16px}
-@media(max-width:860px){.lform{gap:16px}.llang{position:static;justify-self:end}}
+.lform{position:relative}
+@media(max-width:860px){.lform{gap:16px}}
 .amenu{display:none;width:44px;height:44px;border:0;border-radius:12px;background:var(--card);color:var(--ink);cursor:pointer;box-shadow:inset 0 0 0 1px var(--line)}
 .amenu svg{width:22px;height:22px}
 .scrim{display:none}

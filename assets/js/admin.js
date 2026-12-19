@@ -141,7 +141,7 @@ const drawLogin=()=>{$('#login').innerHTML=`
  <p>${L(['For members of the Masjid As-Siddiq committee (AJK). Manage qariah, complaints, claims and the mosque\'s accounts in one place.','Untuk Ahli Jawatankuasa (AJK) Masjid As-Siddiq. Urus qariah, aduan, tuntutan dan akaun masjid di satu tempat.'])}</p>
  <ul class="lfeat">${NAV.map(n=>`<li>${ico(IC[n[2]])}<span>${L(n[3])}</span></li>`).join('')}</ul>
 </div>
-<div class="lform"><div class="lang alang llang" role="group" aria-label="Language / Bahasa"><button type="button" data-al="ms" aria-pressed="${MAS.lang==='ms'}">BM</button><button type="button" data-al="en" aria-pressed="${MAS.lang==='en'}">EN</button></div><form id="lf" novalidate>
+<div class="lform"><form id="lf" novalidate>
  <div><h2>${L(['Sign in','Log masuk'])}</h2><p class="note" style="margin-top:4px">${L(['Use the account issued by the mosque secretary.','Gunakan akaun yang diberikan oleh setiausaha masjid.'])}</p></div>
  <label for="lid">${L(['Email or AJK ID','E-mel atau ID AJK'])}<input id="lid" autocomplete="username" value="bendahari@masjid-assiddiq.example"></label>
  <label for="lpw">${L(['Password','Kata laluan'])}<span class="pw"><input id="lpw" type="password" autocomplete="current-password" value="demo-ajk-2026"><button type="button" id="pwt" aria-label="${L(['Show password','Tunjuk kata laluan'])}" aria-pressed="false">${ico(IC.eye)}</button></span></label>
@@ -169,8 +169,7 @@ const drawSide=()=>{const nC=C.filter(c=>c.st===0).length,nK=K.filter(k=>k.st===
 };
 const drawTop=()=>{const n=NAV.find(x=>x[0]===view);
  $('#atop').innerHTML=`<button class="amenu" id="amenu" type="button" aria-label="${L(['Open navigation','Buka navigasi'])}">${ico(IC.menu)}</button>
- <div class="crumb">${L(['Admin portal','Portal admin'])}<b>${L(n[3])}</b></div>
- <div class="lang alang" role="group" aria-label="Language / Bahasa"><button type="button" data-al="ms" aria-pressed="${MAS.lang==='ms'}">BM</button><button type="button" data-al="en" aria-pressed="${MAS.lang==='en'}">EN</button></div>`;
+ <div class="crumb">${L(['Admin portal','Portal admin'])}<b>${L(n[3])}</b></div>`;
  $('#amenu').addEventListener('click',()=>$('#shell').classList.add('open'));
 };
 
@@ -331,7 +330,6 @@ MAS.addComplaint=({type,cat,name,phone,msg})=>{const n=Math.max(...C.map(c=>+c.i
 const A=$('#adm');
 A.addEventListener('click',e=>{const t=e.target.closest('button,a,tr');if(!t)return;const d=t.dataset;
  if(t.id==='scrim'||e.target.id==='scrim'){$('#shell').classList.remove('open');return}
- if(d.al){MAS.setLang(d.al);return}
  if(d.go){location.hash=d.go;return}
  if(d.pg){st[d.pg].pg+=+d.d;({q:drawQ,c:drawC,k:drawK,f:drawF})[d.pg]();return}
  if(d.qst){st.q.st=d.qst;st.q.pg=0;render();return}

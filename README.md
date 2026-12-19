@@ -1,6 +1,6 @@
 # Masjid As-Siddiq portal
 
-High-fidelity prototype of the Masjid As-Siddiq website: a public portal for the qariah and an admin portal for the mosque committee (AJK). It is a static site with no build step, served by Cloudflare Pages, and bilingual in Bahasa Melayu (default) and English.
+High-fidelity prototype of the Masjid As-Siddiq website: a public portal for the qariah and an admin portal for the mosque committee (AJK). It is a static site with no build step, served by Cloudflare Pages, in Bahasa Melayu only.
 
 ## Preview locally
 
@@ -17,7 +17,7 @@ The server is a small, dependency-free script that serves the site as Cloudflare
 | `index.html` | All public pages and the admin shell (one page, hash routes) |
 | `assets/css/site.css` | Public design: colour tokens, glass cards, hero, parallax bands, gallery, lightbox |
 | `assets/css/admin.css` | Admin portal styles (loaded without blocking the public page) |
-| `assets/js/site.js` | Content (`SITE`, `ACT`) and the public pages: language toggle, prayer times, routing, gallery |
+| `assets/js/site.js` | Content (`SITE`, `ACT`) and the public pages: prayer times, routing, slideshow, gallery |
 | `assets/js/effects.js` | Parallax and the navbar that turns to glass on scroll |
 | `assets/js/admin.js` | Admin portal; `site.js` loads it once the page is idle, or at once for `#admin…` routes |
 | `assets/images/` | Optimised WebP images (see [Images](#images)) |
@@ -38,12 +38,12 @@ Design:
 - **Parallax:** a full-screen photo hero and three full-width photo bands use slow parallax. It is weaker on phones and off with `prefers-reduced-motion`.
 - **Reveal:** sections fade in as they scroll into view.
 
-The navigation bar carries four items, **Utama, Aktiviti, AJK Masjid, Aduan**, plus BM/EN and AJK sign-in.
+The navigation bar carries four items, **Utama, Aktiviti, AJK Masjid, Aduan**, plus AJK sign-in.
 
 | Route | Page |
 |---|---|
 | `#utama` | Home: hero with next-prayer countdown, prayer times, quick access (Derma & QR, Hubungi Kami, Arah & peta, e-Khairat), news, this week's activities, e-Khairat, donation QR, contact, map, feedback call-out, photo gallery with lightbox, social media, about |
-| `#aktiviti` | Activities: an animated featured-activities slideshow (autoplay with progress bar, pause button, arrows, dots, swipe and arrow keys), then every activity as a card with category filters |
+| `#aktiviti` | Activities: an animated featured-activities slideshow that moves to the next activity every 5 seconds with a 0.6 s transition (the Bootstrap carousel defaults) and loops. When someone picks a slide (arrows, dots, swipe or arrow keys) it jumps there, waits 8 seconds, then carries on looping. Keyboard focus on a link inside a slide holds it there, and the pause button stops it. The timings are `AUTO` and `HUMAN` in `site.js`. Below it, every activity as a card with category filters |
 | `#tadarus` | Tadarus Challenge: rules, schedule, how to join, registration link, and a 30-juz reading tracker saved on the device |
 | `#ajk` | AJK Masjid: the committee as an organisation tree (photo, name, post), with the mosque officers below it. On phones the tree becomes a vertical outline |
 | `#aduan` | Cadangan/Aduan: link to the official form (opens in a new tab) and an in-page form that feeds the admin complaints list |
@@ -56,10 +56,10 @@ Motion respects `prefers-reduced-motion`: with it on, there is no parallax, the 
 
 Phone numbers, WhatsApp, email, address, map coordinates (`lat`, `lng`), prayer zone (`prayerZone`), form links, the QR image, social links, gallery and the committee are in the `SITE` object at the top of `assets/js/site.js`. Change a value there; nothing else needs editing. Put the official QR image URL in `qrImage` to replace the sample pattern.
 
-Every piece of text has an English and a Malay version, written as `[en, ms]` in the script. In `index.html`, the English is in the element and the Malay in `data-ms`; image alt text and button labels use `data-msalt` and `data-msaria`.
+The site is in Bahasa Melayu only. Text in `index.html` is written in Malay directly. Text in the scripts is still written as `[en, ms]` pairs, and `L()` always shows the Malay one, so edit the second item.
 
 - **Gallery (`SITE.gallery`):** each entry is `{img:'gallery-01', alt:[en, ms]}`, where `img` names a file pair `assets/images/gallery-01-600.webp` and `-1200.webp`. Update the alt text to describe the real photo.
-- **Committee (`SITE.ajk`, `SITE.officers`, `SITE.session`):** each person has a name `n`, a post `r` in English and Malay, `g` (`m` or `f`, which picks the stand-in portrait) and `photo`. Put an `https://` URL or a path such as `assets/images/ajk/ahmad.webp` in `photo` to show a real photo; a square, head-and-shoulders crop works best. `c` lists the posts under that person, and a `group` entry draws a boxed set of members.
+- **Committee (`SITE.ajk`, `SITE.officers`, `SITE.session`):** each person has a name `n`, a post `r` (`[en, ms]`; the Malay is shown), `g` (`m` or `f`, which picks the stand-in portrait) and `photo`. Put an `https://` URL or a path such as `assets/images/ajk/ahmad.webp` in `photo` to show a real photo; a square, head-and-shoulders crop works best. `c` lists the posts under that person, and a `group` entry draws a boxed set of members.
 - **Activities (`ACT`, just below the announcements in the same script):** `hero: 1` puts an activity in the slideshow, with its `badge`, two-line heading `h`, `desc`, buttons and the `stat` card. `sky` picks the background scene (`night`, `dusk`, `dawn`, `gold`, `deep`); an `img` URL or `assets/images/...` path replaces it with a photo.
 
 ## Images
@@ -93,7 +93,7 @@ Ask the committee to confirm the photos may be used on the website, in particula
    ```
 
    It crops each photo to its slot and writes resized WebP files, each under about 300 KB, into `assets/images/`. A slot with no photo in `raw/` gets a labelled placeholder.
-3. Update the alt text (English and Malay) in `index.html` (`alt` and `data-msalt`) or, for the gallery, in `SITE.gallery`.
+3. Update the alt text in Malay: the `alt` attribute in `index.html` or, for the gallery, the second item of `alt` in `SITE.gallery`.
 
 | Slot (file name in `raw/`) | Where it appears | Output size | Supply at least |
 |---|---|---|---|
@@ -113,7 +113,7 @@ The optimiser does not handle activity photos or committee portraits: save those
 Checked on 20 December 2026 with Chrome, served by `tools/serve.mjs`:
 
 - **Layout:** no horizontal scrolling at 360, 768 and 1280 px on any page, in both languages.
-- **Language:** no untranslated text when switching BM and EN, and every image has alt text.
+- **Language:** checked when the site had a BM/EN toggle; it is now Malay only. Every image has alt text.
 - **Browser console:** no errors.
 - **Keyboard:** works throughout, with a visible focus ring. The gallery lightbox takes arrow keys and closes with Esc.
 - **Lighthouse mobile:**
