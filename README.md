@@ -13,7 +13,7 @@ The design pairs a dark "night at the mosque" hero on every page (deep green-bla
 | Route | Page |
 |---|---|
 | `#utama` | Home: hero with next-prayer countdown, prayer times, quick access (Derma & QR, Hubungi Kami, Arah & peta, e-Khairat), news, this week's activities, e-Khairat, donation QR, contact, map, feedback call-out, social media, about |
-| `#aktiviti` | Activities: an animated featured-activities slideshow (autoplay with progress bar, pause button, arrows, dots, swipe and arrow keys), then every activity as a card with category filters |
+| `#aktiviti` | Activities: an animated featured-activities slideshow that moves to the next activity every 2 seconds and loops. When someone picks a slide (arrows, dots, swipe or arrow keys) it jumps there, waits 5 seconds, then carries on looping. A pause button stops it. The timings are `AUTO` and `HUMAN` in the script, then every activity as a card with category filters |
 | `#tadarus` | Tadarus Challenge: rules, schedule, how to join, registration link, and a 30-juz reading tracker saved on the device |
 | `#ajk` | AJK Masjid: the committee as an organisation tree (photo, name, post), with the mosque officers below it. On phones the tree becomes a vertical outline |
 | `#aduan` | Cadangan/Aduan: link to the official form (opens in a new tab) and an in-page form that feeds the admin complaints list |
