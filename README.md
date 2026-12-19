@@ -1,6 +1,6 @@
 # Masjid As-Siddiq portal
 
-High-fidelity prototype of the Masjid As-Siddiq website: a public portal for the qariah and an admin portal for the mosque committee (AJK). It is a single self-contained HTML file with no build step, bilingual in Bahasa Melayu (default) and English.
+High-fidelity prototype of the Masjid As-Siddiq website: a public portal for the qariah and an admin portal for the mosque committee (AJK). It is a single self-contained HTML file with no build step in Bahasa Melayu.
 
 Open `index.html` in a browser to view it. Fonts load from Google Fonts. The logo and icons are embedded in the file.
 
@@ -8,12 +8,12 @@ Open `index.html` in a browser to view it. Fonts load from Google Fonts. The log
 
 ## Public portal
 
-The design pairs a dark "night at the mosque" hero on every page (deep green-black, lamp-gold accents, a mosque silhouette drawn after the logo's two-tier roof and minaret) with light content sections below. Headings use Plus Jakarta Sans, body text Source Sans 3, Arabic Amiri. A floating dark navigation bar carries four items: **Utama, Aktiviti, AJK Masjid, Aduan**, plus BM/EN and AJK sign-in.
+The design pairs a dark "night at the mosque" hero on every page (deep green-black, lamp-gold accents, a mosque silhouette drawn after the logo's two-tier roof and minaret) with light content sections below. Headings use Plus Jakarta Sans, body text Source Sans 3, Arabic Amiri. A floating dark navigation bar carries four items: **Utama, Aktiviti, AJK Masjid, Aduan**, plus AJK sign-in.
 
 | Route | Page |
 |---|---|
 | `#utama` | Home: hero with next-prayer countdown, prayer times, quick access (Derma & QR, Hubungi Kami, Arah & peta, e-Khairat), news, this week's activities, e-Khairat, donation QR, contact, map, feedback call-out, social media, about |
-| `#aktiviti` | Activities: an animated featured-activities slideshow (autoplay with progress bar, pause button, arrows, dots, swipe and arrow keys), then every activity as a card with category filters |
+| `#aktiviti` | Activities: an animated featured-activities slideshow that moves to the next activity every 5 seconds with a 0.6 s transition (the Bootstrap carousel defaults) and loops. When someone picks a slide (arrows, dots, swipe or arrow keys) it jumps there, waits 8 seconds, then carries on looping. Keyboard focus on a link inside a slide holds it there. The timings are `AUTO` and `HUMAN` in the script, then every activity as a card with category filters |
 | `#tadarus` | Tadarus Challenge: rules, schedule, how to join, registration link, and a 30-juz reading tracker saved on the device |
 | `#ajk` | AJK Masjid: the committee as an organisation tree (photo, name, post), with the mosque officers below it. On phones the tree becomes a vertical outline |
 | `#aduan` | Cadangan/Aduan: link to the official form (opens in a new tab) and an in-page form that feeds the admin complaints list |
