@@ -84,12 +84,6 @@ body.is-admin>.skip{display:none}
 .mlogin{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;min-width:44px;padding:0 12px;border-radius:10px;color:var(--dsec);text-decoration:none;font-weight:400;font-size:15px;transition:background-color .16s var(--ease)}
 .mlogin:hover{background:rgba(239,233,222,.06);color:var(--cream)}
 .mlogin svg{width:18px;height:18px}
-.lang{display:flex;border-radius:10px;box-shadow:inset 0 0 0 1px var(--line);padding:2px}
-.lang button{min-width:44px;height:40px;border:0;border-radius:8px;background:transparent;color:var(--mute);font-weight:600;font-size:14px;cursor:pointer;transition:background-color .2s var(--ease),color .2s var(--ease)}
-.lang button[aria-pressed=true]{background:var(--olive);color:#fff}
-.nbar .lang{box-shadow:inset 0 0 0 1px var(--gline)}
-.nbar .lang button{color:var(--dmute)}
-.nbar .lang button[aria-pressed=true]{background:rgba(239,233,222,.12);color:var(--cream)}
 .menu{display:none;align-items:center;justify-content:center;width:44px;height:44px;padding:0;background:rgba(255,255,255,.08);border:0;border-radius:10px;color:#fff;cursor:pointer}
 .menu svg{width:22px;height:22px}
 @media(max-width:1000px){.mlogin span{display:none}}
@@ -99,7 +93,7 @@ body.is-admin>.skip{display:none}
  .links.open{display:flex}
  .links a{min-height:48px;padding:0 16px;font-size:16px}
  .links a[aria-current]{background:rgba(239,233,222,.08)}}
-@media(max-width:480px){.brand small{display:none}.brand b{font-size:16px}.plate img{height:34px}.nbar{gap:8px;padding:6px 6px 6px 8px}.ntools{gap:4px}.nbar .lang button{min-width:40px}}
+@media(max-width:480px){.brand small{display:none}.brand b{font-size:16px}.plate img{height:34px}.nbar{gap:8px;padding:6px 6px 6px 8px}.ntools{gap:4px}}
 
 /* ---------- dark hero shared by every page ---------- */
 .hero{position:relative;isolation:isolate;overflow:hidden;background:var(--night);color:#fff;padding:118px 0 72px}
@@ -486,11 +480,6 @@ footer{background:var(--night);color:var(--dsec);margin-top:80px;font-size:16px}
 footer h4{font-size:15px;font-weight:600;color:var(--cream);margin:0 0 4px}
 footer a{display:flex;align-items:center;min-height:40px;color:var(--dsec);text-decoration:none}
 footer a:hover{color:var(--cream);text-decoration:underline;text-underline-offset:3px}
-.agency{border-block:1px solid var(--gline)}
-.agin{max-width:1200px;margin:0 auto;padding:8px max(4vw,16px);display:flex;flex-wrap:wrap;align-items:center;gap:0 24px}
-.agin h4{margin:0}
-.agin a{gap:6px}
-.agin a svg{width:14px;height:14px}
 .copy{max-width:1200px;margin:0 auto;padding:16px max(4vw,16px) 24px;display:flex;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;font-size:14px;color:var(--dmute)}
 @media(max-width:860px){.fgr{grid-template-columns:repeat(2,minmax(0,1fr))}.fabout{grid-column:1/-1}}
 @media(max-width:480px){.fgr{grid-template-columns:1fr}}
@@ -572,11 +561,6 @@ body.is-admin{background:var(--abg)}
 .atop{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:12px max(3vw,16px);background:color-mix(in srgb,var(--abg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .atop .crumb{margin-right:auto;font-size:14px;color:var(--mute)}
 .atop .crumb b{display:block;color:var(--ink);font-size:16px}
-.alang{background:color-mix(in srgb,var(--olive) 14%,transparent)}
-.alang button{color:var(--ink)}
-.alang button[aria-pressed=true]{background:var(--olive);color:#fff}
-.lform{position:relative}.llang{position:absolute;top:16px;right:16px}
-@media(max-width:860px){.lform{gap:16px}.llang{position:static;justify-self:end}}
 .amenu{display:none;width:44px;height:44px;border:0;border-radius:12px;background:var(--card);color:var(--ink);cursor:pointer;box-shadow:inset 0 0 0 1px var(--line)}
 .amenu svg{width:22px;height:22px}
 .scrim{display:none}
@@ -741,7 +725,7 @@ dialog.dr[open]{display:flex;flex-direction:column}.db{flex:1}
    <a href="#aduan" data-r="aduan" data-ms="Aduan">Feedback</a>
   </div>
   <div class="ntools">
-   <div class="lang" role="group" aria-label="Language / Bahasa"><button type="button" data-l="ms" aria-pressed="true" lang="ms">BM</button><button type="button" data-l="en" aria-pressed="false" lang="en">EN</button></div>
+   
    <a class="mlogin" href="#admin" aria-label="Log masuk AJK / AJK sign in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span data-ms="Log masuk AJK">AJK sign in</span></a>
    <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="links" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
@@ -905,7 +889,6 @@ dialog.dr[open]{display:flex;flex-direction:column}.db{flex:1}
      <div class="dots" id="dots" role="group" aria-label="Choose a slide"></div>
      <div class="carr">
       <span class="count" id="ccount" aria-hidden="true"></span>
-      <button type="button" id="cpause" aria-label="Pause"></button>
       <button type="button" id="cprev" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
       <button type="button" id="cnext" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
      </div>
@@ -1091,7 +1074,6 @@ dialog.dr[open]{display:flex;flex-direction:column}.db{flex:1}
   <div><h4 data-ms="Maklumat">Information</h4><a href="#derma" data-ms="Derma &amp; QR">Donate &amp; QR</a><a href="#khairat">e-Khairat</a><a href="#tadarus">Tadarus Challenge</a><a href="#berita" data-ms="Berita">News</a></div>
   <div><h4 data-ms="Hubungi">Contact</h4><a href="#hubungi" data-ms="Hubungi Kami">Contact us</a><a href="#peta" data-ms="Arah &amp; peta">Directions &amp; map</a><a href="#sosial" data-ms="Media sosial">Social media</a><a href="#admin" data-ms="Log masuk AJK">AJK sign in</a></div>
  </div>
- <div class="agency"><div class="agin" id="agin"><h4 data-ms="Pautan berkaitan">Related links</h4></div></div>
  <div class="copy"><span>© 2026 Masjid As-Siddiq</span><span data-ms="Prototaip">Prototype</span></div>
 </footer>
 
@@ -1130,7 +1112,6 @@ const SITE={
  bank:'Maybank',account:'5621 0000 1234',
  social:[['facebook','Facebook','#1565d8',['Masjid As-Siddiq Seri Iskandar: announcements, events & photos','Masjid As-Siddiq Seri Iskandar: pengumuman, program & foto'],'https://www.facebook.com/masjidassiddiq.seriiskandar/']],
  /* Tambah Instagram/YouTube/TikTok di sini jika masjid ada akaun rasmi. */
- links:[['JAKIM e-Solat','https://www.e-solat.gov.my/'],['JAKIM','https://www.islam.gov.my/'],['Portal Masjid JAKIM','https://masjid.islam.gov.my/maklumatDetailMS/1/0809127'],['Jabatan Mufti Negeri Perak','https://mufti.perak.gov.my/'],['Majlis Daerah Perak Tengah','https://www.mdpt.gov.my/']],
  /* Carta organisasi AJK. n = nama, r = [jawatan EN, jawatan BM], g = 'm' lelaki / 'f' perempuan (untuk gambar ganti),
     photo = URL gambar https:// (kosong = gambar ganti), c = jawatan di bawahnya, group = kotak kumpulan ahli. */
  session:'2026/2027',
@@ -1156,7 +1137,7 @@ const SITE={
 
 const I={"whatsapp": "M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z", "tiktok": "M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z", "facebook": "M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z", "instagram": "M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077", "youtube": "M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z", "x": "M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"};
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
-let lang='ms';try{lang=localStorage.getItem('mas-lang')||'ms'}catch(e){}
+let lang='ms';/* laman dalam Bahasa Melayu sahaja */
 const L=x=>Array.isArray(x)?x[lang==='ms'?1:0]:x;
 const ic=(n,c='')=>`<svg viewBox="0 0 24 24" ${c} aria-hidden="true"><path d="${I[n]}"/></svg>`;
 const ln=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
@@ -1179,7 +1160,6 @@ setA('#gform',safe(SITE.feedbackFormUrl));setA('#tdreg',safe(SITE.tadarusFormUrl
 $('#addr').textContent=SITE.address;$('#bank').textContent=SITE.bank;$('#acct').textContent=SITE.account;
 $('#sessyr').textContent=SITE.session;
 $('#mapf').src='https://www.google.com/maps?q='+q+'&output=embed';
-$('#agin').insertAdjacentHTML('beforeend',SITE.links.map(([n,u])=>`<a href="${safe(u)}" ${EXT}>${n}${ln('<path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>')}</a>`).join(''));
 
 /* menu (mobile) */
 const m=$('#menu'),Lk=$('#links');
@@ -1299,7 +1279,6 @@ const reveal=root=>{for(const e of root.querySelectorAll('.rv')){if(io&&!e.class
 /* Ikut lalai Bootstrap: 5 s setiap slaid, peralihan 0.6 s. AUTO = masa setiap slaid bertukar sendiri; HUMAN = masa tunggu selepas pengguna pilih slaid sendiri, kemudian kitaran AUTO bersambung. */
 const HS=ACT.filter(a=>a.hero),AUTO=5000,HUMAN=8000;let DUR=AUTO;
 let si=0,t0=performance.now(),held=false,userPause=calm.matches,raf=0,prog=0,swapT=0;
-const icPause=ln('<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>'),icPlay=ln('<path d="M7 5v14l12-7z"/>');
 const drawSlides=()=>{
  $('#slidebgs').innerHTML=HS.map((a,i)=>`<div class="slidebg${i===si?' on':''}">${a.img?`<div class="scene photo" style="background-image:url('${esc(safe(a.img))}')"></div>`:scene(a.sky,'scene')}</div>`).join('');
  $('#slides').innerHTML=HS.map((a,i)=>{const s=a.stat;return `<div class="slide${i===si?' on':''}" role="group" aria-roledescription="${L(['slide','slaid'])}" aria-label="${i+1} / ${HS.length}: ${esc(L(a.t))}"${i===si?'':' inert'}>
@@ -1313,7 +1292,7 @@ const drawSlides=()=>{
  </div>`}).join('');
  $('#dots').innerHTML=HS.map((a,i)=>`<button type="button" aria-label="${esc(L(a.t))}" aria-current="${i===si}"><i></i></button>`).join('');
  drawCtl()};
-const drawCtl=()=>{const p=$('#cpause');p.innerHTML=userPause?icPlay:icPause;p.setAttribute('aria-label',userPause?L(['Play slideshow','Mainkan slaid']):L(['Pause slideshow','Jeda slaid']));
+const drawCtl=()=>{
  $('#ccount').innerHTML=`<b>${String(si+1).padStart(2,'0')}</b> / ${String(HS.length).padStart(2,'0')}`;
  $('#slides').setAttribute('aria-live',userPause?'polite':'off');
  $('#car').setAttribute('aria-label',L(['Featured activities','Aktiviti sorotan']));
@@ -1337,7 +1316,6 @@ const loop=now=>{raf=requestAnimationFrame(loop);
  if(prog>=1)go(si+1)};
 $('#dots').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick([...b.parentNode.children].indexOf(b))});
 $('#cprev').addEventListener('click',()=>pick(si-1));$('#cnext').addEventListener('click',()=>pick(si+1));
-$('#cpause').addEventListener('click',()=>{userPause=!userPause;drawCtl();if(!userPause){t0=performance.now()-prog*DUR}});
 const car=$('#car');
 /* hold only while keyboard focus is on a link inside a slide, so it never moves away under the reader */
 car.addEventListener('focusin',e=>{held=!!e.target.closest('.slide')});car.addEventListener('focusout',e=>{if(!(e.relatedTarget&&e.relatedTarget.closest&&e.relatedTarget.closest('#car .slide')))held=false});
@@ -1449,7 +1427,7 @@ const applyStatic=()=>{
  for(const e of $$('[data-msph]')){if(e.dataset.enph===undefined)e.dataset.enph=e.placeholder;e.placeholder=lang==='ms'?e.dataset.msph:e.dataset.enph}
  const er=$('#fmsg-e');if(er&&er.textContent)er.textContent=L(['Please write at least 10 characters so we can understand the issue.','Sila tulis sekurang-kurangnya 10 aksara supaya kami faham perkara yang dimaksudkan.']);
 };
-const setLang=l=>{lang=l;MAS.lang=l;try{localStorage.setItem('mas-lang',l)}catch(e){}
+const setLang=l=>{lang=l;MAS.lang=l;
  document.documentElement.lang=l;
  for(const b of $$('.lang button'))if(b.dataset.l)b.setAttribute('aria-pressed',b.dataset.l===l);
  $('.nbar').setAttribute('aria-label',L(['Main menu','Menu utama']));
@@ -1464,7 +1442,6 @@ const setLang=l=>{lang=l;MAS.lang=l;try{localStorage.setItem('mas-lang',l)}catch
  if(cur)document.title=(cur==='v-home'?'':L(TITLE[cur])+' · ')+'Masjid As-Siddiq';
  MAS.hooks.forEach(f=>f())};
 MAS.setLang=setLang;
-$('.nbar .lang').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.l!==lang)setLang(b.dataset.l)});
 setLang(lang);
 reveal(document);
 route();
@@ -1615,7 +1592,7 @@ const drawLogin=()=>{$('#login').innerHTML=`
  <p>${L(['For members of the Masjid As-Siddiq committee (AJK). Manage qariah, complaints, claims and the mosque\'s accounts in one place.','Untuk Ahli Jawatankuasa (AJK) Masjid As-Siddiq. Urus qariah, aduan, tuntutan dan akaun masjid di satu tempat.'])}</p>
  <ul class="lfeat">${NAV.map(n=>`<li>${ico(IC[n[2]])}<span>${L(n[3])}</span></li>`).join('')}</ul>
 </div>
-<div class="lform"><div class="lang alang llang" role="group" aria-label="Language / Bahasa"><button type="button" data-al="ms" aria-pressed="${MAS.lang==='ms'}">BM</button><button type="button" data-al="en" aria-pressed="${MAS.lang==='en'}">EN</button></div><form id="lf" novalidate>
+<div class="lform"><form id="lf" novalidate>
  <div><h2>${L(['Sign in','Log masuk'])}</h2><p class="note" style="margin-top:4px">${L(['Use the account issued by the mosque secretary.','Gunakan akaun yang diberikan oleh setiausaha masjid.'])}</p></div>
  <label for="lid">${L(['Email or AJK ID','E-mel atau ID AJK'])}<input id="lid" autocomplete="username" value="bendahari@masjid-assiddiq.example"></label>
  <label for="lpw">${L(['Password','Kata laluan'])}<span class="pw"><input id="lpw" type="password" autocomplete="current-password" value="demo-ajk-2026"><button type="button" id="pwt" aria-label="${L(['Show password','Tunjuk kata laluan'])}" aria-pressed="false">${ico(IC.eye)}</button></span></label>
@@ -1643,8 +1620,7 @@ const drawSide=()=>{const nC=C.filter(c=>c.st===0).length,nK=K.filter(k=>k.st===
 };
 const drawTop=()=>{const n=NAV.find(x=>x[0]===view);
  $('#atop').innerHTML=`<button class="amenu" id="amenu" type="button" aria-label="${L(['Open navigation','Buka navigasi'])}">${ico(IC.menu)}</button>
- <div class="crumb">${L(['Admin portal','Portal admin'])}<b>${L(n[3])}</b></div>
- <div class="lang alang" role="group" aria-label="Language / Bahasa"><button type="button" data-al="ms" aria-pressed="${MAS.lang==='ms'}">BM</button><button type="button" data-al="en" aria-pressed="${MAS.lang==='en'}">EN</button></div>`;
+ <div class="crumb">${L(['Admin portal','Portal admin'])}<b>${L(n[3])}</b></div>`;
  $('#amenu').addEventListener('click',()=>$('#shell').classList.add('open'));
 };
 
@@ -1805,7 +1781,6 @@ MAS.addComplaint=({type,cat,name,phone,msg})=>{const n=Math.max(...C.map(c=>+c.i
 const A=$('#adm');
 A.addEventListener('click',e=>{const t=e.target.closest('button,a,tr');if(!t)return;const d=t.dataset;
  if(t.id==='scrim'||e.target.id==='scrim'){$('#shell').classList.remove('open');return}
- if(d.al){MAS.setLang(d.al);return}
  if(d.go){location.hash=d.go;return}
  if(d.pg){st[d.pg].pg+=+d.d;({q:drawQ,c:drawC,k:drawK,f:drawF})[d.pg]();return}
  if(d.qst){st.q.st=d.qst;st.q.pg=0;render();return}
