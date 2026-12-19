@@ -43,7 +43,7 @@ The navigation bar carries four items, **Utama, Aktiviti, AJK Masjid, Aduan**, p
 | Route | Page |
 |---|---|
 | `#utama` | Home: hero with next-prayer countdown, prayer times, quick access (Derma & QR, Hubungi Kami, Arah & peta, e-Khairat), news, this week's activities, e-Khairat, donation QR, contact, map, feedback call-out, photo gallery with lightbox, social media, about |
-| `#aktiviti` | Activities: an animated featured-activities slideshow that moves to the next activity every 5 seconds with a 0.6 s transition (the Bootstrap carousel defaults) and loops. When someone picks a slide (arrows, dots, swipe or arrow keys) it jumps there, waits 8 seconds, then carries on looping. Keyboard focus on a link inside a slide holds it there, and the pause button stops it. The timings are `AUTO` and `HUMAN` in `site.js`. Below it, every activity as a card with category filters |
+| `#aktiviti` | Activities: an animated featured-activities slideshow that moves to the next activity every 5 seconds with a 0.6 s transition (the Bootstrap carousel defaults) and loops. When someone picks a slide (arrows, dots, swipe or arrow keys) it jumps there, waits 8 seconds, then carries on looping. Keyboard focus on a link inside a slide holds it there, and the pause button stops it. The timings are `AUTO` and `HUMAN` in `site.js`. Below it, every activity as a card with category filters. **Lihat butiran** on a card, a slide or a home-page row opens a details dialog with the original poster or photo, full details and the Facebook source date |
 | `#tadarus` | Tadarus Challenge: rules, schedule, how to join, registration link, and a 30-juz reading tracker saved on the device |
 | `#ajk` | AJK Masjid: the committee as an organisation tree (photo, name, post), with the mosque officers below it. On phones the tree becomes a vertical outline |
 | `#aduan` | Cadangan/Aduan: link to the official form (opens in a new tab) and an in-page form that feeds the admin complaints list |
@@ -60,7 +60,7 @@ The site is in Bahasa Melayu only. Text in `index.html` is written in Malay dire
 
 - **Gallery (`SITE.gallery`):** each entry is `{img:'gallery-01', alt:[en, ms]}`, where `img` names a file pair `assets/images/gallery-01-600.webp` and `-1200.webp`. Update the alt text to describe the real photo.
 - **Committee (`SITE.ajk`, `SITE.officers`, `SITE.session`):** each person has a name `n`, a post `r` (`[en, ms]`; the Malay is shown), `g` (`m` or `f`, which picks the stand-in portrait) and `photo`. Put an `https://` URL or a path such as `assets/images/ajk/ahmad.webp` in `photo` to show a real photo; a square, head-and-shoulders crop works best. `c` lists the posts under that person, and a `group` entry draws a boxed set of members.
-- **Activities (`ACT`, just below the announcements in the same script):** `hero: 1` puts an activity in the slideshow, with its `badge`, two-line heading `h`, `desc`, buttons and the `stat` card. `sky` picks the background scene (`night`, `dusk`, `dawn`, `gold`, `deep`); an `img` URL or `assets/images/...` path replaces it with a photo.
+- **Activities (`ACT`, just below the announcements in the same script):** ten real activities from the mosque's Facebook posts (2024), newest first, plus the sample Tadarus Challenge. Each has card fields (`day`, `time`, `loc`, `sub`), a 1200×900 `img`, an optional full `poster`, `desc`, `info` rows for the details dialog and `fb`, the date of the source post. Anything the post did not say is filled in and marked **(contoh)**. `hero: 1` puts an activity in the slideshow, with its `badge`, two-line heading `h`, `desc`, buttons and the `stat` card; `bg` sets the slide background when `img` is a poster. `sky` picks a drawn scene (`night`, `dusk`, `dawn`, `gold`, `deep`) when there is no `img`.
 
 ## Images
 
@@ -102,11 +102,29 @@ Ask the committee to confirm the photos may be used on the website, in particula
 | `band-night` | Photo band before Derma / contact / map | 2400×1350 | 2400 px wide |
 | `band-interior` | Photo band before About | 2400×1350 | 2400 px wide |
 | `gallery-01` … `gallery-08` | Gallery grid and lightbox (01 shows largest) | 1200×900 | 1200 px wide, 4:3 |
-| Activity photos (optional) | Activity cards and slideshow, via `ACT[].img` | 1200×900 | 1200 px wide |
+| `aktiviti-<name>-1200` | Activity cards and slideshow, via `ACT[].img`. Photos are cropped to 4:3; posters sit whole on a blurred copy of themselves | 1200×900 | 1200 px wide |
+| `aktiviti-<name>-poster` | The full poster in the details dialog, via `ACT[].poster` | up to 900×1200 | |
 | Committee portraits (optional) | AJK tree, via `photo`, saved as `assets/images/ajk/<name>.webp` | 600×600 | 600 px square |
 | `logo.webp`, `logo-nav.webp` | Footer and navbar logo (already from the real logo) | 341×200, 164×96 | |
 
 The optimiser does not handle activity photos or committee portraits: save those as WebP at the size shown.
+
+Activity images, from the mosque's Facebook (post date):
+
+| Activity | Image | Post |
+|---|---|---|
+| Daurah Khas Maulidurrasul 1446H | poster | 4 Sep 2024 |
+| Tazkirah Subuh Khas | poster | 3 Jul 2024 |
+| Pelupusan al-Quran & kitab agama | poster | 21 Jun 2024 |
+| Simulasi Haji Cilik | photo: tawaf around the Kaabah replica | 23 Jun 2024 |
+| Kursus Umrah Khas | poster | 3 May 2024 |
+| Solat Jumaat bersama PDRM | photo: Friday congregation | 3 May 2024 |
+| Kunjungan Tadika Genius Aulad | photo: children seated in rows, wide shot | 29 Apr 2024 |
+| Kuliah Ramadan: Zuhur & Asar | poster | 21 Mar 2024 |
+| Iftar Ramadan di masjid | photo: qariah at the iftar tent | 22 Mar 2024 |
+| Kaunter zakat fitrah | poster | 26 Mar 2024 |
+
+The Pelupusan, Kursus Umrah and Zakat posters show the phone numbers of the imam, the head siak, the amil and a travel agent, as the mosque posted them. Ask the committee whether those can stay on the website.
 
 ## Quality checks
 
@@ -169,7 +187,9 @@ Checked on 19 December 2026:
 
 Postcodes differ between sources: JAKIM lists 32610, map sites list 32600. The site uses JAKIM's.
 
-Still samples, because no public source was found: WhatsApp number, email, office hours, committee and officer names, activities and their schedule, news, e-Khairat rates, bank account and QR.
+Activities are real, taken from the mosque's Facebook posts in 2024; details the posts did not give are marked (contoh) on the page. They are past events, shown as examples of what the mosque runs.
+
+Still samples, because no public source was found: WhatsApp number, email, office hours, committee and officer names, a weekly schedule, news, e-Khairat rates, bank account and QR.
 
 ## Prototype limits
 

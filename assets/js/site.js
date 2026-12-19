@@ -189,44 +189,94 @@ const YR={Dec:2026,Jan:2027},MN={Dec:12,Jan:1};
 const drawAnn=()=>{$('#ann').innerHTML=A.map(([d,mo,t,h,p,hot])=>`<article><time datetime="${YR[mo]}-${String(MN[mo]).padStart(2,'0')}-${d}"><b>${+d}</b>${lang==='ms'?MO[mo]:mo}</time><div><span class="label${hot?' hot':''}">${L(t)}</span><h3>${L(h)}</h3><p>${L(p)}</p></div></article>`).join('')};
 
 /* ---------- activities ----------
-   k = kategori; sky = suasana latar (night, dusk, dawn, gold, deep);
-   img = gambar pilihan untuk kad dan latar slaid: 'assets/images/aktiviti-tadarus-1200.webp' atau URL https://;
-   alt = [penerangan gambar EN, BM];
-   hero = dipaparkan dalam slaid sorotan di halaman Aktiviti. */
+   Aktiviti sebenar daripada hantaran Facebook rasmi masjid (2024). Butiran yang tidak dinyatakan dalam hantaran ditanda "(contoh)".
+   Teks ditulis dalam BM sahaja (L() memulangkan rentetan biasa tanpa ubah).
+   k = kategori (kuliah, kelas, khas); day, time, loc, sub = maklumat kad;
+   img = gambar kad 1200×900 ('assets/images/aktiviti-*-1200.webp' atau URL https://); alt = penerangan gambar;
+   poster = poster asal, dipaparkan penuh dalam tetingkap butiran; fb = tarikh hantaran Facebook sumber;
+   desc = penerangan; info = [[label, nilai], ...] untuk tetingkap butiran;
+   sky = latar lukisan jika tiada img (night, dusk, dawn, gold, deep); link = buka halaman lain dan bukan tetingkap butiran;
+   hero = dipaparkan dalam slaid sorotan (perlu badge, h, desc, stat); bg = gambar latar slaid jika img ialah poster. */
 const ACT=[
- {k:'khas',t:['Tadarus Challenge','Tadarus Challenge'],day:['Throughout Ramadan','Sepanjang Ramadan'],time:['After Tarawih','Selepas Tarawih'],loc:['Main hall','Dewan solat utama'],sub:['Finish 30 juz together','Khatam 30 juzuk bersama'],link:'tadarus',sky:'night',hero:1,
-  badge:['Ramadan programme','Program Ramadan'],h:[['One Ramadan.','Satu Ramadan.'],['Thirty Juz.','Tiga Puluh Juzuk.']],
-  desc:['Finish the whole Quran through Ramadan, alone or in a group, with congregational tadarus every night after Tarawih.','Khatamkan al-Quran sepanjang Ramadan, sendiri atau berkumpulan, dengan tadarus berjemaah setiap malam selepas Tarawih.'],
-  cta:[['View details & register','Lihat butiran & daftar'],'#tadarus'],cta2:[['Track my reading','Jejak bacaan saya'],'#jejak'],
-  stat:{k:['Khatam target','Sasaran khatam'],v:'30',u:['juz','juzuk'],d:['About one juz a day, read together in the main hall.','Kira-kira satu juzuk sehari, dibaca bersama di dewan solat utama.'],f:['After Tarawih · Main hall','Selepas Tarawih · Dewan utama']}},
- {k:'kuliah',t:['Kuliah Maghrib: Tafsir','Kuliah Maghrib: Tafsir'],day:['Every Monday','Setiap Isnin'],time:['After Maghrib','Selepas Maghrib'],loc:['Main hall','Dewan solat utama'],sub:['Ustaz Ahmad (sample)','Ustaz Ahmad (contoh)'],sky:'dusk',hero:1,
-  badge:['Weekly kuliah','Kuliah mingguan'],h:[['Every Monday.','Setiap Isnin.'],['Tafsir After Maghrib.','Tafsir Selepas Maghrib.']],
-  desc:['A Quran tafsir class with Ustaz Ahmad (sample). Bring your own mushaf; open to men and women.','Kuliah tafsir al-Quran bersama Ustaz Ahmad (contoh). Bawa mushaf sendiri; terbuka kepada lelaki dan wanita.'],
-  stat:{k:['Every week','Setiap minggu'],v:'45',u:['min','minit'],d:['Starts right after Maghrib and ends before Isyak.','Bermula sebaik selepas Maghrib dan tamat sebelum Isyak.'],f:['Monday · Main hall','Isnin · Dewan solat utama']}},
- {k:'kelas',t:['Quran class for adults','Kelas al-Quran dewasa'],day:['Tue & Thu','Selasa & Khamis'],time:['8:45 pm','8:45 malam'],loc:['Classroom 1','Bilik kelas 1'],sub:['Tajwid and tahsin','Tajwid dan tahsin'],sky:'deep',hero:1,
-  badge:['Class','Kelas'],h:[['Tajwid & Tahsin.','Tajwid & Tahsin.'],['For Every Level.','Untuk Semua Peringkat.']],
-  desc:['Learn to read the Quran correctly in small groups. For beginners and for anyone who wants to improve their recitation.','Belajar membaca al-Quran dengan betul dalam kumpulan kecil. Sesuai untuk yang baru bermula atau ingin memperbaiki bacaan.'],
-  stat:{k:['Each week','Setiap minggu'],v:'2',u:['classes','kelas'],d:['Tuesday and Thursday, 8:45 pm in Classroom 1.','Selasa dan Khamis, 8:45 malam di Bilik kelas 1.'],f:['Tajwid · Tahsin · Talaqqi','Tajwid · Tahsin · Talaqqi']}},
- {k:'khas',t:['Community iftar & tahlil','Iftar & tahlil komuniti'],day:['Thursday','Khamis'],time:['After Asar','Selepas Asar'],loc:['Dewan','Dewan serbaguna'],sub:['Open to all','Terbuka kepada semua'],sky:'gold',hero:1,
-  badge:['Special programme','Program khas'],h:[['Break Fast Together.','Berbuka Bersama.'],['Bring the Qariah Closer.','Mengeratkan Qariah.']],
-  desc:['Iftar and tahlil every Thursday in the multipurpose hall. Open to all; food contributions are welcome.','Iftar dan tahlil setiap Khamis di dewan serbaguna. Terbuka kepada semua; sumbangan juadah dialu-alukan.'],
-  stat:{k:['Entry','Yuran'],v:['Free','Percuma'],d:['Food is provided. Hand in food or cash contributions at the office.','Juadah disediakan. Sumbangan makanan atau wang boleh diserahkan di pejabat.'],f:['Thursday · Multipurpose hall','Khamis · Dewan serbaguna']}},
- {k:'kuliah',t:['Kuliah Subuh: Hadith 40','Kuliah Subuh: Hadis 40'],day:['Every Sunday','Setiap Ahad'],time:['After Subuh','Selepas Subuh'],loc:['Main hall','Dewan solat utama'],sub:['Ustaz Hakim (sample)','Ustaz Hakim (contoh)'],sky:'dawn'},
- {k:'kelas',t:['Kids fardhu ain (KAFA)','Fardhu ain kanak-kanak (KAFA)'],day:['Saturday','Sabtu'],time:['9:00 am','9:00 pagi'],loc:['Annex','Bangunan anjung'],sub:['Ages 7–12','Umur 7–12 tahun'],sky:'gold'},
- {k:'khas',t:['Qiamullail berjemaah','Qiamullail berjemaah'],day:['Last Friday monthly','Jumaat terakhir setiap bulan'],time:['4:30 am','4:30 pagi'],loc:['Main hall','Dewan solat utama'],sub:['Sahur provided','Sahur disediakan'],sky:'deep',hero:1,
-  badge:['Once a month','Sebulan sekali'],h:[['Rise at Night.','Bangun Malam.'],['Pray Together.','Solat Berjemaah.']],
-  desc:['Congregational qiamullail on the last Friday of every month, followed by a short tazkirah and sahur together.','Qiamullail berjemaah pada Jumaat terakhir setiap bulan, diikuti tazkirah ringkas dan sahur bersama.'],
-  stat:{k:['Starts','Bermula'],v:'4:30',u:['am','pagi'],d:['Sahur is served after the night prayers.','Sahur disediakan selepas solat sunat malam.'],f:['Last Friday · Main hall','Jumaat terakhir · Dewan utama']}}];
+ {k:'kuliah',t:'Daurah Khas Maulidurrasul 1446H',day:'Sabtu, 28 Sep 2024',time:'8:30 pagi – 4:00 petang',loc:'Masjid As-Siddiq',sub:'Ustaz Dr. Abdullaah bin Jalil, Pensyarah Kanan USIM',
+  img:'assets/images/aktiviti-daurah-maulid-1200.webp',poster:'assets/images/aktiviti-daurah-maulid-poster.webp',alt:'Poster Daurah Khas Maulidurrasul 1446H bersama Ustaz Dr. Abdullaah bin Jalil',fb:'4 Sep 2024',
+  hero:1,bg:'assets/images/band-interior-1600.webp',badge:'Daurah sehari',h:['Mengenal Kelebihan','Rasulullah ﷺ.'],
+  desc:'Daurah sehari kitab Bidayatus Sul fi Tafdhil ar-Rasul bersama Ustaz Dr. Abdullaah bin Jalil, Pensyarah Kanan USIM dan Felo Nadwah Ahli Sunnah Wal Jamaah, Jabatan Mufti Negeri Perak.',
+  stat:{k:'Yuran pengajian',v:'Percuma',d:'Kitab dijual pada hari daurah, RM50. Pendaftaran ditutup 27 Sep 2024.',f:'Sabtu · 8:30 pagi – 4:00 petang'},
+  info:[['Kitab','Bidayatus Sul fi Tafdhil ar-Rasul (Permulaan Asas bagi Mengenal Kelebihan Rasulullah ﷺ)'],['Penyampai','Ustaz Dr. Abdullaah bin Jalil, Pensyarah Kanan USIM; Felo Nadwah Ahli Sunnah Wal Jamaah, Jabatan Mufti Negeri Perak'],['Yuran','Percuma. Kitab RM50, dijual pada hari daurah'],['Pendaftaran','Melalui WhatsApp atau imbas QR pada poster. Tutup 27 Sep 2024']]},
+ {k:'kuliah',t:'Tazkirah Subuh Khas',day:'Khamis, 4 Julai 2024',time:'Selepas Subuh',loc:'Dewan solat utama (contoh)',sub:'Al-Allamah Syeikh Muhammad Nuruddin Marbu al-Banjari al-Makki',
+  img:'assets/images/aktiviti-tazkirah-subuh-1200.webp',poster:'assets/images/aktiviti-tazkirah-subuh-poster.webp',alt:'Poster Tazkirah Subuh Khas bersama Syeikh Muhammad Nuruddin Marbu al-Banjari al-Makki',fb:'3 Julai 2024',
+  desc:'Tazkirah khas selepas solat Subuh bersama Al-Allamah Syeikh Muhammad Nuruddin Marbu al-Banjari al-Makki. Disiarkan secara langsung di saluran media sosial masjid.',
+  info:[['Penceramah','Al-Allamah Syeikh Muhammad Nuruddin Marbu al-Banjari al-Makki'],['Tajuk','Akan dimaklumkan (contoh)'],['Siaran langsung','Facebook Live, YouTube dan X: Masjid As-Siddiq Taman Iskandar Perdana']]},
+ {k:'khas',t:'Pelupusan al-Quran & kitab agama',day:'22 – 29 Jun 2024',time:'8:00 – 11:00 pagi',loc:'Pejabat masjid (contoh)',sub:'RM6 sekilogram, tiada had minimum',
+  img:'assets/images/aktiviti-pelupusan-quran-1200.webp',poster:'assets/images/aktiviti-pelupusan-quran-poster.webp',alt:'Poster Pelupusan al-Quran, kitab agama dan kertas yang mengandungi ayat suci',fb:'21 Jun 2024',
+  desc:'Masjid menerima al-Quran, kitab agama dan kertas yang mengandungi ayat suci untuk dilupuskan mengikut syariat Islam, dengan upah yang berpatutan.',
+  info:[['Diterima','Al-Quran yang rosak, uzur atau salah cetak; buku agama sekolah; bahan bacaan yang mengandungi ayat al-Quran; dokumen sulit; kertas yang tidak dipakai'],['Tidak diterima','Bingkai khat al-Quran'],['Caj','RM6.00 sekilogram, tiada had minimum'],['Waktu serahan','8:00 – 11:00 pagi'],['Hubungi','Imam Kamal (Eksekutif Masjid) atau En. Mokhtar (Ketua Siak); nombor pada poster']]},
+ {k:'khas',t:'Simulasi Haji Cilik',day:'Sabtu, 22 Jun 2024',time:'8:00 pagi – 1:00 tengah hari',loc:'Dewan solat utama',sub:'Tadika Islam Perak, daerah Seri Iskandar',
+  img:'assets/images/aktiviti-haji-cilik-1200.webp',alt:'Kanak-kanak berihram bertawaf mengelilingi replika Kaabah di dewan solat utama',fb:'23 Jun 2024',
+  hero:1,badge:'Program kanak-kanak',h:['Haji Kecil.','Pengalaman Besar.'],
+  desc:'Murid tadika memakai ihram, melalui kaunter imigresen olok-olok dan bertawaf mengelilingi replika Kaabah di dewan solat utama.',
+  stat:{k:'Peserta (contoh)',v:'80',u:'murid',d:'Murid tadika sekitar Seri Iskandar bersama guru dan ibu bapa.',f:'Sabtu · 8 pagi – 1 tengah hari'},
+  info:[['Anjuran bersama','Tadika Islam Perak, Andalusia Travel & Tours dan Masjid As-Siddiq'],['Peserta','Murid Tadika Islam Perak, daerah Seri Iskandar'],['Pengisian','Pakai ihram, kaunter imigresen, tawaf mengelilingi replika Kaabah'],['Yuran (contoh)','Percuma']]},
+ {k:'kelas',t:'Kursus Umrah Khas',day:'Sabtu, 11 Mei 2024',time:'9:00 pagi – 12:00 tengah hari',loc:'Dewan solat utama',sub:'Ustaz Nurul Kamal bin Zulkanain, Imam Utama',
+  img:'assets/images/aktiviti-kursus-umrah-1200.webp',poster:'assets/images/aktiviti-kursus-umrah-poster.webp',alt:'Poster Kursus Umrah Khas bersama Ustaz Nurul Kamal bin Zulkanain',fb:'3 Mei 2024',
+  hero:1,bg:'assets/images/band-roof-1600.webp',badge:'Kursus',h:['Bersedia ke','Tanah Suci.'],
+  desc:'Kursus umrah untuk bakal jemaah bersama Imam Utama masjid, Ustaz Nurul Kamal bin Zulkanain. Anjuran Andalusia Travel & Tours.',
+  stat:{k:'Yuran (contoh)',v:'Percuma',d:'Terbuka kepada bakal jemaah umrah dan sesiapa yang ingin belajar.',f:'Sabtu · Dewan solat utama'},
+  info:[['Penceramah','Ustaz Nurul Kamal bin Zulkanain, Imam Utama Masjid As-Siddiq'],['Anjuran','Andalusia Travel & Tours'],['Sesi sebelum ini','Ahad, 14 April 2024, 9 pagi – 12 tengah hari, anjuran Dhia Travel'],['Pertanyaan','Wakil jualan Seri Iskandar; nombor pada poster'],['Yuran (contoh)','Percuma']]},
+ {k:'khas',t:'Solat Jumaat bersama PDRM',day:'Jumaat, 3 Mei 2024',time:'Solat Jumaat',loc:'Dewan solat utama',sub:'Ketua Polis Daerah Perak Tengah',
+  img:'assets/images/aktiviti-jumaat-pdrm-1200.webp',alt:'Jemaah Jumaat di dewan solat utama bersama pegawai PDRM',fb:'3 Mei 2024',
+  desc:'Ketua Polis Daerah Perak Tengah bersama pegawai kanan dan anggota PDRM daerah Perak Tengah hadir berjemaah dan berucap kepada jemaah, mengeratkan hubungan polis dengan masyarakat.',
+  info:[['Tetamu','Ketua Polis Daerah Perak Tengah, pegawai kanan dan anggota PDRM'],['Pengisian','Solat Jumaat berjemaah dan ucapan kepada jemaah'],['Tajuk ucapan (contoh)','Keselamatan komuniti dan pencegahan jenayah']]},
+ {k:'kelas',t:'Kunjungan Tadika Genius Aulad',day:'Isnin, 29 April 2024',time:'Pagi (contoh)',loc:'Dewan solat utama',sub:'Lawatan pembelajaran murid tadika',
+  img:'assets/images/aktiviti-tadika-1200.webp',alt:'Murid tadika berbaju kuning duduk bersaf di dewan solat utama',fb:'29 April 2024',
+  desc:'Murid Tadika Genius Aulad Seri Iskandar berkunjung untuk mengenali masjid dan berlatih bersedekah ke tabung. Masjid terbuka kepada lawatan tadika dan sekolah.',
+  info:[['Peserta','Murid Tadika Genius Aulad Seri Iskandar bersama guru'],['Pengisian (contoh)','Adab di dalam masjid, cara berwuduk, solat dan bersedekah'],['Tempah lawatan (contoh)','Hubungi pejabat masjid sekurang-kurangnya dua minggu lebih awal']]},
+ {k:'kuliah',t:'Kuliah Ramadan: Zuhur & Asar',day:'Sepanjang Ramadan 1445H',time:'Selepas Zuhur dan Asar',loc:'Dewan solat utama',sub:'Kitab Kelebihan Makkah dan 40 Hadis Puasa Ramadan',
+  img:'assets/images/aktiviti-kuliah-ramadan-1200.webp',poster:'assets/images/aktiviti-kuliah-ramadan-poster.webp',alt:'Poster Moh Dengar Kuliah Ramadhan, kuliah Zuhur dan Asar sepanjang Ramadan',fb:'21 Mac 2024',
+  desc:'Kuliah selepas solat Zuhur dan Asar setiap hari sepanjang Ramadan, membaca dua kitab bersama asatizah jemputan.',
+  info:[['Kitab','Kelebihan Makkah & Keistimewaan Mendudukinya (Abu Sa‘id al-Hasan ibn Yasar al-Basri) dan 40 Hadith Mengenai Puasa Ramadan (Dr. Lukmanul Hakim al-Azhari)'],['Penceramah (contoh)','Tiga asatizah jemputan; nama akan dimaklumkan'],['Siaran langsung','Facebook Live, YouTube dan X'],['Sumbangan','Tabung Pengurusan Masjid As-Siddiq']]},
+ {k:'khas',t:'Iftar Ramadan di masjid',day:'Setiap hari sepanjang Ramadan',time:'Menjelang Maghrib',loc:'Khemah perkarangan masjid',sub:'Terbuka kepada semua',
+  img:'assets/images/aktiviti-iftar-1200.webp',alt:'Jemaah beratur mengambil juadah berbuka di bawah khemah perkarangan masjid',fb:'17 – 26 Mac 2024',
+  hero:1,badge:'Ramadan 1445H',h:['Berbuka Bersama.','Mengeratkan Qariah.'],
+  desc:'Juadah berbuka disediakan setiap hari sepanjang Ramadan di khemah perkarangan masjid, disusuli solat Maghrib berjemaah. Ditaja penyumbang dan infaq qariah.',
+  stat:{k:'Juadah',v:'Percuma',d:'Disediakan katering dengan sumbangan orang ramai. Jemaah paling ramai Isnin hingga Khamis.',f:'Ramadan · Khemah perkarangan'},
+  info:[['Juadah','Disediakan katering, ditaja penyumbang dan infaq qariah'],['Jemaah','Paling ramai Isnin hingga Khamis; berkurang Jumaat hingga Ahad'],['Infaq','Tabung Pengurusan Masjid As-Siddiq atau QR derma masjid'],['Tarikh','Ramadan 1445H (Mac – April 2024)']]},
+ {k:'khas',t:'Kaunter zakat fitrah',day:'Ramadan 1445H',time:'Selepas Tarawih (contoh)',loc:'Masjid As-Siddiq, Billion dan Moreh 2.0',sub:'Kadar fitrah RM8, RM16 atau RM24',
+  img:'assets/images/aktiviti-zakat-1200.webp',poster:'assets/images/aktiviti-zakat-poster.webp',alt:'Poster Kaunter Zakat dengan senarai amil bertauliah dan kadar fitrah',fb:'26 Mac 2024',
+  desc:'Bayar zakat fitrah kepada amil bertauliah di kaunter masjid atau di dua kaunter berhampiran.',
+  info:[['Kadar fitrah','RM8, RM16 atau RM24'],['Kaunter','Masjid As-Siddiq, Billion dan Moreh 2.0'],['Amil bertauliah','Imam Kamal, Imam Syafiq dan En. Abdullah Harun (Pak Lah); nombor pada poster'],['Waktu kaunter (contoh)','Selepas Tarawih, 9:30 – 11:00 malam']]},
+ {k:'khas',t:'Tadarus Challenge (contoh)',day:'Sepanjang Ramadan',time:'Selepas Tarawih',loc:'Dewan solat utama',sub:'Khatam 30 juzuk bersama',link:'tadarus',sky:'night',
+  hero:1,badge:'Program Ramadan (contoh)',h:['Satu Ramadan.','Tiga Puluh Juzuk.'],
+  desc:'Khatamkan al-Quran sepanjang Ramadan, sendiri atau berkumpulan, dengan tadarus berjemaah setiap malam selepas Tarawih.',
+  cta:['Lihat butiran & daftar','#tadarus'],cta2:['Jejak bacaan saya','#jejak'],
+  stat:{k:'Sasaran khatam',v:'30',u:'juzuk',d:'Kira-kira satu juzuk sehari, dibaca bersama di dewan solat utama.',f:'Selepas Tarawih · Dewan utama'}}];
 const TAB=[['all',['All','Semua']],['kuliah',['Kuliah','Kuliah']],['kelas',['Classes','Kelas']],['khas',['Special programmes','Program khas']]];
 const CATN={kuliah:['Kuliah','Kuliah'],kelas:['Class','Kelas'],khas:['Special','Khas']};
 let tab='all';
 const icCal=ln('<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>'),icClk=ln('<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>'),icPin=ln('<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>');
-const row=a=>{const tagn=a.link?'a':'div',href=a.link?` href="#${a.link}"`:'';
- return `<li><${tagn} class="act"${href}><h3>${L(a.t)}</h3><p class="when"><b>${L(a.day)}</b>${L(a.time)}</p><p class="sub">${L(a.sub)} · ${L(a.loc)}</p></${tagn}></li>`};
+const row=a=>{const href=a.link?`#${a.link}`:'#aktiviti',d=a.link?'':` data-act="${ACT.indexOf(a)}"`;
+ return `<li><a class="act" href="${href}"${d}><h3>${L(a.t)}</h3><p class="when"><b>${L(a.day)}</b>${L(a.time)}</p><p class="sub">${L(a.sub)} · ${L(a.loc)}</p></a></li>`};
 /* card picture: a.img (photo, 1200×900 webp recommended) with a.alt [EN, BM]; otherwise the drawn sky scene */
 const cardArt=a=>{const u=safeImg(a.img);return u?`<img src="${esc(u)}" alt="${esc(L(a.alt||a.t))}" loading="lazy" decoding="async" width="600" height="450">`:scene(a.sky,'scene')};
 const acard=(a,i)=>{const tagn=a.link?'a':'article',href=a.link?` href="#${a.link}"`:'';
- return `<li class="rv" style="--i:${i%4}"><${tagn} class="acard glass"${href}><div class="art">${cardArt(a)}<span class="badge tag"><i></i>${L(CATN[a.k])}</span></div><div class="bd"><h3>${L(a.t)}</h3><p class="mt"><span>${icCal}${L(a.day)}</span><span>${icClk}${L(a.time)}</span><span>${icPin}${L(a.loc)}</span></p><p class="note">${L(a.sub)}</p>${a.link?`<span class="go">${L(['View details','Lihat butiran'])} ${arrow}</span>`:''}</div></${tagn}></li>`};
+ return `<li class="rv" style="--i:${i%4}"><${tagn} class="acard glass"${href}><div class="art">${cardArt(a)}<span class="badge tag"><i></i>${L(CATN[a.k])}</span></div><div class="bd"><h3>${L(a.t)}</h3><p class="mt"><span>${icCal}${L(a.day)}</span><span>${icClk}${L(a.time)}</span><span>${icPin}${L(a.loc)}</span></p><p class="note">${L(a.sub)}</p>${a.link?`<span class="go">${L(['View details','Lihat butiran'])} ${arrow}</span>`:`<button type="button" class="go" data-act="${ACT.indexOf(a)}" aria-label="Lihat butiran: ${esc(L(a.t))}">Lihat butiran ${arrow}</button>`}</div></${tagn}></li>`};
+/* Tetingkap butiran aktiviti: poster asal (atau foto), maklumat penuh dan sumber Facebook. */
+const ad=$('#actdlg');let adFrom=null;
+const openAct=(i,from)=>{const a=ACT[i];if(!a)return;adFrom=from||null;
+ const pic=safeImg(a.poster)||safeImg(a.img);
+ const info=(a.info||[]).map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
+ $('#actbody').innerHTML=`${pic?`<figure class="adpic${a.poster?' poster':''}"><img src="${esc(pic)}" alt="${esc(L(a.alt||a.t))}" decoding="async"></figure>`:''}
+  <div class="adtx"><p class="kat">${L(CATN[a.k])}</p><h2 id="ad-h">${esc(L(a.t))}</h2>
+  <p class="mt"><span>${icCal}${esc(L(a.day))}</span><span>${icClk}${esc(L(a.time))}</span><span>${icPin}${esc(L(a.loc))}</span></p>
+  ${a.desc?`<p class="ds">${esc(L(a.desc))}</p>`:''}${info?`<dl>${info}</dl>`:''}
+  <div class="adbtn"><a class="btn ol" href="${wa('Assalamualaikum, saya ingin bertanya tentang: '+L(a.t))}" ${EXT}>Tanya di WhatsApp</a>${a.fb?`<a class="btn gl" href="${esc(SITE.social[0][4])}" ${EXT}>Hantaran asal di Facebook</a>`:''}</div>
+  ${a.fb?`<p class="src">Sumber: hantaran Facebook Masjid As-Siddiq, ${esc(a.fb)}. Butiran bertanda (contoh) belum disahkan.</p>`:''}</div>`;
+ ad.showModal();$('#adx').focus()};
+$('#adx').addEventListener('click',()=>ad.close());
+ad.addEventListener('click',e=>{if(e.target===ad)ad.close()});
+ad.addEventListener('close',()=>{if(adFrom&&adFrom.isConnected)adFrom.focus()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;e.preventDefault();openAct(+b.dataset.act,b)});
 /* Pages other than Home are built the first time they are opened (see route), which keeps the first load light. */
 const built=new Set();
 const drawAct=()=>{
@@ -250,13 +300,13 @@ const HS=ACT.filter(a=>a.hero),AUTO=5000,HUMAN=8000;let DUR=AUTO;
 let si=0,t0=performance.now(),held=false,userPause=calm.matches,raf=0,prog=0,swapT=0;
 const icPause=ln('<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>'),icPlay=ln('<path d="M7 5v14l12-7z"/>');
 const drawSlides=()=>{if(!built.has('v-aktiviti'))return;
- $('#slidebgs').innerHTML=HS.map((a,i)=>`<div class="slidebg${i===si?' on':''}">${safeImg(a.img)?`<img class="scene" src="${esc(safeImg(a.img))}" alt="" decoding="async">`:scene(a.sky,'scene')}</div>`).join('');
+ $('#slidebgs').innerHTML=HS.map((a,i)=>`<div class="slidebg${i===si?' on':''}">${safeImg(a.bg||a.img)?`<img class="scene" src="${esc(safeImg(a.bg||a.img))}" alt="" decoding="async">`:scene(a.sky,'scene')}</div>`).join('');
  $('#slides').innerHTML=HS.map((a,i)=>{const s=a.stat;return `<div class="slide${i===si?' on':''}" role="group" aria-roledescription="${L(['slide','slaid'])}" aria-label="${i+1} / ${HS.length}: ${esc(L(a.t))}"${i===si?'':' inert'}>
   <div>
    <span class="badge" data-a style="--d:0"><i></i>${L(a.badge)}</span>
    <h2 class="hhead" data-a style="--d:1"><span>${L(a.h[0])}</span><span class="acc">${L(a.h[1])}</span></h2>
    <p class="hdesc" data-a style="--d:2">${L(a.desc)}</p>
-   <div class="hcta" data-a style="--d:3">${a.cta?`<a class="btn pill amb" href="${a.cta[1]}">${L(a.cta[0])}${ln('<path d="M5 12h14M13 6l6 6-6 6"/>')}</a>`:`<a class="btn pill amb" href="#jadual">${L(['See the schedule','Lihat jadual'])}${ln('<path d="M12 5v14M6 13l6 6 6-6"/>')}</a>`}${a.cta2?`<a class="btn pill gho" href="${a.cta2[1]}">${L(a.cta2[0])}</a>`:`<a class="btn pill gho" href="${wa(L(['Assalamualaikum, I would like to ask about: ','Assalamualaikum, saya ingin bertanya tentang: '])+L(a.t))}" ${EXT}>${L(['Ask on WhatsApp','Tanya di WhatsApp'])}</a>`}</div>
+   <div class="hcta" data-a style="--d:3">${a.cta?`<a class="btn pill amb" href="${a.cta[1]}">${L(a.cta[0])}${ln('<path d="M5 12h14M13 6l6 6-6 6"/>')}</a>`:`<button type="button" class="btn pill amb" data-act="${ACT.indexOf(a)}">Lihat butiran${ln('<path d="M5 12h14M13 6l6 6-6 6"/>')}</button>`}${a.cta2?`<a class="btn pill gho" href="${a.cta2[1]}">${L(a.cta2[0])}</a>`:`<a class="btn pill gho" href="${wa(L(['Assalamualaikum, I would like to ask about: ','Assalamualaikum, saya ingin bertanya tentang: '])+L(a.t))}" ${EXT}>${L(['Ask on WhatsApp','Tanya di WhatsApp'])}</a>`}</div>
   </div>
   <div class="gcard" data-a style="--d:2"><p class="gk">${L(s.k)}</p><p class="gbig">${L(s.v)}${s.u?`<small>${L(s.u)}</small>`:''}</p><p class="gdesc">${L(s.d)}</p><p class="gfoot">${L(s.f)}</p></div>
  </div>`}).join('');
@@ -281,7 +331,7 @@ const pick=n=>{go(n);t0=performance.now();prog=0;DUR=HUMAN};
 const live=()=>cur==='v-aktiviti'&&document.visibilityState==='visible';
 const loop=now=>{raf=requestAnimationFrame(loop);
  if(!live())return;
- if(userPause||held){t0=now-prog*DUR;return}
+ if(userPause||held||ad.open){t0=now-prog*DUR;return}
  prog=Math.min(1,(now-t0)/DUR);const d=$$('#dots button')[si];if(d)d.style.setProperty('--p',prog);
  if(prog>=1)go(si+1)};
 $('#dots').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick([...b.parentNode.children].indexOf(b))});
