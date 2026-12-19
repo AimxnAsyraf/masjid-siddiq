@@ -307,9 +307,9 @@ a.act:hover h3{text-decoration:underline;text-underline-offset:3px}
 /* ---------- AKTIVITI: hero carousel ---------- */
 .ahero{min-height:min(100svh,880px);padding:112px 0 40px;display:flex;flex-direction:column}
 .ahero>.wrap{flex:1;display:flex;flex-direction:column;width:100%}
-.ahero .hbg .slidebg{position:absolute;inset:0;opacity:0;transition:opacity .6s var(--ease)}
+.ahero .hbg .slidebg{position:absolute;inset:0;opacity:0;transition:opacity 1.1s ease-in-out}
 .ahero .hbg .slidebg.on{opacity:1}
-.ahero .hbg .slidebg .scene{position:absolute;left:-4%;top:-4%;width:108%;height:108%;display:block;transform:scale(1.08);transition:transform 2.6s var(--ease)}
+.ahero .hbg .slidebg .scene{position:absolute;left:-4%;top:-4%;width:108%;height:108%;display:block;transform:scale(1.08);transition:transform 4s var(--ease)}
 .ahero .hbg .slidebg.on .scene{transform:scale(1)}
 .ahero .crumbrow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .car{position:relative;margin-top:clamp(24px,4vh,44px);flex:1;display:grid}
@@ -317,10 +317,10 @@ a.act:hover h3{text-decoration:underline;text-underline-offset:3px}
 .slide{grid-area:1/1;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.9fr);gap:40px;align-items:center;visibility:hidden}
 .slide.on{visibility:visible}
 .slide .gcard{max-width:400px;width:100%;justify-self:end}
-.slide [data-a]{opacity:0;transform:translateY(22px);filter:blur(5px);transition:opacity .45s var(--ease),transform .45s var(--ease),filter .45s var(--ease)}
+.slide [data-a]{opacity:0;transform:translateY(22px);filter:blur(5px);transition:opacity .8s var(--ease),transform .8s var(--ease),filter .8s var(--ease)}
 .slide .gcard[data-a]{transform:translateX(40px) scale(.96)}
-.slide.on [data-a]{opacity:1;transform:none;filter:none;transition-delay:calc(var(--d,0) * 50ms + 80ms)}
-.slide.out [data-a]{opacity:0;transform:translateY(-14px);filter:blur(4px);transition-duration:.25s;transition-delay:0s;visibility:visible}
+.slide.on [data-a]{opacity:1;transform:none;filter:none;transition-delay:calc(var(--d,0) * 70ms + 250ms)}
+.slide.out [data-a]{opacity:0;transform:translateY(-14px);filter:blur(4px);transition-duration:.45s;transition-delay:0s;visibility:visible}
 .slide.out{visibility:visible}
 .cbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px 16px;margin-top:40px}
 .dots{display:flex;align-items:center;gap:4px}
@@ -1336,7 +1336,7 @@ const go=n=>{const N=HS.length;n=(n%N+N)%N;if(n===si)return;
  const sl=$$('#slides .slide'),bg=$$('#slidebgs .slidebg'),old=sl[si];
  old.classList.remove('on');old.classList.add('out');old.inert=true;clearTimeout(swapT);
  for(const x of sl)if(x!==old)x.classList.remove('out');
- swapT=setTimeout(()=>old.classList.remove('out'),300);
+ swapT=setTimeout(()=>old.classList.remove('out'),500);
  bg[si].classList.remove('on');si=n;bg[si].classList.add('on');
  const nw=sl[si];nw.inert=false;void nw.offsetWidth;nw.classList.add('on');
  $$('#dots button').forEach((b,i)=>{b.setAttribute('aria-current',i===si);b.style.setProperty('--p',0)});
