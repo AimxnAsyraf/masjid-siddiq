@@ -1,1 +1,4 @@
 node_modules/
+# Original photos stay on your computer; only the optimised WebP files are published.
+assets/images/raw/*
+!assets/images/raw/README.txt
