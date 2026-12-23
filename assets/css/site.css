@@ -399,8 +399,6 @@ body:has(.view:not([hidden]) > .has-3d) .mast.at-top .nbar {
 .sec.tight { padding-top: clamp(40px, 5vw, 64px); }
 .sec.dark { isolation: isolate; overflow: hidden; background: var(--night); color: #fff; }
 .sec.dark .glowy { position: absolute; inset: 0; background: radial-gradient(50% 60% at 100% 0%, rgba(201, 162, 74, .16), transparent 65%), radial-gradient(50% 60% at 0% 100%, rgba(31, 110, 82, .4), transparent 65%); }
-.rosette { position: absolute; right: max(-40px, calc(50% - 660px)); top: -70px; width: 440px; height: 440px; stroke: var(--gold-2); stroke-width: 1.2; opacity: .42; }
-@media (max-width: 900px) { .rosette { width: 300px; height: 300px; right: -150px; top: -130px; opacity: .3; } }
 .secs { display: grid; gap: clamp(64px, 8vw, 96px); }
 .shd { display: flex; align-items: end; justify-content: space-between; gap: 8px 24px; flex-wrap: wrap; margin-bottom: 28px; }
 .shd p { color: var(--mute); max-width: 62ch; margin-top: 8px; }
@@ -904,18 +902,13 @@ button.go:hover { text-decoration: underline; text-underline-offset: 4px; }
 .mo .rv.in { opacity: 1; transform: none; }
 
 /* Scroll-driven: tied to the scroll position by the browser itself, no script. Browsers without
-   animation-timeline show the finished state: full photo, text and rosette. */
+   animation-timeline show the finished state: full photo and text. */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     /* photo bands open from a pointed arch, like the mosque's entrance, to full width */
     .pband { background: transparent; view-timeline: --band block; }
     .pb-media, .pband::before { animation: arch-open linear both; animation-timeline: --band; animation-range: cover 18% cover 46%; }
     .pb-line p { animation: line-in linear both; animation-timeline: --band; animation-range: cover 36% cover 47%; }
-    /* the gold rosette in the donation section draws itself */
-    .draws { view-timeline: --draws block; }
-    .rosette path { stroke-dasharray: 1; animation: draw-line linear both; animation-timeline: --draws; animation-range: entry 15% cover 45%; }
-    .rosette path:nth-child(2) { animation-range: entry 30% cover 50%; }
-    .rosette path:nth-child(3) { animation-range: entry 45% cover 55%; }
   }
 }
 @keyframes arch-open {
@@ -929,7 +922,6 @@ button.go:hover { text-decoration: underline; text-underline-offset: 4px; }
   }
 }
 @keyframes line-in { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
-@keyframes draw-line { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 
 /* Performance: the browser skips layout and painting of home sections that
    are far below the screen until the visitor scrolls near them. The

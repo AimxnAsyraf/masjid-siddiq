@@ -16,7 +16,7 @@
 
 1. **Arrival.** A gold eight-point-star screen (the site's own pattern, in 3D) forms over the photo, then turns open from the text side. Part of it stays on the right, curving towards the viewer. The full opening plays once per browser session; later visits get a short version. Text, countdown and buttons are readable and usable throughout.
 2. **Scroll.** The remaining stars turn edge-on and part as the hero scrolls away. Scrolling is never locked or slowed. With a mouse, stars near the pointer tilt slightly.
-3. **Further down.** Photo bands open from a pointed arch, like the mosque's entrance, to full width. A gold rosette draws itself behind the donation section. Home activities become picture cards.
+3. **Further down.** Photo bands open from a pointed arch, like the mosque's entrance, to full width. (A gold line rosette behind the donation section was tried and removed: it looked tangled.) Home activities become picture cards.
 4. **Fixes.** Today's prayer times fit on the first desktop screen. On phones the countdown sits higher. Activities whose date has passed say so. One of the two near-identical tent bands (`band-night`) goes.
 
 ## Rules

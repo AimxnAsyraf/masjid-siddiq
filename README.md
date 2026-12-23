@@ -40,7 +40,7 @@ Design:
 - **Glass cards** on the next-prayer widget, prayer times, quick links, activity cards, donation card and scrolled navbar. Browsers without `backdrop-filter` get solid cards instead.
 - **Star screen:** a gold 3D screen of eight-point stars opens onto the hero photo. See [3D star screen](#3d-star-screen).
 - **Parallax:** a photo hero and two full-width photo bands use slow parallax. It is weaker on phones and off with `prefers-reduced-motion`.
-- **Reveal:** sections fade in as they scroll into view. The photo bands open from a pointed arch, and a gold rosette draws itself in the donation section. Both use CSS scroll-driven animations; browsers without them show the finished picture.
+- **Reveal:** sections fade in as they scroll into view. The photo bands open from a pointed arch, using CSS scroll-driven animations; browsers without them show the full photo.
 
 The navigation bar carries four items, **Utama, Aktiviti, AJK Masjid, Aduan**, plus AJK sign-in.
 
