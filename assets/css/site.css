@@ -280,7 +280,7 @@ body.is-admin > .skip { display: none; }
 .hero-shade {
   position: absolute; inset: 0; z-index: 1; pointer-events: none;
   background:
-    linear-gradient(180deg, rgba(8, 42, 32, .55) 0%, rgba(8, 42, 32, .06) 30%, rgba(8, 42, 32, .4) 68%, var(--night) 100%),
+    linear-gradient(180deg, rgba(8, 42, 32, .74) 0%, rgba(8, 42, 32, .56) 13%, rgba(8, 42, 32, .08) 32%, rgba(8, 42, 32, .4) 68%, var(--night) 100%),
     linear-gradient(90deg, rgba(8, 42, 32, .84) 0%, rgba(8, 42, 32, .5) 42%, rgba(8, 42, 32, .1) 72%);
 }
 .hero.home .pat { z-index: 1; opacity: .06; }
@@ -421,10 +421,10 @@ body.is-admin > .skip { display: none; }
 /* Activities: picture cards on the home page (a sideways row on phones) */
 .hcards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
 .hcard {
-  display: flex; flex-direction: column; height: 100%; overflow: hidden; border-radius: var(--rg); background: var(--card); color: var(--ink); text-decoration: none;
+  position: relative; display: flex; flex-direction: column; height: 100%; overflow: hidden; border-radius: var(--rg); background: var(--card); color: var(--ink); text-decoration: none;
   box-shadow: 0 0 0 1px var(--line), 0 18px 40px -32px rgba(8, 42, 32, .4); transition: transform .3s var(--ease), box-shadow .3s var(--ease);
 }
-.hcard:hover { transform: translateY(-4px); box-shadow: 0 0 0 1px var(--gold), 0 26px 44px -28px rgba(8, 42, 32, .55); }
+.hcard:hover { box-shadow: 0 0 0 1px var(--gold), 0 26px 44px -28px rgba(8, 42, 32, .55); }
 .hcard .art { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--night); }
 .hcard .art img, .hcard .art svg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .7s var(--ease); }
 .hcard:hover .art img { transform: scale(1.05); }
@@ -754,17 +754,24 @@ footer a:hover { color: #fff; text-decoration: underline; text-decoration-color:
 @media (max-width: 520px) { .cbar { margin-top: 28px; } .carr button { width: 44px; height: 44px; } .count { display: none; } }
 
 /* Activity filter + glass cards (on the dark schedule section) */
-.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 24px; }
+.tabs { position: relative; display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 24px; }
 .tabs button { min-height: 44px; padding: 0 18px; border-radius: 99px; border: 0; box-shadow: inset 0 0 0 1px var(--line); background: var(--card); color: var(--ink); font-weight: 600; cursor: pointer; transition: background-color .2s var(--ease), color .2s var(--ease); }
 .tabs button:hover { background: var(--soft); }
 .tabs button[aria-pressed=true] { background: var(--emerald); box-shadow: none; color: #fff; }
 .dark .tabs button { background: rgba(255, 255, 255, .06); color: #fff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .25); }
 .dark .tabs button:hover { background: rgba(255, 255, 255, .14); }
 .dark .tabs button[aria-pressed=true] { background: var(--gold); color: var(--night); box-shadow: none; }
+/* keep the page still when a filter makes the list shorter; Chrome otherwise follows the section background */
+#jadual { overflow-anchor: none; }
+/* one gold background that glides between the filters (placed by site.js) */
+.pill-bg { position: absolute; left: 0; top: 0; border-radius: 99px; background: var(--gold); opacity: 0; }
+.tabs.gliding .pill-bg { opacity: 1; transition: transform .45s var(--ease), width .45s var(--ease); }
+.tabs.gliding button { position: relative; transition-duration: .3s; }
+.dark .tabs.gliding button[aria-pressed=true] { background: transparent; }
 .dark .note { color: var(--on-dark-2); }
-.acards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 18px; }
+.acards { position: relative; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 18px; }
 .acard { display: flex; flex-direction: column; height: 100%; overflow: hidden; text-decoration: none; transition: transform .3s var(--ease), border-color .3s var(--ease), background-color .3s var(--ease); }
-a.acard:hover { transform: translateY(-4px); border-color: rgba(226, 199, 127, .55); background: var(--glass-bg-strong); }
+a.acard:hover { border-color: rgba(226, 199, 127, .55); background: var(--glass-bg-strong); }
 .acard .art { position: relative; height: 150px; background: var(--night); overflow: hidden; border-radius: var(--rg) var(--rg) 0 0; }
 .acard .art svg.scene, .acard .art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .7s var(--ease); }
 .acard:hover .art svg.scene, .acard:hover .art img { transform: scale(1.06); }
@@ -889,6 +896,33 @@ button.go:hover { text-decoration: underline; text-underline-offset: 4px; }
 .mo .rv { opacity: 0; transform: translateY(28px); transition: opacity .9s var(--ease), transform .9s var(--ease); transition-delay: calc(var(--i, 0) * 70ms); }
 .mo .rv.in { opacity: 1; transform: none; }
 
+/* Cards and gallery */
+/* activity cards are dealt onto the page: up, a slight turn, then flat, while the picture settles */
+.mo .rv.deal { --turn: -3deg; transform: translateY(64px) rotate(var(--turn)) scale(.96); transition-delay: calc(var(--i, 0) * 110ms); }
+.mo .rv.deal:nth-child(even) { --turn: 3deg; }
+.mo .rv.deal.in { transform: none; }
+.mo .deal .art img { scale: 1.2; transition: transform .7s var(--ease), scale 1.5s calc(var(--i, 0) * 110ms) var(--ease); }
+.mo .deal.in .art img { scale: 1; }
+/* the sideways row on phones: no upward move, or the row itself could be scrolled up and down */
+@media (max-width: 640px) { .mo .hcards .rv.deal { transform: scale(.93); } .mo .hcards .rv.deal.in { transform: none; } }
+/* tilt and gold light under the mouse (values from effects.js) */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .hcard, .acard { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
+  .hcard:hover, .acard:hover { transform: perspective(900px) translateY(-5px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
+  .hcard::after, .acard::after {
+    content: ""; position: absolute; inset: 0; z-index: 2; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s var(--ease);
+    background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(226, 199, 127, .26), transparent 70%);
+  }
+  .hcard:hover::after, .acard:hover::after { opacity: 1; }
+}
+/* gallery photos open like an arched doorway. The open shape reaches past the edges so the focus ring is not cut off */
+.mo .gal .rv { opacity: 1; transform: none; }
+.mo .gal .rv .gi {
+  opacity: 0; clip-path: polygon(32.0% 100.0%, 32.0% 62.0%, 32.4% 54.8%, 33.5% 48.8%, 35.2% 43.9%, 37.4% 39.7%, 39.8% 36.2%, 42.5% 33.0%, 45.1% 30.1%, 47.7% 27.1%, 50.0% 24.0%, 52.3% 27.1%, 54.9% 30.1%, 57.5% 33.0%, 60.2% 36.2%, 62.6% 39.7%, 64.8% 43.9%, 66.5% 48.8%, 67.6% 54.8%, 68.0% 62.0%, 68.0% 100.0%);
+  transition: clip-path 1.25s calc(var(--i, 0) * 110ms) var(--ease), opacity .45s calc(var(--i, 0) * 110ms) var(--ease);
+}
+.mo .gal .rv.in .gi { opacity: 1; clip-path: polygon(-5.0% 105.0%, -5.0% -5.0%, 1.1% -5.0%, 7.2% -5.0%, 13.3% -5.0%, 19.4% -5.0%, 25.6% -5.0%, 31.7% -5.0%, 37.8% -5.0%, 43.9% -5.0%, 50.0% -5.0%, 56.1% -5.0%, 62.2% -5.0%, 68.3% -5.0%, 74.4% -5.0%, 80.6% -5.0%, 86.7% -5.0%, 92.8% -5.0%, 98.9% -5.0%, 105.0% -5.0%, 105.0% 105.0%); }
+
 /* Scroll-driven: tied to the scroll position by the browser itself, no script. Browsers without
    animation-timeline show the finished state: full photo and text. */
 @media (prefers-reduced-motion: no-preference) {
@@ -897,6 +931,9 @@ button.go:hover { text-decoration: underline; text-underline-offset: 4px; }
     .pband { background: transparent; view-timeline: --band block; }
     .pb-media, .pband::before { animation: arch-open linear both; animation-timeline: --band; animation-range: cover 18% cover 46%; }
     .pb-line p { animation: line-in linear both; animation-timeline: --band; animation-range: cover 36% cover 47%; }
+    /* gallery photos drift gently inside their frames; each is a little taller than its frame to allow it */
+    .gi { view-timeline: --photo block; }
+    .gi img { top: -6%; height: 112%; animation: drift linear both; animation-timeline: --photo; animation-range: cover; }
   }
 }
 @keyframes arch-open {
@@ -909,6 +946,7 @@ button.go:hover { text-decoration: underline; text-underline-offset: 4px; }
     to { clip-path: polygon(0.0% 100.0%, 0.0% 0.0%, 5.6% 0.0%, 11.1% 0.0%, 16.7% 0.0%, 22.2% 0.0%, 27.8% 0.0%, 33.3% 0.0%, 38.9% 0.0%, 44.4% 0.0%, 50.0% 0.0%, 55.6% 0.0%, 61.1% 0.0%, 66.7% 0.0%, 72.2% 0.0%, 77.8% 0.0%, 83.3% 0.0%, 88.9% 0.0%, 94.4% 0.0%, 100.0% 0.0%, 100.0% 100.0%); }
   }
 }
+@keyframes drift { from { translate: 0 -4.5%; } to { translate: 0 4.5%; } }
 @keyframes line-in { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
 
 /* Performance: the browser skips layout and painting of home sections that

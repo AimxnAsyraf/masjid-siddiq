@@ -258,11 +258,11 @@ const icCal=ln('<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v
 /* home page picture card. a.iso (last day, YYYY-MM-DD) adds the tag "Akan datang" or "Telah berlangsung" */
 const when=a=>!a.iso?'':new Date(a.iso+'T23:59:59')<new Date()?'past':'next';
 const hcard=(a,i)=>{const w=when(a),href=a.link?`#${a.link}`:'#aktiviti',d=a.link?'':` data-act="${ACT.indexOf(a)}"`;
- return `<li class="rv" style="--i:${i}"><a class="hcard" href="${href}"${d}><div class="art">${cardArt(a)}${w?`<span class="wtag ${w}">${w==='past'?'Telah berlangsung':'Akan datang'}</span>`:''}</div><div class="bd"><p class="when"><b>${L(a.day)}</b>${L(a.time)}</p><h3>${L(a.t)}</h3><p class="sub">${L(a.sub)}</p></div></a></li>`};
+ return `<li class="rv deal" style="--i:${i}"><a class="hcard" href="${href}"${d}><div class="art">${cardArt(a)}${w?`<span class="wtag ${w}">${w==='past'?'Telah berlangsung':'Akan datang'}</span>`:''}</div><div class="bd"><p class="when"><b>${L(a.day)}</b>${L(a.time)}</p><h3>${L(a.t)}</h3><p class="sub">${L(a.sub)}</p></div></a></li>`};
 /* card picture: a.img (photo, 1200×900 webp recommended) with a.alt [EN, BM]; otherwise the drawn sky scene */
 const cardArt=a=>{const u=safeImg(a.img);return u?`<img src="${esc(u)}" alt="${esc(L(a.alt||a.t))}" loading="lazy" decoding="async" width="600" height="450">`:scene(a.sky,'scene')};
 const acard=(a,i)=>{const tagn=a.link?'a':'article',href=a.link?` href="#${a.link}"`:'';
- return `<li class="rv" style="--i:${i%4}"><${tagn} class="acard glass"${href}><div class="art">${cardArt(a)}<span class="badge tag"><i></i>${L(CATN[a.k])}</span></div><div class="bd"><h3>${L(a.t)}</h3><p class="mt"><span>${icCal}${L(a.day)}</span><span>${icClk}${L(a.time)}</span><span>${icPin}${L(a.loc)}</span></p><p class="note">${L(a.sub)}</p>${a.link?`<span class="go">${L(['View details','Lihat butiran'])} ${arrow}</span>`:`<button type="button" class="go" data-act="${ACT.indexOf(a)}" aria-label="Lihat butiran: ${esc(L(a.t))}">Lihat butiran ${arrow}</button>`}</div></${tagn}></li>`};
+ return `<li class="rv deal" data-k="${a.k}" style="--i:${i%3}"><${tagn} class="acard glass"${href}><div class="art">${cardArt(a)}<span class="badge tag"><i></i>${L(CATN[a.k])}</span></div><div class="bd"><h3>${L(a.t)}</h3><p class="mt"><span>${icCal}${L(a.day)}</span><span>${icClk}${L(a.time)}</span><span>${icPin}${L(a.loc)}</span></p><p class="note">${L(a.sub)}</p>${a.link?`<span class="go">${L(['View details','Lihat butiran'])} ${arrow}</span>`:`<button type="button" class="go" data-act="${ACT.indexOf(a)}" aria-label="Lihat butiran: ${esc(L(a.t))}">Lihat butiran ${arrow}</button>`}</div></${tagn}></li>`};
 /* Tetingkap butiran aktiviti: poster asal (atau foto), maklumat penuh dan sumber Facebook. */
 const ad=$('#actdlg');let adFrom=null;
 const openAct=(i,from)=>{const a=ACT[i];if(!a)return;adFrom=from||null;
@@ -286,10 +286,28 @@ const drawAct=()=>{
  $('#act-eb').textContent=mini.every(a=>when(a)==='past')?'Telah dianjurkan':'Program terkini';
  reveal($('#actmini'));
  if(!built.has('v-aktiviti'))return;
- $('#tabs').innerHTML=TAB.map(([k,l])=>`<button type="button" data-k="${k}" aria-pressed="${k===tab}">${L(l)}</button>`).join('');
- $('#acts').innerHTML=ACT.filter(a=>tab==='all'||a.k===tab).map(acard).join('');
- reveal($('#acts'))};
-$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tab=b.dataset.k;drawAct();$(`#tabs [data-k="${tab}"]`).focus()});
+ $('#tabs').innerHTML='<i class="pill-bg" aria-hidden="true"></i>'+TAB.map(([k,l])=>`<button type="button" data-k="${k}" aria-pressed="${k===tab}">${L(l)}</button>`).join('');
+ $('#acts').innerHTML=ACT.map(acard).join('');
+ reveal($('#acts'));
+ /* also fires once at the start, and again when the font loads or the window changes */
+ if('ResizeObserver' in window){const ro=new ResizeObserver(movePill);for(const b of $$('#tabs button'))ro.observe(b)}};
+/* the gold background glides to the chosen filter; without it the chosen button is simply gold */
+const movePill=()=>{const b=$('#tabs [aria-pressed=true]'),p=$('.pill-bg');if(!b||!b.offsetWidth)return;
+ p.style.cssText=`width:${b.offsetWidth}px;height:${b.offsetHeight}px;transform:translate(${b.offsetLeft}px,${b.offsetTop}px)`;
+ if(!$('#tabs').classList.contains('gliding')){void p.offsetWidth;$('#tabs').classList.add('gliding')}};
+/* Filter: cards that stay slide to their new place, the others fade in. Positions are measured against the
+   list, not the screen, because the page can get shorter and scroll while this happens. */
+const EASE='cubic-bezier(.22,1,.36,1)';
+const showTab=()=>{const list=$('#acts'),li=[...list.children],at=e=>{const o=list.getBoundingClientRect(),r=e.getBoundingClientRect();return[r.left-o.left,r.top-o.top]};
+ const from=new Map(li.filter(e=>!e.hidden&&e.classList.contains('in')).map(e=>[e,at(e)]));
+ for(const b of $$('#tabs button'))b.setAttribute('aria-pressed',b.dataset.k===tab);
+ movePill();
+ for(const e of li){e.getAnimations().forEach(a=>a.cancel());e.hidden=tab!=='all'&&e.dataset.k!==tab;if(!e.hidden)e.classList.add('in')}
+ if(calm.matches||!list.animate)return;
+ li.filter(e=>!e.hidden).forEach((e,i)=>{const f=from.get(e);
+  if(f){const x=f[0]-e.offsetLeft,y=f[1]-e.offsetTop;if(Math.abs(x)+Math.abs(y)>1)e.animate([{transform:`translate(${x}px,${y}px)`},{transform:'none'}],{duration:560,easing:EASE})}
+  else e.animate([{opacity:0,transform:'scale(.92)'},{opacity:1,transform:'none'}],{duration:460,delay:Math.min(i,6)*40,easing:EASE,fill:'backwards'})})};
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.k===tab)return;tab=b.dataset.k;showTab()});
 
 /* ---------- scroll reveal ---------- */
 /* Elements with class "rv" fade and slide up as they enter the screen. The hiding CSS only applies under
@@ -411,7 +429,7 @@ const drawSoc=()=>{$('#sgrid').innerHTML=SITE.social.map(([k,n,,d,u])=>`<li><a h
    Keyboard: Enter/Space opens, ←/→ move, Esc closes and returns focus to the photo you opened. */
 const gsrc=(g,w)=>`assets/images/${String(g.img).replace(/[^\w-]/g,'')}-${w}.webp`;
 const drawGal=()=>{
- $('#gal').innerHTML=SITE.gallery.map((g,i)=>`<li class="rv" style="--i:${i%4}"><button type="button" class="gi" data-i="${i}"><img src="${gsrc(g,600)}" srcset="${gsrc(g,600)} 600w, ${gsrc(g,1200)} 1200w" sizes="${i?'(max-width: 900px) 50vw, 290px':'(max-width: 900px) 100vw, 600px'}" width="1200" height="900" loading="lazy" decoding="async" alt="${esc(L(g.alt))}"><span class="cap" aria-hidden="true">${esc(L(g.alt))}</span><span class="sr">${L([' (open larger view)',' (buka paparan besar)'])}</span></button></li>`).join('');
+ $('#gal').innerHTML=SITE.gallery.map((g,i)=>`<li class="rv" style="--i:${i%5}"><button type="button" class="gi" data-i="${i}"><img src="${gsrc(g,600)}" srcset="${gsrc(g,600)} 600w, ${gsrc(g,1200)} 1200w" sizes="${i?'(max-width: 900px) 50vw, 290px':'(max-width: 900px) 100vw, 600px'}" width="1200" height="900" loading="lazy" decoding="async" alt="${esc(L(g.alt))}"><span class="cap" aria-hidden="true">${esc(L(g.alt))}</span><span class="sr">${L([' (open larger view)',' (buka paparan besar)'])}</span></button></li>`).join('');
  reveal($('#gal'));
  if(lb.open)lbShow(gi)};
 const lb=$('#lb');let gi=0,lbFrom=null,lbx=null;

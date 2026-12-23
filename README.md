@@ -18,7 +18,7 @@ The server is a small, dependency-free script that serves the site as Cloudflare
 | `assets/css/site.css` | Public design: colour tokens, glass cards, hero, parallax bands, gallery, lightbox |
 | `assets/css/admin.css` | Admin portal styles (loaded without blocking the public page) |
 | `assets/js/site.js` | Content (`SITE`, `ACT`) and the public pages: prayer times, routing, slideshow, gallery |
-| `assets/js/effects.js` | Parallax and the navbar that turns to glass on scroll |
+| `assets/js/effects.js` | Parallax, the navbar that turns to glass on scroll, and the activity card tilt |
 | `assets/js/admin.js` | Admin portal; `site.js` loads it once the page is idle, or at once for `#admin…` routes |
 | `assets/images/` | Optimised WebP images (see [Images](#images)) |
 | `assets/images/raw/` | Original photos you supply (not committed) |
