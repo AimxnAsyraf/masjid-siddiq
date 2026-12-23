@@ -18,17 +18,15 @@ The server is a small, dependency-free script that serves the site as Cloudflare
 | `assets/css/site.css` | Public design: colour tokens, glass cards, hero, parallax bands, gallery, lightbox |
 | `assets/css/admin.css` | Admin portal styles (loaded without blocking the public page) |
 | `assets/js/site.js` | Content (`SITE`, `ACT`) and the public pages: prayer times, routing, slideshow, gallery |
-| `assets/js/effects.js` | Parallax, the navbar that turns to glass on scroll, and the check that decides whether to load the 3D screen |
-| `assets/js/hero3d.js` | Gold 3D star screen over the home hero photo |
-| `assets/js/vendor/three-hero.js` | The parts of three.js that `hero3d.js` uses (generated, see [3D star screen](#3d-star-screen)) |
+| `assets/js/effects.js` | Parallax and the navbar that turns to glass on scroll |
 | `assets/js/admin.js` | Admin portal; `site.js` loads it once the page is idle, or at once for `#admin…` routes |
 | `assets/images/` | Optimised WebP images (see [Images](#images)) |
 | `assets/images/raw/` | Original photos you supply (not committed) |
 | `docs/` | Design notes and plans |
-| `tools/` | Developer scripts: image optimiser, three.js trimmer, local server. Never deployed or installed by Cloudflare |
+| `tools/` | Developer scripts: image optimiser, local server. Never deployed or installed by Cloudflare |
 | `_headers` | Cloudflare Pages security and cache headers |
 
-`package.json` lists [three.js](https://threejs.org/) 0.188.0. The page never loads that package directly; it uses the trimmed copy in `assets/js/vendor/`.
+`package.json` lists [three.js](https://threejs.org/) 0.187.0 for possible 3D work. The page does not use it.
 
 ## Public portal
 
@@ -38,7 +36,6 @@ Design:
 - **Fonts** (Google Fonts, `display=swap`): Plus Jakarta Sans for text, Playfair Display for large headings, Amiri for Arabic only.
 - **Pattern:** a hand-drawn eight-point-star geometric SVG on dark sections, at low opacity.
 - **Glass cards** on the next-prayer widget, prayer times, quick links, activity cards, donation card and scrolled navbar. Browsers without `backdrop-filter` get solid cards instead.
-- **Star screen:** a gold 3D screen of eight-point stars opens onto the hero photo. See [3D star screen](#3d-star-screen).
 - **Parallax:** a photo hero and two full-width photo bands use slow parallax. It is weaker on phones and off with `prefers-reduced-motion`.
 - **Reveal:** sections fade in as they scroll into view. The photo bands open from a pointed arch, using CSS scroll-driven animations; browsers without them show the full photo.
 
@@ -54,24 +51,7 @@ The navigation bar carries four items, **Utama, Aktiviti, AJK Masjid, Aduan**, p
 
 Derma & QR, Hubungi Kami and Arah & peta are not in the menu. They sit on the home page (`#derma`, `#hubungi`, `#peta`), in the home quick-access row and in the footer. Other home sections can be linked directly too: `#berita`, `#khairat`, `#galeri`, `#sosial`, `#tentang`; and `#jadual` opens the activity list.
 
-Motion respects `prefers-reduced-motion`: with it on, there is no 3D screen or parallax, the slideshow does not autoplay and the page shows everything without entrance animations.
-
-### 3D star screen
-
-`effects.js` loads `hero3d.js` once the page has finished loading and the hero is on screen. The full opening plays once per browser session; after that a short version plays. As the visitor scrolls, the stars turn edge-on and part. It draws only while something changes.
-
-Visitors get the plain photo instead when they prefer reduced motion, have data saver on, are on a 2G connection, have a device with 2 GB of memory or less, or have no WebGL. A device that cannot draw it smoothly drops to less detail, then to the plain photo.
-
-How much of the screen stays after opening is set by `REST` at the top of `hero3d.js`. If you make more of it stay, check that the hero text is still easy to read.
-
-To change the three.js version, or to use another part of it (add the name to `USED` in `tools/build-three.mjs`):
-
-```sh
-npm install three@<version> --save-exact
-cd tools
-npm install           # first time only
-npm run three         # rewrites assets/js/vendor/three-hero.js
-```
+Motion respects `prefers-reduced-motion`: with it on, there is no parallax, the slideshow does not autoplay and the page shows everything without entrance animations.
 
 ### Updating content
 

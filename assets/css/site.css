@@ -289,18 +289,6 @@ body.is-admin > .skip { display: none; }
   position: absolute; z-index: 1; right: 2vw; bottom: 14%; margin: 0; pointer-events: none; user-select: none;
   font-size: clamp(120px, 22vw, 340px); line-height: 1; color: rgba(226, 199, 127, .07);
 }
-/* Gold 3D star screen (hero3d.js). The flat pattern and the watermark are the fallback without it. */
-.hero-screen { position: absolute; inset: 0; z-index: 1; pointer-events: none; transition: opacity .45s var(--ease); }
-.hero-screen.fade { opacity: 0; }
-.hero-screen canvas { display: block; width: 100%; height: 100%; }
-.hero.home .pat, .hero-watermark { transition: opacity .8s var(--ease); }
-.hero.home.has-3d .pat, .has-3d .hero-watermark { opacity: 0; }
-/* gold behind the navbar and the prayer card: both need a darker backing to stay readable */
-.has-3d .gcard { background: linear-gradient(160deg, rgba(8, 42, 32, .86), rgba(8, 42, 32, .74)); }
-body:has(.view:not([hidden]) > .has-3d) .mast.at-top .nbar {
-  background: rgba(8, 42, 32, .8); border-color: var(--glass-border);
-  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
-}
 .hgrid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, .8fr); gap: 40px; align-items: end; width: 100%; }
 .hgrid .gcard { max-width: 400px; width: 100%; justify-self: end; }
 .bism { font-size: clamp(22px, 2.6vw, 32px); line-height: 1.6; color: var(--gold-2); margin-bottom: 10px; text-align: left; }
