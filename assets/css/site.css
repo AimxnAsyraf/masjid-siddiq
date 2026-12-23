@@ -12,8 +12,8 @@
      4. Glass surface                       12. Inner pages (Tadarus, Aduan)
      5. Navigation                          13. Activities page
      6. Hero (home + shared)                14. Committee (AJK) page
-     7. Prayer band & quick links           15. Motion (reveal, reduced motion)
-     8. Sections, news, activities, e-Khairat, parallax bands
+     7. Prayer band & quick links           15. Motion (reveal, scroll-driven)
+     8. Sections, news, activities, e-Khairat, photo bands
    The admin portal styles follow at the end of the file.
    ===================================================================== */
 
@@ -272,21 +272,34 @@ body.is-admin > .skip { display: none; }
 .gfoot { margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, .16); font-weight: 600; font-size: 13px; letter-spacing: .04em; color: var(--on-dark-2); }
 
 /* Home hero: full-screen photo, parallax handled by effects.js */
-.hero.home { min-height: 100vh; min-height: 100svh; display: flex; align-items: flex-end; padding: 128px 0 132px; }
+/* 126px less than the screen, so today's prayer times below fit on the first screen */
+.hero.home { min-height: calc(100vh - 126px); min-height: calc(100svh - 126px); display: flex; align-items: flex-end; padding: 104px 0 112px; }
 .hero-media { position: absolute; inset: 0; z-index: 0; overflow: hidden; background: var(--night); }
 .hero-media picture { position: absolute; inset: 0; display: block; }   /* gives the parallax script a real box to measure */
 .hero-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; will-change: transform; }
 .hero-shade {
   position: absolute; inset: 0; z-index: 1; pointer-events: none;
   background:
-    linear-gradient(180deg, rgba(8, 42, 32, .55) 0%, rgba(8, 42, 32, .1) 30%, rgba(8, 42, 32, .5) 68%, var(--night) 100%),
-    linear-gradient(90deg, rgba(8, 42, 32, .82) 0%, rgba(8, 42, 32, .45) 50%, rgba(8, 42, 32, .1) 100%);
+    linear-gradient(180deg, rgba(8, 42, 32, .55) 0%, rgba(8, 42, 32, .06) 30%, rgba(8, 42, 32, .4) 68%, var(--night) 100%),
+    linear-gradient(90deg, rgba(8, 42, 32, .84) 0%, rgba(8, 42, 32, .5) 42%, rgba(8, 42, 32, .1) 72%);
 }
 .hero.home .pat { z-index: 1; opacity: .06; }
 .hero.home .glow-spot { position: absolute; z-index: 1; width: 60vmax; height: 60vmax; right: -18vmax; top: -22vmax; border-radius: 50%; background: radial-gradient(circle, rgba(201, 162, 74, .22), transparent 62%); pointer-events: none; }
 .hero-watermark {
   position: absolute; z-index: 1; right: 2vw; bottom: 14%; margin: 0; pointer-events: none; user-select: none;
   font-size: clamp(120px, 22vw, 340px); line-height: 1; color: rgba(226, 199, 127, .07);
+}
+/* Gold 3D star screen (hero3d.js). The flat pattern and the watermark are the fallback without it. */
+.hero-screen { position: absolute; inset: 0; z-index: 1; pointer-events: none; transition: opacity .45s var(--ease); }
+.hero-screen.fade { opacity: 0; }
+.hero-screen canvas { display: block; width: 100%; height: 100%; }
+.hero.home .pat, .hero-watermark { transition: opacity .8s var(--ease); }
+.hero.home.has-3d .pat, .has-3d .hero-watermark { opacity: 0; }
+/* gold behind the navbar and the prayer card: both need a darker backing to stay readable */
+.has-3d .gcard { background: linear-gradient(160deg, rgba(8, 42, 32, .86), rgba(8, 42, 32, .74)); }
+body:has(.view:not([hidden]) > .has-3d) .mast.at-top .nbar {
+  background: rgba(8, 42, 32, .8); border-color: var(--glass-border);
+  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
 }
 .hgrid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, .8fr); gap: 40px; align-items: end; width: 100%; }
 .hgrid .gcard { max-width: 400px; width: 100%; justify-self: end; }
@@ -306,13 +319,36 @@ body.is-admin > .skip { display: none; }
 .npbar { height: 4px; margin-top: 16px; border-radius: 4px; background: rgba(255, 255, 255, .14); overflow: hidden; }
 .npbar i { display: block; height: 100%; border-radius: 4px; background: linear-gradient(90deg, var(--gold), var(--gold-2)); transform-origin: left; transform: scaleX(0); transition: transform .8s linear; }
 .npnote { margin-top: 8px; font-size: 13px; color: var(--on-dark-2); }
+/* laptops with a short screen: a more compact hero */
+@media (min-width: 901px) and (max-height: 830px) {
+  .hero.home { padding: 88px 0 106px; }
+  .hero.home .mega { font-size: clamp(48px, 10vh, 80px); }
+  .hero.home .bism { font-size: 22px; margin-bottom: 4px; }
+  .hero.home .hhead { font-size: 28px; margin-top: 14px; }
+  .hero.home .hhead span { display: inline; }
+  .hero.home .hhead .acc { margin-left: .3em; }
+  .hero.home .hdesc { margin-top: 10px; font-size: 16px; }
+  .hero.home .hcta { margin-top: 18px; }
+  .hero.home .gcard { padding: 20px 24px; }
+}
+/* phones and tablets: name, then the countdown, then the introduction */
 @media (max-width: 900px) {
-  .hero.home { padding-bottom: 120px; }
-  .hgrid { grid-template-columns: 1fr; align-items: start; gap: 28px; }
-  .hgrid .gcard { justify-self: start; max-width: 520px; }
+  /* text fills the width here, over the pale tent, so the photo is darker from the tagline down */
+  .hero-shade { background: linear-gradient(180deg, rgba(8, 42, 32, .62) 0%, rgba(8, 42, 32, .74) 12%, rgba(8, 42, 32, .74) 32%, rgba(8, 42, 32, .78) 75%, var(--night) 100%); }
+  .hero.home { min-height: 0; padding: 100px 0 112px; }
+  .hgrid { grid-template-columns: 1fr; align-items: start; gap: 0; }
+  .hgrid > div:first-child { display: contents; }
+  .hgrid .gcard { order: 1; justify-self: start; max-width: 520px; margin-top: 22px; }
+  .hgrid .hhead, .hgrid .hdesc, .hgrid .hcta { order: 2; }
+  .hgrid .hhead { margin-top: 24px; }
 }
 @media (max-width: 480px) {
   .gcard { padding: 22px 20px; }
+  .hero.home .gcard { padding: 18px 18px 16px; }
+  .hero.home .bism { font-size: 20px; margin-bottom: 2px; }
+  .hero.home .tagline { margin-top: 8px; letter-spacing: .16em; }
+  .hero.home .gbig { font-size: 36px; margin: 8px 0 6px; }
+  .hero.home .gfoot { margin-top: 12px; padding-top: 10px; }
   .cd > span:not(.sep) { min-width: 0; flex: 1; }
   .cd b { font-size: 22px; }
 }
@@ -363,6 +399,8 @@ body.is-admin > .skip { display: none; }
 .sec.tight { padding-top: clamp(40px, 5vw, 64px); }
 .sec.dark { isolation: isolate; overflow: hidden; background: var(--night); color: #fff; }
 .sec.dark .glowy { position: absolute; inset: 0; background: radial-gradient(50% 60% at 100% 0%, rgba(201, 162, 74, .16), transparent 65%), radial-gradient(50% 60% at 0% 100%, rgba(31, 110, 82, .4), transparent 65%); }
+.rosette { position: absolute; right: max(-40px, calc(50% - 660px)); top: -70px; width: 440px; height: 440px; stroke: var(--gold-2); stroke-width: 1.2; opacity: .42; }
+@media (max-width: 900px) { .rosette { width: 300px; height: 300px; right: -150px; top: -130px; opacity: .3; } }
 .secs { display: grid; gap: clamp(64px, 8vw, 96px); }
 .shd { display: flex; align-items: end; justify-content: space-between; gap: 8px 24px; flex-wrap: wrap; margin-bottom: 28px; }
 .shd p { color: var(--mute); max-width: 62ch; margin-top: 8px; }
@@ -384,26 +422,40 @@ body.is-admin > .skip { display: none; }
 .ann article { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line); }
 .ann article:first-child { padding-top: 0; }
 .ann article:last-child { border-bottom: 0; padding-bottom: 0; }
+@media (min-width: 961px) {
+  .ann { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px; }
+  .ann article:nth-child(2) { padding-top: 0; }
+  .ann article:nth-last-child(2):nth-child(odd) { border-bottom: 0; padding-bottom: 0; }
+}
 .ann time { display: grid; place-items: center; align-content: center; height: 64px; border-radius: 14px; background: var(--emerald); color: var(--gold-2); font-weight: 700; font-size: 12px; line-height: 1.1; text-transform: uppercase; letter-spacing: .08em; }
 .ann time b { display: block; font-family: var(--fd); font-size: 26px; color: #fff; letter-spacing: 0; }
 .ann h3 { margin: 2px 0 4px; font-size: 17px; }
 .ann p { color: var(--mute); font-size: 15.5px; }
 
-/* Activities: short list on the home page */
-.agrid { display: grid; margin: 0; padding: 0; list-style: none; }
-.act { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 24px; padding: 14px 0; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; }
-.agrid li:last-child .act { border-bottom: 0; }
-.agrid li:first-child .act { padding-top: 0; }
-.act h3 { font-size: 17px; }
-.act .sub { color: var(--mute); font-size: 15px; }
-.act .when { grid-row: span 2; text-align: right; font-size: 15px; color: var(--mute); line-height: 1.5; }
-.act .when b { display: block; color: var(--emerald); font-weight: 700; }
-a.act:hover h3 { text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 3px; }
-@media (max-width: 520px) {
-  .act { grid-template-columns: 1fr; }
-  .act .when { grid-row: auto; text-align: left; }
-  .act .when b { display: inline; }
-  .act .when b::after { content: " · "; color: var(--mute); font-weight: 400; }
+/* Activities: picture cards on the home page (a sideways row on phones) */
+.hcards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.hcard {
+  display: flex; flex-direction: column; height: 100%; overflow: hidden; border-radius: var(--rg); background: var(--card); color: var(--ink); text-decoration: none;
+  box-shadow: 0 0 0 1px var(--line), 0 18px 40px -32px rgba(8, 42, 32, .4); transition: transform .3s var(--ease), box-shadow .3s var(--ease);
+}
+.hcard:hover { transform: translateY(-4px); box-shadow: 0 0 0 1px var(--gold), 0 26px 44px -28px rgba(8, 42, 32, .55); }
+.hcard .art { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--night); }
+.hcard .art img, .hcard .art svg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .7s var(--ease); }
+.hcard:hover .art img { transform: scale(1.05); }
+.wtag { position: absolute; left: 12px; bottom: 12px; padding: 5px 11px; border-radius: 99px; font-size: 13px; font-weight: 600; line-height: 1.3; background: rgba(8, 42, 32, .88); color: #fff; }
+.wtag.next { background: var(--gold); color: var(--night); }
+.hcard .bd { display: grid; gap: 6px; align-content: start; padding: 16px 18px 20px; }
+.hcard h3 { font-size: 17px; }
+.hcard .when, .hcard .sub { font-size: 14.5px; line-height: 1.5; color: var(--mute); }
+.hcard .when b { display: block; color: var(--emerald); }
+@media (max-width: 1100px) { .hcards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) {
+  .hcards {
+    display: flex; gap: 14px; margin-inline: calc(-1 * max(4vw, 16px)); padding: 4px max(4vw, 16px) 16px;
+    overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: max(4vw, 16px); scrollbar-width: none;
+  }
+  .hcards::-webkit-scrollbar { display: none; }
+  .hcards li { flex: 0 0 min(78%, 300px); scroll-snap-align: start; }
 }
 
 /* e-Khairat */
@@ -850,6 +902,34 @@ button.go:hover { text-decoration: underline; text-underline-offset: 4px; }
    is never hidden if JavaScript is off or the visitor prefers less motion. */
 .mo .rv { opacity: 0; transform: translateY(28px); transition: opacity .9s var(--ease), transform .9s var(--ease); transition-delay: calc(var(--i, 0) * 70ms); }
 .mo .rv.in { opacity: 1; transform: none; }
+
+/* Scroll-driven: tied to the scroll position by the browser itself, no script. Browsers without
+   animation-timeline show the finished state: full photo, text and rosette. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    /* photo bands open from a pointed arch, like the mosque's entrance, to full width */
+    .pband { background: transparent; view-timeline: --band block; }
+    .pb-media, .pband::before { animation: arch-open linear both; animation-timeline: --band; animation-range: cover 18% cover 46%; }
+    .pb-line p { animation: line-in linear both; animation-timeline: --band; animation-range: cover 36% cover 47%; }
+    /* the gold rosette in the donation section draws itself */
+    .draws { view-timeline: --draws block; }
+    .rosette path { stroke-dasharray: 1; animation: draw-line linear both; animation-timeline: --draws; animation-range: entry 15% cover 45%; }
+    .rosette path:nth-child(2) { animation-range: entry 30% cover 50%; }
+    .rosette path:nth-child(3) { animation-range: entry 45% cover 55%; }
+  }
+}
+@keyframes arch-open {
+  from { clip-path: polygon(33.0% 100.0%, 33.0% 52.0%, 33.4% 43.1%, 34.4% 35.7%, 36.0% 29.6%, 38.1% 24.4%, 40.4% 20.0%, 42.9% 16.1%, 45.4% 12.5%, 47.8% 8.9%, 50.0% 5.0%, 52.2% 8.9%, 54.6% 12.5%, 57.1% 16.1%, 59.6% 20.0%, 61.9% 24.4%, 64.0% 29.6%, 65.6% 35.7%, 66.6% 43.1%, 67.0% 52.0%, 67.0% 100.0%); }
+  to { clip-path: polygon(0.0% 100.0%, 0.0% 0.0%, 5.6% 0.0%, 11.1% 0.0%, 16.7% 0.0%, 22.2% 0.0%, 27.8% 0.0%, 33.3% 0.0%, 38.9% 0.0%, 44.4% 0.0%, 50.0% 0.0%, 55.6% 0.0%, 61.1% 0.0%, 66.7% 0.0%, 72.2% 0.0%, 77.8% 0.0%, 83.3% 0.0%, 88.9% 0.0%, 94.4% 0.0%, 100.0% 0.0%, 100.0% 100.0%); }
+}
+@media (max-width: 767px) {
+  @keyframes arch-open {
+    from { clip-path: polygon(20.0% 100.0%, 20.0% 46.0%, 20.7% 38.2%, 22.5% 31.8%, 25.4% 26.4%, 29.0% 22.0%, 33.0% 18.1%, 37.4% 14.7%, 41.9% 11.5%, 46.1% 8.4%, 50.0% 5.0%, 53.9% 8.4%, 58.1% 11.5%, 62.6% 14.7%, 67.0% 18.1%, 71.0% 22.0%, 74.6% 26.4%, 77.5% 31.8%, 79.3% 38.2%, 80.0% 46.0%, 80.0% 100.0%); }
+    to { clip-path: polygon(0.0% 100.0%, 0.0% 0.0%, 5.6% 0.0%, 11.1% 0.0%, 16.7% 0.0%, 22.2% 0.0%, 27.8% 0.0%, 33.3% 0.0%, 38.9% 0.0%, 44.4% 0.0%, 50.0% 0.0%, 55.6% 0.0%, 61.1% 0.0%, 66.7% 0.0%, 72.2% 0.0%, 77.8% 0.0%, 83.3% 0.0%, 88.9% 0.0%, 94.4% 0.0%, 100.0% 0.0%, 100.0% 100.0%); }
+  }
+}
+@keyframes line-in { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+@keyframes draw-line { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 
 /* Performance: the browser skips layout and painting of home sections that
    are far below the screen until the visitor scrolls near them. The

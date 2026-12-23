@@ -4,9 +4,11 @@
   "description": "Developer tools for the Masjid As-Siddiq site (not deployed, not needed to view the site)",
   "type": "module",
   "scripts": {
-    "images": "node images.mjs"
+    "images": "node images.mjs",
+    "three": "node build-three.mjs"
   },
   "devDependencies": {
+    "esbuild": "^0.28.2",
     "sharp": "^0.34.0"
   }
 }

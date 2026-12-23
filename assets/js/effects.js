@@ -1,5 +1,5 @@
 /* =====================================================================
-   Masjid As-Siddiq · scroll effects (no libraries)
+   Masjid As-Siddiq · scroll effects
    ---------------------------------------------------------------------
    1. Navbar: transparent at the top of the page, frosted glass after scrolling.
    2. Parallax, set in the HTML with data attributes:
@@ -10,6 +10,8 @@
                                     room above and below).
         data-parallax-scroll="0.35" hero layers. The element moves down at this share of
                                     the scroll distance, so it lags behind the text.
+   3. Star screen: loads hero3d.js (three.js) over the hero photo once the page is ready,
+      on devices and settings that suit it. See startScreen() below.
    Rules: transform: translate3d only (GPU friendly), one requestAnimationFrame per
    scroll burst, only elements on screen are measured. Off when the visitor prefers
    reduced motion; gentler on phones (< 768px).
@@ -84,4 +86,58 @@
   calm.addEventListener?.('change', reset);
   phone.addEventListener?.('change', queue);
   queue();
+
+  /* ---------- Star screen over the hero photo ----------
+     Never before the page has loaded, and never with reduced motion, data saver, a very slow
+     connection or very little memory. If anything fails, the hero stays as the plain photo. */
+  const hero = document.querySelector('.hero.home');
+  const host = hero && hero.querySelector('.hero-screen');
+  const SEEN = 'msq-intro';           /* set once the full opening has played in this browser session */
+  const stacked = matchMedia('(max-width: 900px)');   /* same width as the stacked hero in site.css */
+  let screen3d = null, asked = false;
+
+  const suits3d = () => {
+    const net = navigator.connection || {};
+    return !calm.matches && !net.saveData && !/2g/.test(net.effectiveType || '') && (navigator.deviceMemory || 8) > 2;
+  };
+  const hasWebGL = () => {
+    const gl = document.createElement('canvas').getContext('webgl2');
+    gl?.getExtension('WEBGL_lose_context')?.loseContext();   /* only a test: free it at once */
+    return !!gl;
+  };
+  function stopScreen() {
+    if (screen3d) screen3d.destroy();
+    screen3d = null; asked = false;
+    hero.classList.remove('has-3d');
+  }
+  async function startScreen() {
+    if (asked || !suits3d()) return;
+    asked = true;
+    if (!hasWebGL()) return;
+    try {
+      const { mount } = await import('./hero3d.js');
+      if (!suits3d()) { asked = false; return; }
+      /* sessionStorage can be blocked; then the opening simply plays again */
+      let seen = false;
+      try { seen = !!sessionStorage.getItem(SEEN); sessionStorage.setItem(SEEN, '1'); } catch (e) { /* blocked */ }
+      const late = performance.now() > 9000;   /* slow download: do not cover a photo people are already looking at */
+      screen3d = mount(host, {
+        stacked: stacked.matches, full: !seen && !late,
+        onReady: () => hero.classList.add('has-3d'),
+        onFail: () => { screen3d = null; hero.classList.remove('has-3d'); },
+      });
+    } catch (e) { hero.classList.remove('has-3d'); }
+  }
+  if (host && io) {
+    const whenIdle = f => 'requestIdleCallback' in window ? requestIdleCallback(f, { timeout: 1500 }) : setTimeout(f, 300);
+    /* the hero is not on screen while another page (Aktiviti, AJK…) is open, so 3D waits for Utama */
+    const seenHero = new IntersectionObserver(es => {
+      if (es.some(e => e.isIntersecting)) { seenHero.disconnect(); whenIdle(startScreen); }
+    });
+    const watch = () => seenHero.observe(hero);
+    document.readyState === 'complete' ? watch() : addEventListener('load', watch, { once: true });
+    calm.addEventListener?.('change', () => calm.matches ? stopScreen() : startScreen());
+    /* the two layouts use different tiles, so start again when crossing that width */
+    stacked.addEventListener?.('change', () => { if (screen3d) { stopScreen(); startScreen(); } });
+  }
 })();

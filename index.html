@@ -67,6 +67,8 @@
   <div class="pat" aria-hidden="true" data-parallax-scroll="0.15"></div>
   <div class="glow-spot" aria-hidden="true" data-parallax-scroll="0.25"></div>
   <p class="hero-watermark ar" lang="ar" dir="rtl" aria-hidden="true" data-parallax-scroll="0.5">الصديق</p>
+  <!-- Gold star screen (hero3d.js) draws here; stays empty when 3D is off -->
+  <div class="hero-screen" aria-hidden="true"></div>
   <div class="wrap hgrid">
    <div>
     <p class="bism ar"><span lang="ar" dir="rtl" aria-hidden="true">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</span><span class="sr">Bismillah: Dengan nama Allah Yang Maha Pemurah lagi Maha Penyayang</span></p>
@@ -112,16 +114,16 @@
   </div>
  </div>
 
- <!-- News + this week's activities -->
+ <!-- News, then the latest activities as picture cards (drawn by site.js) -->
  <div class="sec">
-  <div class="wrap two-col">
-   <section id="berita" aria-labelledby="ann-h" class="rv">
-    <div class="shd"><div><p class="eyebrow">Terkini</p><h2 id="ann-h">Berita & pengumuman</h2></div><a class="more" href="#sosial">Saluran WhatsApp</a></div>
-    <div class="panel2 ann" id="ann"></div>
+  <div class="wrap secs">
+   <section id="berita" aria-labelledby="ann-h">
+    <div class="shd rv"><div><p class="eyebrow">Terkini</p><h2 id="ann-h">Berita & pengumuman</h2></div><a class="more" href="#sosial">Saluran WhatsApp</a></div>
+    <div class="panel2 ann rv" id="ann"></div>
    </section>
-   <section aria-labelledby="act-h" class="rv" style="--i:1">
-    <div class="shd"><div><p class="eyebrow">Program terkini</p><h2 id="act-h">Aktiviti masjid</h2></div><a class="more" href="#aktiviti"><span>Semua aktiviti</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-    <div class="panel2"><ul class="agrid" id="actmini"></ul></div>
+   <section aria-labelledby="act-h">
+    <div class="shd rv"><div><p class="eyebrow" id="act-eb">Program terkini</p><h2 id="act-h">Aktiviti masjid</h2></div><a class="more" href="#aktiviti"><span>Semua aktiviti</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    <ul class="hcards" id="actmini"></ul>
    </section>
   </div>
  </div>
@@ -160,16 +162,10 @@
   </div>
  </section>
 
- <!-- Parallax band 2 · photo slot: band-night -->
- <div class="pband">
-  <div class="pb-media"><img src="assets/images/band-night-1280.webp" srcset="assets/images/band-night-800.webp 800w, assets/images/band-night-1280.webp 1280w, assets/images/band-night-1600.webp 1600w, assets/images/band-night-2400.webp 2400w" sizes="(max-width: 767px) 160vw, 110vw" width="2400" height="1350" loading="lazy" decoding="async" data-parallax="0.12"
-   alt="Qariah berkumpul di masjid untuk berbuka puasa pada bulan Ramadan"></div>
-  <div class="wrap pb-line rv"><p>Bersama membina rumah Allah.</p></div>
- </div>
-
  <!-- Donate · contact · map: glass cards on dark green -->
- <div class="sec dark">
-  <div class="patbox" aria-hidden="true"><div class="pat" data-parallax="0.1"></div><div class="glowy"></div></div>
+ <div class="sec dark draws">
+  <!-- The rosette draws itself as this section scrolls in (site.css, "Scroll-driven") -->
+  <div class="patbox" aria-hidden="true"><div class="pat" data-parallax="0.1"></div><div class="glowy"></div><svg class="rosette" viewBox="-200 -200 400 400" fill="none"><path pathLength="1" d="M0.0 -196.0L75.0 181.1L-138.6 -138.6L181.1 75.0L-196.0 0.0L181.1 -75.0L-138.6 138.6L75.0 -181.1L0.0 196.0L-75.0 -181.1L138.6 138.6L-181.1 -75.0L196.0 0.0L-181.1 75.0L138.6 -138.6L-75.0 181.1Z"/><path pathLength="1" d="M0.0 -150.0L138.6 57.4L-106.1 106.1L-57.4 -138.6L150.0 0.0L-57.4 138.6L-106.1 -106.1L138.6 -57.4L0.0 150.0L-138.6 -57.4L106.1 -106.1L57.4 138.6L-150.0 0.0L57.4 -138.6L106.1 106.1L-138.6 57.4Z"/><path pathLength="1" d="M0.0 -84.0L59.4 59.4L-84.0 0.0L59.4 -59.4L0.0 84.0L-59.4 -59.4L84.0 0.0L-59.4 59.4Z"/></svg></div>
   <div class="wrap">
    <div class="shd rv"><div><p class="eyebrow">Sumbang & kunjungi</p><h2>Derma, hubungi & arah</h2><p>Masjid kini dalam proses naik taraf dan pembesaran. Setiap sumbangan, kecil atau besar, amat dihargai.</p></div></div>
    <div class="info3">
@@ -233,7 +229,7 @@
   </div>
  </div>
 
- <!-- Parallax band 3 · photo slot: band-interior -->
+ <!-- Parallax band 2 · photo slot: band-interior -->
  <div class="pband">
   <div class="pb-media"><img src="assets/images/band-interior-1280.webp" srcset="assets/images/band-interior-800.webp 800w, assets/images/band-interior-1280.webp 1280w, assets/images/band-interior-1600.webp 1600w, assets/images/band-interior-2400.webp 2400w" sizes="(max-width: 767px) 160vw, 110vw" width="2400" height="1350" loading="lazy" decoding="async" data-parallax="0.12"
    alt="Jemaah di dewan solat utama Masjid As-Siddiq"></div>
