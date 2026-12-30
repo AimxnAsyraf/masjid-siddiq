@@ -10,6 +10,8 @@
                                     room above and below).
         data-parallax-scroll="0.35" hero layers. The element moves down at this share of
                                     the scroll distance, so it lags behind the text.
+   3. Activity cards tilt a little towards the mouse, with a soft gold light under it
+      (mouse only; the look is in site.css under "Cards and gallery").
    Rules: transform: translate3d only (GPU friendly), one requestAnimationFrame per
    scroll burst, only elements on screen are measured. Off when the visitor prefers
    reduced motion; gentler on phones (< 768px).
@@ -84,4 +86,25 @@
   calm.addEventListener?.('change', reset);
   phone.addEventListener?.('change', queue);
   queue();
+
+  /* ---------- Card tilt ---------- */
+  const TILT = 5;                     /* degrees at the card's edge */
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    let card = null;
+    const level = () => { if (card) for (const v of ['--rx', '--ry']) card.style.removeProperty(v); card = null; };
+    for (const list of document.querySelectorAll('#actmini, #acts')) {
+      list.addEventListener('pointermove', e => {
+        const over = calm.matches ? null : e.target.closest('.hcard, .acard');
+        if (over !== card) { level(); card = over; }
+        if (!card) return;
+        const r = card.parentElement.getBoundingClientRect();   /* the list item stays flat, so the numbers do not wobble */
+        const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        card.style.setProperty('--rx', `${((0.5 - y) * 2 * TILT).toFixed(2)}deg`);
+        card.style.setProperty('--ry', `${((x - 0.5) * 2 * TILT).toFixed(2)}deg`);
+        card.style.setProperty('--mx', `${(x * 100).toFixed(1)}%`);
+        card.style.setProperty('--my', `${(y * 100).toFixed(1)}%`);
+      }, { passive: true });
+      list.addEventListener('pointerleave', level);
+    }
+  }
 })();

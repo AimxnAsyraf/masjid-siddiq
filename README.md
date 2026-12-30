@@ -18,10 +18,11 @@ The server is a small, dependency-free script that serves the site as Cloudflare
 | `assets/css/site.css` | Public design: colour tokens, glass cards, hero, parallax bands, gallery, lightbox |
 | `assets/css/admin.css` | Admin portal styles (loaded without blocking the public page) |
 | `assets/js/site.js` | Content (`SITE`, `ACT`) and the public pages: prayer times, routing, slideshow, gallery |
-| `assets/js/effects.js` | Parallax and the navbar that turns to glass on scroll |
+| `assets/js/effects.js` | Parallax, the navbar that turns to glass on scroll, and the activity card tilt |
 | `assets/js/admin.js` | Admin portal; `site.js` loads it once the page is idle, or at once for `#admin…` routes |
 | `assets/images/` | Optimised WebP images (see [Images](#images)) |
 | `assets/images/raw/` | Original photos you supply (not committed) |
+| `docs/` | Design notes and plans |
 | `tools/` | Developer scripts: image optimiser, local server. Never deployed or installed by Cloudflare |
 | `_headers` | Cloudflare Pages security and cache headers |
 
@@ -35,14 +36,14 @@ Design:
 - **Fonts** (Google Fonts, `display=swap`): Plus Jakarta Sans for text, Playfair Display for large headings, Amiri for Arabic only.
 - **Pattern:** a hand-drawn eight-point-star geometric SVG on dark sections, at low opacity.
 - **Glass cards** on the next-prayer widget, prayer times, quick links, activity cards, donation card and scrolled navbar. Browsers without `backdrop-filter` get solid cards instead.
-- **Parallax:** a full-screen photo hero and three full-width photo bands use slow parallax. It is weaker on phones and off with `prefers-reduced-motion`.
-- **Reveal:** sections fade in as they scroll into view.
+- **Parallax:** a photo hero and two full-width photo bands use slow parallax. It is weaker on phones and off with `prefers-reduced-motion`.
+- **Reveal:** sections fade in as they scroll into view. The photo bands open from a pointed arch, using CSS scroll-driven animations; browsers without them show the full photo.
 
 The navigation bar carries four items, **Utama, Aktiviti, AJK Masjid, Aduan**, plus AJK sign-in.
 
 | Route | Page |
 |---|---|
-| `#utama` | Home: hero with next-prayer countdown, prayer times, quick access (Derma & QR, Hubungi Kami, Arah & peta, e-Khairat), news, this week's activities, e-Khairat, donation QR, contact, map, feedback call-out, photo gallery with lightbox, social media, about |
+| `#utama` | Home: hero with next-prayer countdown, prayer times, quick access (Derma & QR, Hubungi Kami, Arah & peta, e-Khairat), news, the latest activities as picture cards, e-Khairat, donation QR, contact, map, feedback call-out, photo gallery with lightbox, social media, about |
 | `#aktiviti` | Activities: an animated featured-activities slideshow that moves to the next activity every 5 seconds with a 0.6 s transition (the Bootstrap carousel defaults) and loops. When someone picks a slide (arrows, dots, swipe or arrow keys) it jumps there, waits 8 seconds, then carries on looping. Keyboard focus on a link inside a slide holds it there, and the pause button stops it. The timings are `AUTO` and `HUMAN` in `site.js`. Below it, every activity as a card with category filters. **Lihat butiran** on a card, a slide or a home-page row opens a details dialog with the original poster or photo, full details and the Facebook source date |
 | `#tadarus` | Tadarus Challenge: rules, schedule, how to join, registration link, and a 30-juz reading tracker saved on the device |
 | `#ajk` | AJK Masjid: the committee as an organisation tree (photo, name, post), with the mosque officers below it. On phones the tree becomes a vertical outline |
@@ -60,11 +61,11 @@ The site is in Bahasa Melayu only. Text in `index.html` is written in Malay dire
 
 - **Gallery (`SITE.gallery`):** each entry is `{img:'gallery-01', alt:[en, ms]}`, where `img` names a file pair `assets/images/gallery-01-600.webp` and `-1200.webp`. Update the alt text to describe the real photo.
 - **Committee (`SITE.ajk`, `SITE.officers`, `SITE.session`):** each person has a name `n`, a post `r` (`[en, ms]`; the Malay is shown), `g` (`m` or `f`, which picks the stand-in portrait) and `photo`. Put an `https://` URL or a path such as `assets/images/ajk/ahmad.webp` in `photo` to show a real photo; a square, head-and-shoulders crop works best. `c` lists the posts under that person, and a `group` entry draws a boxed set of members.
-- **Activities (`ACT`, just below the announcements in the same script):** ten real activities from the mosque's Facebook posts (2024), newest first, plus the sample Tadarus Challenge. Each has card fields (`day`, `time`, `loc`, `sub`), a 1200×900 `img`, an optional full `poster`, `desc`, `info` rows for the details dialog and `fb`, the date of the source post. Anything the post did not say is filled in and marked **(contoh)**. `hero: 1` puts an activity in the slideshow, with its `badge`, two-line heading `h`, `desc`, buttons and the `stat` card; `bg` sets the slide background when `img` is a poster. `sky` picks a drawn scene (`night`, `dusk`, `dawn`, `gold`, `deep`) when there is no `img`.
+- **Activities (`ACT`, just below the announcements in the same script):** ten real activities from the mosque's Facebook posts (2024), newest first, plus the sample Tadarus Challenge. The first four appear on the home page. Each has card fields (`day`, `time`, `loc`, `sub`), an optional `iso` (the last day, as `YYYY-MM-DD`, which labels the home card **Akan datang** or **Telah berlangsung**), a 1200×900 `img`, an optional full `poster`, `desc`, `info` rows for the details dialog and `fb`, the date of the source post. Anything the post did not say is filled in and marked **(contoh)**. `hero: 1` puts an activity in the slideshow, with its `badge`, two-line heading `h`, `desc`, buttons and the `stat` card; `bg` sets the slide background when `img` is a poster. `sky` picks a drawn scene (`night`, `dusk`, `dawn`, `gold`, `deep`) when there is no `img`.
 
 ## Images
 
-The hero, the three photo bands and the gallery use real photos from the mosque's own Facebook account ([facebook.com/masjidassiddiq.seriiskandar](https://www.facebook.com/masjidassiddiq.seriiskandar/)), taken in 2024. No high-resolution photo of the outside of the building was found there, so the hero shows the mosque at dusk during Ramadan iftar. Swap in a dedicated exterior photo when the mosque has one.
+The hero, the photo bands and the gallery use real photos from the mosque's own Facebook account ([facebook.com/masjidassiddiq.seriiskandar](https://www.facebook.com/masjidassiddiq.seriiskandar/)), taken in 2024. No high-resolution photo of the outside of the building was found there, so the hero shows the mosque at dusk during Ramadan iftar. Swap in a dedicated exterior photo when the mosque has one.
 
 | Slot | Photo | Posted |
 |---|---|---|
@@ -99,7 +100,7 @@ Ask the committee to confirm the photos may be used on the website, in particula
 |---|---|---|---|
 | `hero-exterior` | Home hero, full screen. A 3:4 crop is made for phones and tablets held upright | 2400×1350, plus 1200×1600 upright | 3000 px wide, landscape, subject centred |
 | `band-roof` | Photo band before e-Khairat | 2400×1350 | 2400 px wide |
-| `band-night` | Photo band before Derma / contact / map | 2400×1350 | 2400 px wide |
+| `band-night` | Not shown at present (it repeated `band-roof`); the files are kept | 2400×1350 | 2400 px wide |
 | `band-interior` | Photo band before About | 2400×1350 | 2400 px wide |
 | `gallery-01` … `gallery-08` | Gallery grid and lightbox (01 shows largest) | 1200×900 | 1200 px wide, 4:3 |
 | `aktiviti-<name>-1200` | Activity cards and slideshow, via `ACT[].img`. Photos are cropped to 4:3; posters sit whole on a blurred copy of themselves | 1200×900 | 1200 px wide |
